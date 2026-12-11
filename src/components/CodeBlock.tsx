@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-export type CodeLang = 'html' | 'js' | 'http' | 'css' | 'sql' | 'text'
+export type CodeLang = 'html' | 'js' | 'http' | 'css' | 'sql' | 'json' | 'yaml' | 'sh' | 'text'
 export type MarkTone = 'danger' | 'safe' | 'warn' | 'info'
 
 export interface CodeMark {
@@ -35,6 +35,19 @@ const RULES: Partial<Record<CodeLang, Rule>> = {
   sql: {
     re: /(--[^\n]*)|('(?:''|[^'\n])*')|\b(SELECT|FROM|WHERE|AND|OR|INSERT|INTO|VALUES|UPDATE|SET|DELETE|UNION|ORDER|BY|LIMIT|LIKE|NOT|NULL)\b|\b(\d+)\b/gi,
     classes: ['tok-c', 'tok-s', 'tok-k', 'tok-n'],
+  },
+  json: {
+    re: /("(?:\\.|[^"\\\n])*")(?=\s*:)|("(?:\\.|[^"\\\n])*")|\b(true|false|null)\b|(-?\b\d+(?:\.\d+)?\b)/g,
+    classes: ['tok-a', 'tok-s', 'tok-k', 'tok-n'],
+  },
+  yaml: {
+    re: /(#[^\n]*)|^(\s*-?\s*[\w.$-]+)(?=:)|("[^"\n]*"|'[^'\n]*')|(\$\{\{[^}\n]*\}\})/gm,
+    classes: ['tok-c', 'tok-a', 'tok-s', 'tok-k'],
+  },
+  // .env、設定檔、終端機指令
+  sh: {
+    re: /(^#[^\n]*|\s#\s[^\n]*)|^([A-Za-z_][A-Za-z0-9_]*)(?==)|("[^"\n]*"|'[^'\n]*')|\b(npm|npx|git|curl|export|docker|ssh)\b/gm,
+    classes: ['tok-c', 'tok-a', 'tok-s', 'tok-k'],
   },
 }
 

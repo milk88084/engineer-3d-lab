@@ -39,7 +39,7 @@ const NAV = (
   </>
 )
 
-export type SiteKind = 'forum' | 'mail' | 'shop' | 'blank' | 'bank' | 'cats' | 'api'
+export type SiteKind = 'forum' | 'mail' | 'shop' | 'blank' | 'bank' | 'cats' | 'api' | 'git' | 'cloud' | 'docs' | 'idp' | 'app'
 
 /** 背景分頁：開著但不是目前這一頁 */
 export interface BgTab {
@@ -82,6 +82,38 @@ function Favicon({ site, loading }: { site: SiteKind; loading?: boolean }) {
       {site === 'api' && (
         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
           <path d="M9 4c-3 0-3 2-3 4s0 4-3 4c3 0 3 2 3 4s0 4 3 4M15 4c3 0 3 2 3 4s0 4 3 4c-3 0-3 2-3 4s0 4-3 4" />
+        </svg>
+      )}
+      {site === 'git' && (
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="6" cy="6" r="2.500" />
+          <circle cx="6" cy="18" r="2.500" />
+          <circle cx="18" cy="9" r="2.500" />
+          <path d="M6 8.500v7M18 11.500c0 3-4 3-10 5" />
+        </svg>
+      )}
+      {site === 'cloud' && (
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M7 19a5 5 0 0 1-.500-9.970A6 6 0 0 1 18 8a4.500 4.500 0 0 1-.500 11z" />
+        </svg>
+      )}
+      {site === 'docs' && (
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M6 3h9l3 3v15H6zM9 11h6M9 15h6" />
+        </svg>
+      )}
+      {site === 'idp' && (
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="5" y="11" width="14" height="9" rx="2" />
+          <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+        </svg>
+      )}
+      {site === 'app' && (
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="4" y="4" width="7" height="7" rx="1.500" />
+          <rect x="13" y="4" width="7" height="7" rx="1.500" />
+          <rect x="4" y="13" width="7" height="7" rx="1.500" />
+          <rect x="13" y="13" width="7" height="7" rx="1.500" />
         </svg>
       )}
     </span>

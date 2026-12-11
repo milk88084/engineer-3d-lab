@@ -134,6 +134,35 @@ const NODE_ICON: Record<NodeKind, ReactNode> = {
       <path d="M12 9v4l2.500 2M9 2.500h6" />
     </svg>
   ),
+  bot: (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="4" y="8" width="16" height="12" rx="3" />
+      <path d="M12 4v4M9 13v1M15 13v1" />
+    </svg>
+  ),
+  doc: (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M6 3h8l4 4v14H6zM9 12h6M9 16h6" />
+    </svg>
+  ),
+  sheet: (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="4" y="4" width="16" height="16" rx="2" />
+      <path d="M4 10h16M4 15h16M10 4v16" />
+    </svg>
+  ),
+  key: (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="8" cy="14" r="4.500" />
+      <path d="M11.500 11L20 3M16.500 6.500l2.500 2.500" />
+    </svg>
+  ),
+  person: (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4.500 21a7.500 7.500 0 0 1 15 0" />
+    </svg>
+  ),
 }
 
 /* ───────── 會自己移動、點擊的游標 ───────── */
@@ -470,7 +499,7 @@ export function Scene({ sceneKey, left, right, cols = [0.5, 0.17, 0.33], nodes, 
               ? { left: `${(0.14 + n.at[1] * 0.72) * 100}%`, top: '60%' }
               : { left: `${n.at[0] * 100}%`, top: `${n.at[1] * 100}%` }
             return (
-              <div key={n.id} className={`node-anchor ${n.kind}${shown ? '' : ' off'}`} data-anchor={n.id} data-trim={NODE_TRIM[n.kind]} style={style}>
+              <div key={n.id} className={`node-anchor n-${n.kind}${shown ? '' : ' off'}`} data-anchor={n.id} data-trim={NODE_TRIM[n.kind]} style={style}>
                 {n.name && (
                   <span className={`node-name${hovered === n.id ? ' hot' : ''}`}>
                     {NODE_ICON[n.kind]}

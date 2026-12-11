@@ -1,0 +1,158 @@
+/* ═════════════ 導入專案檢查清單 ═════════════ */
+
+/* 六個階段的流程條 */
+.dl-flow {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dl-flow li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: var(--bw) solid var(--ink);
+  border-radius: 9px;
+  background: var(--card);
+  box-shadow: 0 2px 0 0 var(--ink);
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  animation: rise 0.4s var(--ease-out) both;
+}
+.dl-flow li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  width: 6px;
+  border-top: 1.5px solid var(--ink);
+}
+.dl-flow li i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 1.25px solid var(--ink);
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+.dl-flow li.green i {
+  background: var(--green);
+}
+.dl-flow li.blue i {
+  background: var(--blue);
+}
+.dl-flow li.yellow i {
+  background: var(--yellow);
+}
+.dl-flow li.pink i {
+  background: var(--pink);
+}
+.dl-flow li.lav i {
+  background: var(--lav);
+}
+
+/* 每個階段 */
+.dl-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.dl-head p {
+  flex: 1;
+}
+.dl-head .pill {
+  flex: none;
+}
+.dl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dl-item {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 9px;
+  align-items: start;
+  width: 100%;
+  padding: 6px 9px;
+  border: 1.25px solid var(--line-2);
+  border-radius: 8px;
+  background: var(--panel-2);
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  transition:
+    background 0.18s,
+    border-color 0.18s;
+}
+.dl-item:hover {
+  border-color: var(--ink);
+}
+.dl-item i {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  border-radius: 4px;
+  border: 1.25px solid var(--ink);
+  background: var(--card);
+}
+.dl-item b {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.dl-item.on {
+  background: var(--green-2);
+  border-color: #b3d3ac;
+}
+.dl-item.on i {
+  background: var(--green);
+}
+.dl-item.on b {
+  text-decoration: line-through;
+  text-decoration-color: rgba(29, 27, 24, 0.35);
+}
+.nt-card .dl-trap {
+  padding: 6px 10px;
+  border-left: 3px solid var(--red);
+  border-radius: 0 7px 7px 0;
+  background: var(--pink-2);
+  font-size: 12px;
+}
+.dl-trap b {
+  display: block;
+  font-size: 10.5px;
+  color: var(--red-ink);
+}
+.dl-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .dl-flow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .dl-flow li::after {
+    display: none;
+  }
+}

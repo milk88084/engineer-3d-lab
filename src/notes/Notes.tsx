@@ -11,7 +11,7 @@ import './notes.css'
 
 /* ═════════════ 速查表共用版面 ═════════════ */
 
-function NotesFrame({
+export function NotesFrame({
   crumb,
   title,
   subtitle,
@@ -66,7 +66,7 @@ function NotesFrame({
   )
 }
 
-function Card({ no, title, tone, children, wide }: { no?: string; title: string; tone?: 'green' | 'yellow' | 'lav' | 'pink' | 'blue'; children: ReactNode; wide?: boolean }) {
+export function Card({ no, title, tone, children, wide }: { no?: string; title: string; tone?: 'green' | 'yellow' | 'lav' | 'pink' | 'blue'; children: ReactNode; wide?: boolean }) {
   return (
     <article className={`nt-card card${wide ? ' wide' : ''}`}>
       <h3 className="nt-title">
@@ -78,7 +78,7 @@ function Card({ no, title, tone, children, wide }: { no?: string; title: string;
   )
 }
 
-function Snip({ title, lang, code, marks }: { title: string; lang: CodeLang; code: string; marks?: CodeMark[] }) {
+export function Snip({ title, lang, code, marks }: { title: string; lang: CodeLang; code: string; marks?: CodeMark[] }) {
   return <CodeBlock title={title} lang={lang} code={code} marks={marks} />
 }
 

@@ -174,7 +174,7 @@ export const httpCache: SimLessonData = {
   id: 'http-cache',
   title: 'HTTP 快取',
   cast: CAST,
-  next: { label: '回到學習地圖', to: '/' },
+  next: { label: '下一章：Prompt、Skill、Tool 差在哪', to: '/learn/ai-prompt-skill' },
   beats: [
     /* ───────── 1. 第一次造訪 ───────── */
     {

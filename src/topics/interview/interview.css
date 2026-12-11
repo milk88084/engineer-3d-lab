@@ -1,0 +1,166 @@
+/* ═════════════ 面試這樣答 ═════════════ */
+.ia {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 16px 13px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 27px, rgba(111, 157, 216, 0.13) 27px 28px),
+    #fffdf8;
+}
+.ia-q {
+  padding: 8px 12px 9px;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  background: var(--yellow-2);
+  box-shadow: 2px 2.5px 0 0 var(--ink);
+}
+.ia-q span {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--yellow-ink);
+}
+.ia-q p {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.45;
+}
+.ia-honest {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.ia-honest b {
+  flex: none;
+  padding: 1px 8px;
+  border: 1.25px solid var(--ink);
+  border-radius: 99px;
+  background: var(--pink);
+  font-size: 10.5px;
+}
+.ia-say {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ia-say li {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 9px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  opacity: 0.13;
+  transform: translateY(4px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s var(--ease-out);
+}
+.ia-say li.on {
+  opacity: 1;
+  transform: none;
+}
+.ia-say li:first-child span {
+  font-weight: 800;
+  color: var(--ink);
+}
+.ia-say i {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  margin-top: 1px;
+  border-radius: 50%;
+  border: 1.25px solid var(--ink);
+  background: var(--green);
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+}
+.ia-say li:first-child i {
+  background: var(--yellow);
+}
+.ia-say code,
+.ia-ex code {
+  font-family: var(--code);
+  font-size: 0.88em;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: rgba(29, 27, 24, 0.07);
+}
+.ia-keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 6px;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.ia-keys.on {
+  opacity: 1;
+}
+.ia-keys span {
+  margin-right: 2px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.ia-keys em {
+  padding: 1px 8px;
+  border: 1.25px solid var(--ink-2);
+  border-radius: 99px;
+  background: var(--lav-2);
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ia-ex,
+.ia-follow {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  opacity: 0.12;
+  transition: opacity 0.5s ease;
+}
+.ia-ex.on,
+.ia-follow.on {
+  opacity: 1;
+}
+.ia-ex b {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.45;
+}
+.ia-ex p,
+.ia-follow p {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.ia-ex.todo {
+  margin: 10px;
+  border: 2px dashed #d9b94e;
+  border-radius: 10px;
+  background: var(--yellow-2);
+}
+.ia-ex.todo b {
+  color: var(--yellow-ink);
+}
+.ia-follow b {
+  font-size: 13px;
+  line-height: 1.5;
+}

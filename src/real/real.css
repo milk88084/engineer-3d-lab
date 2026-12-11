@@ -122,6 +122,21 @@
 .bw-fav.api {
   background: #8a7bc4;
 }
+.bw-fav.git {
+  background: #2c2823;
+}
+.bw-fav.cloud {
+  background: #4a8fe0;
+}
+.bw-fav.docs {
+  background: #5b8f6a;
+}
+.bw-fav.idp {
+  background: #2f62a8;
+}
+.bw-fav.app {
+  background: #c27a3a;
+}
 .bw-fav.spin {
   background: none;
   border: 2px solid var(--bw-line);

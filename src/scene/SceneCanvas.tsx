@@ -6,7 +6,7 @@ import { Environment, Lightformer } from '@react-three/drei'
 import { IsoGrid } from '../clay/ClayStage'
 import { CLAY, INK, TOKEN_COLOR } from '../clay/palette'
 import type { TokenKind } from '../clay/palette'
-import { CacheBox, Database, DnsBook, GpuCard, LoopRing, Pop, ServerBlock, ShieldProp, TimerClock, TokenMesh, useBounce } from '../clay/parts'
+import { Blob, BotHead, CacheBox, Database, DnsBook, DocSheet, GpuCard, KeyProp, LoopRing, Pop, ServerBlock, ShieldProp, TimerClock, TokenMesh, useBounce } from '../clay/parts'
 import type { Bouncer } from '../clay/parts'
 import { PinProjector, pinEntry } from '../clay/pins'
 import type { PinRegistry } from '../clay/pins'
@@ -29,7 +29,7 @@ const DIST = 60
 const SIN_EL = Math.sin(EL)
 const HALF = Math.SQRT1_2
 
-export type NodeKind = 'server' | 'evil' | 'database' | 'shield' | 'gpu' | 'dns' | 'cache' | 'loop' | 'timer'
+export type NodeKind = 'server' | 'evil' | 'database' | 'shield' | 'gpu' | 'dns' | 'cache' | 'loop' | 'timer' | 'bot' | 'doc' | 'sheet' | 'key' | 'person'
 export type NodeTone = 'idle' | 'danger' | 'safe' | 'warn'
 
 export interface CanvasNode {
@@ -236,9 +236,9 @@ function Floor() {
 
 /* ───────── 節點 ───────── */
 
-const TRIM: Record<NodeKind, number> = { server: 1.3, evil: 1.3, database: 1.1, shield: 0.7, gpu: 1.35, dns: 1.0, cache: 1.25, loop: 1.2, timer: 0.95 }
+const TRIM: Record<NodeKind, number> = { server: 1.3, evil: 1.3, database: 1.1, shield: 0.7, gpu: 1.35, dns: 1.0, cache: 1.25, loop: 1.2, timer: 0.95, bot: 1.2, doc: 0.9, sheet: 0.9, key: 0.75, person: 0.75 }
 /** 警示光圈的半徑 */
-const RING: Record<NodeKind, number> = { server: 1.25, evil: 1.25, database: 1.05, shield: 0.8, gpu: 1.45, dns: 1.0, cache: 1.2, loop: 1.15, timer: 0.9 }
+const RING: Record<NodeKind, number> = { server: 1.25, evil: 1.25, database: 1.05, shield: 0.8, gpu: 1.45, dns: 1.0, cache: 1.2, loop: 1.15, timer: 0.9, bot: 1.15, doc: 0.95, sheet: 0.95, key: 0.8, person: 0.8 }
 /** 腳下影子的形狀與大小 */
 const SHADOW: Record<NodeKind, { shape: 'box' | 'round'; size: number }> = {
   server: { shape: 'box', size: 1.7 },
@@ -250,6 +250,11 @@ const SHADOW: Record<NodeKind, { shape: 'box' | 'round'; size: number }> = {
   cache: { shape: 'box', size: 1.5 },
   loop: { shape: 'round', size: 1.96 },
   timer: { shape: 'round', size: 1.0 },
+  bot: { shape: 'box', size: 1.5 },
+  doc: { shape: 'box', size: 1.1 },
+  sheet: { shape: 'box', size: 1.1 },
+  key: { shape: 'round', size: 1.1 },
+  person: { shape: 'round', size: 0.95 },
 }
 
 function NodeBody({
@@ -337,6 +342,15 @@ function NodeBody({
               {kind === 'cache' && <CacheBox busy={node.busy} />}
               {kind === 'loop' && <LoopRing busy={node.busy} />}
               {kind === 'timer' && <TimerClock busy={node.busy} />}
+              {kind === 'bot' && <BotHead busy={node.busy} tone={tone} />}
+              {kind === 'doc' && <DocSheet busy={node.busy} tone={tone} />}
+              {kind === 'sheet' && <DocSheet variant="sheet" busy={node.busy} tone={tone} />}
+              {kind === 'key' && <KeyProp busy={node.busy} />}
+              {kind === 'person' && (
+                <group rotation={[0, Math.PI / 4, 0]} scale={1.25}>
+                  <Blob variant="victim" mood={tone === 'danger' || tone === 'warn' ? 'worried' : 'idle'} />
+                </group>
+              )}
               {kind === 'shield' && (
                 <group rotation={[0, Math.PI / 4, 0]} scale={1.15}>
                   <ShieldProp tone={tone === 'warn' ? 'yellow' : 'green'} />

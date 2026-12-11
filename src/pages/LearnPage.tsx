@@ -14,6 +14,22 @@ import { xssDefense } from '../topics/xss/lessons/defense'
 import { xssDom } from '../topics/xss/lessons/dom'
 import { xssReflected } from '../topics/xss/lessons/reflected'
 import { xssStored } from '../topics/xss/lessons/stored'
+import { deploySecrets } from '../topics/deploy/secrets'
+import { deployNetwork } from '../topics/deploy/network'
+import { deployInput } from '../topics/deploy/input'
+import { deployHttpsLog } from '../topics/deploy/httpsLog'
+import { deploySupplyChain } from '../topics/deploy/supplyChain'
+import { intRest } from '../topics/integration/rest'
+import { intEtl } from '../topics/integration/etl'
+import { intSchedule } from '../topics/integration/schedule'
+import { intSso } from '../topics/integration/sso'
+import { intEnterprise } from '../topics/integration/enterprise'
+import { aiPromptSkill } from '../topics/ai/promptSkill'
+import { aiAgentLoop } from '../topics/ai/agentLoop'
+import { aiRag } from '../topics/ai/rag'
+import { aiErrors } from '../topics/ai/errors'
+import { aiGuardrails } from '../topics/ai/guardrails'
+import { aiSecurity } from '../topics/ai/security'
 
 /** 課程 id → 課程內容。新增一堂課：寫好 SimLessonData 後在這裡掛上去 */
 const LESSONS: Record<string, SimLessonData> = {
@@ -28,6 +44,22 @@ const LESSONS: Record<string, SimLessonData> = {
   'event-loop': eventLoop,
   'url-to-page': urlToPage,
   'http-cache': httpCache,
+  'deploy-secrets': deploySecrets,
+  'deploy-network': deployNetwork,
+  'deploy-input': deployInput,
+  'deploy-https-log': deployHttpsLog,
+  'deploy-supplychain': deploySupplyChain,
+  'int-rest': intRest,
+  'int-etl': intEtl,
+  'int-schedule': intSchedule,
+  'int-sso': intSso,
+  'int-enterprise': intEnterprise,
+  'ai-prompt-skill': aiPromptSkill,
+  'ai-agent-loop': aiAgentLoop,
+  'ai-rag': aiRag,
+  'ai-errors': aiErrors,
+  'ai-guardrails': aiGuardrails,
+  'ai-security': aiSecurity,
 }
 
 /** 「學習」模式：依網址上的課程 id 顯示對應的課 */

@@ -38,6 +38,10 @@ export const MODE_LABEL: Record<Mode, string> = {
 
 const SECURITY = { id: 'security', no: '01', title: '資安攻防', color: '#ef9d8f' }
 const BROWSER = { id: 'browser', no: '02', title: '瀏覽器運作原理', color: '#b9a3ea' }
+const DEPLOY = { id: 'deploy', no: '03', title: '部署與資安', color: '#8fc7b8' }
+const INTEGRATION = { id: 'integration', no: '04', title: '系統整合', color: '#f2c879' }
+const AI = { id: 'ai', no: '05', title: 'AI 應用與出錯處理', color: '#9cc3f0' }
+const DELIVERY = { id: 'delivery', no: '06', title: '導入專案流程', color: '#d8b4a0' }
 
 export const COURSE: Record<Mode, Chapter[]> = {
   learn: [
@@ -62,6 +66,37 @@ export const COURSE: Record<Mode, Chapter[]> = {
         { id: 'http-cache', title: 'HTTP 快取', path: '/learn/http-cache', blurb: '同一個檔案，第二次為什麼快那麼多' },
       ],
     },
+    {
+      ...DEPLOY,
+      items: [
+        { id: 'deploy-secrets', title: '密鑰放哪裡', path: '/learn/deploy-secrets', blurb: '一行寫死的密碼，怎麼跟著 git 流出去' },
+        { id: 'deploy-network', title: '最小權限與網路隔離', path: '/learn/deploy-network', blurb: '資料庫為什麼不該有公開 IP' },
+        { id: 'deploy-input', title: '進來的東西都要檢查', path: '/learn/deploy-input', blurb: '上傳一個檔案，伺服器要擋哪幾關' },
+        { id: 'deploy-https-log', title: '傳輸加密與 log', path: '/learn/deploy-https-log', blurb: '資料在路上和在 log 裡都可能外洩' },
+        { id: 'deploy-supplychain', title: '套件漏洞與更新', path: '/learn/deploy-supplychain', blurb: '自己沒寫錯，也會因為套件被打' },
+      ],
+    },
+    {
+      ...INTEGRATION,
+      items: [
+        { id: 'int-rest', title: '串一支別人的 API', path: '/learn/int-rest', blurb: '文件、認證、錯誤碼，三件事先看懂' },
+        { id: 'int-etl', title: '資料轉換與匯入', path: '/learn/int-etl', blurb: '客戶給的 Excel，為什麼不能直接倒進資料庫' },
+        { id: 'int-schedule', title: '排程、重試與補跑', path: '/learn/int-schedule', blurb: '每天 6 點的工作，失敗了怎麼辦' },
+        { id: 'int-sso', title: 'SSO 單一登入', path: '/learn/int-sso', blurb: '為什麼登入一次，就能進公司所有系統' },
+        { id: 'int-enterprise', title: 'ERP／MES 怎麼串', path: '/learn/int-enterprise', blurb: '老系統沒有 API，還有哪些路' },
+      ],
+    },
+    {
+      ...AI,
+      items: [
+        { id: 'ai-prompt-skill', title: 'Prompt、Skill、Tool 差在哪', path: '/learn/ai-prompt-skill', blurb: '口頭交代、SOP 手冊、還是一把工具' },
+        { id: 'ai-agent-loop', title: 'Agent 怎麼做事', path: '/learn/ai-agent-loop', blurb: '想、做、看結果、再想' },
+        { id: 'ai-rag', title: 'RAG：讓 AI 讀你的文件', path: '/learn/ai-rag', blurb: '不是重新訓練，是先找再答' },
+        { id: 'ai-errors', title: 'AI 會怎麼出錯', path: '/learn/ai-errors', blurb: '五種常見錯誤，各長什麼樣子' },
+        { id: 'ai-guardrails', title: '怎麼發現、怎麼處理', path: '/learn/ai-guardrails', blurb: '不靠相信 AI，靠流程把錯擋下來' },
+        { id: 'ai-security', title: 'AI 系統的資安', path: '/learn/ai-security', blurb: '客戶資料會不會被送出去' },
+      ],
+    },
   ],
   lab: [
     {
@@ -72,6 +107,18 @@ export const COURSE: Record<Mode, Chapter[]> = {
       ...BROWSER,
       items: [{ id: 'lab-render', title: '渲染成本實驗', path: '/lab/lab-render', blurb: '改哪個 CSS 屬性最便宜？' }],
     },
+    {
+      ...DEPLOY,
+      items: [{ id: 'lab-deploy-check', title: '部署前資安檢查', path: '/lab/lab-deploy-check', blurb: '一份有問題的部署設定：找出哪裡錯、選對修法' }],
+    },
+    {
+      ...INTEGRATION,
+      items: [{ id: 'lab-integration', title: '匯入客戶的 CSV', path: '/lab/lab-integration', blurb: '設定欄位對應與去重規則，看成功、失敗、重複各幾筆' }],
+    },
+    {
+      ...AI,
+      items: [{ id: 'lab-ai-check', title: '抓出 AI 的錯', path: '/lab/lab-ai-check', blurb: '五份 AI 產出：哪裡錯了、該怎麼處理' }],
+    },
   ],
   notes: [
     {
@@ -81,6 +128,22 @@ export const COURSE: Record<Mode, Chapter[]> = {
     {
       ...BROWSER,
       items: [{ id: 'notes-render', title: '渲染效能速查', path: '/notes/notes-render' }],
+    },
+    {
+      ...DEPLOY,
+      items: [{ id: 'notes-deploy', title: '部署資安速查', path: '/notes/notes-deploy' }],
+    },
+    {
+      ...INTEGRATION,
+      items: [{ id: 'notes-integration', title: '系統整合速查', path: '/notes/notes-integration' }],
+    },
+    {
+      ...AI,
+      items: [{ id: 'notes-ai', title: 'AI 應用速查', path: '/notes/notes-ai' }],
+    },
+    {
+      ...DELIVERY,
+      items: [{ id: 'notes-delivery', title: '導入專案檢查清單', path: '/notes/notes-delivery' }],
     },
   ],
 }
@@ -104,7 +167,8 @@ export function findItem(id: string): { mode: Mode; chapter: Chapter; item: Cour
   return null
 }
 
-/** 學習地圖的路線：課程與實驗穿插 */
+/** 學習地圖的路線：課程與實驗穿插。
+ *  03～05 章依面試的優先順序排：AI（P0）→ 部署與資安（P0）→ 系統整合（P1）→ 其餘的 AI 課。 */
 export const JOURNEY: string[] = [
   'xss-stored',
   'xss-reflected',
@@ -119,4 +183,36 @@ export const JOURNEY: string[] = [
   'event-loop',
   'url-to-page',
   'http-cache',
+  // P0：面試前一定要看完
+  'ai-prompt-skill',
+  'ai-errors',
+  'ai-guardrails',
+  'lab-ai-check',
+  'deploy-secrets',
+  'deploy-network',
+  'deploy-input',
+  'lab-deploy-check',
+  // 之後依時間
+  'deploy-https-log',
+  'deploy-supplychain',
+  'int-rest',
+  'int-sso',
+  'int-schedule',
+  'int-etl',
+  'int-enterprise',
+  'lab-integration',
+  'ai-rag',
+  'ai-agent-loop',
+  'ai-security',
 ]
+
+/** 下一站：照學習地圖的路線（最後一站回地圖） */
+export function nextStop(id: string): { label: string; to: string } {
+  const i = JOURNEY.indexOf(id)
+  const nextId = i === -1 ? undefined : JOURNEY[i + 1]
+  const f = nextId ? findItem(nextId) : null
+  if (!f || !f.item.path) return { label: '回到學習地圖', to: '/' }
+  const here = findItem(id)
+  const prefix = f.mode === 'lab' ? '換你動手' : here && here.chapter.id !== f.chapter.id ? '下一章' : '下一課'
+  return { label: `${prefix}：${f.item.title}`, to: f.item.path }
+}

@@ -1,0 +1,334 @@
+/* ═════════════ 部署與資安：repo 頁、雲端主控台 ═════════════ */
+
+/* ───────── Git 倉庫的檔案頁 ───────── */
+.dp-repo-name {
+  font-family: var(--code);
+  font-size: 12px;
+}
+.dp-vis {
+  display: inline-flex;
+  align-items: center;
+  height: 17px;
+  padding: 0 7px;
+  border: 1px solid rgba(255, 253, 248, 0.5);
+  border-radius: 99px;
+  font-size: 9.5px;
+  font-weight: 700;
+}
+.dp-vis.pub {
+  border-color: #f2c879;
+  color: #f2c879;
+}
+.dp-path {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--code);
+  font-size: 11.5px;
+}
+.dp-branch {
+  padding: 1px 8px;
+  border: 1px solid #ddd2c2;
+  border-radius: 6px;
+  background: #f4efe6;
+  font-size: 10.5px;
+  color: #6f6961;
+}
+.dp-commit {
+  margin-top: -4px;
+  padding: 5px 9px;
+  border: 1px solid #e6dccd;
+  border-radius: 7px;
+  background: #f6f1e8;
+  font-size: 10.5px;
+  color: #6f6961;
+}
+.dp-commit b {
+  color: var(--ink);
+}
+.dp-file {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 6px 4px;
+  border: 1px solid #ddd2c2;
+  border-radius: 8px;
+  background: #fffdf8;
+  font-family: var(--code);
+  font-size: 11px;
+}
+
+/* ───────── 雲端主控台的一列一列設定 ───────── */
+.dp-set {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #ddd2c2;
+  border-radius: 9px;
+  background: #fff;
+  overflow: hidden;
+  animation: rise 0.35s var(--ease-out) both;
+}
+.dp-set h6 {
+  margin: 0;
+  padding: 5px 11px;
+  border-bottom: 1px solid #e6dccd;
+  background: #f6f1e8;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #6f6961;
+}
+.dp-set-row {
+  display: grid;
+  grid-template-columns: 92px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  min-height: 29px;
+  padding: 4px 11px;
+  border-top: 1px solid #efe7da;
+  font-size: 11.5px;
+}
+.dp-set-row:first-of-type {
+  border-top: 0;
+}
+.dp-set-row b {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #7a7268;
+}
+.dp-set-row span {
+  min-width: 0;
+  font-family: var(--code);
+  font-size: 11px;
+}
+.dp-set-row em {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.dp-set-row.danger {
+  background: #fdf0ed;
+}
+.dp-set-row.danger span,
+.dp-set-row.danger em {
+  color: var(--red-ink);
+}
+.dp-set-row.safe {
+  background: #f3faef;
+}
+.dp-set-row.safe span,
+.dp-set-row.safe em {
+  color: var(--green-ink);
+}
+.dp-set-row.warn {
+  background: #fdf8e6;
+}
+.dp-set-row.warn em {
+  color: var(--yellow-ink);
+}
+.dp-set-row.fresh {
+  animation: dp-flash 1.2s ease both;
+}
+@keyframes dp-flash {
+  0% {
+    box-shadow: inset 0 0 0 2px #e0b647;
+  }
+  100% {
+    box-shadow: inset 0 0 0 0 transparent;
+  }
+}
+
+/* 小小的狀態碼 */
+.dp-code {
+  display: inline-flex;
+  align-items: center;
+  height: 19px;
+  padding: 0 7px;
+  border-radius: 5px;
+  font-family: var(--code);
+  font-size: 10.5px;
+  font-weight: 800;
+  background: #e2f1da;
+  color: var(--green-ink);
+}
+.dp-code.bad {
+  background: #fbe2de;
+  color: var(--red-ink);
+}
+.dp-code.warn {
+  background: #fcf1cf;
+  color: var(--yellow-ink);
+}
+
+/* 旁白裡連到別的課 */
+.sim-say a.dp-link {
+  color: var(--blue-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 700;
+}
+
+.dp-setwin {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 8px 10px;
+  font-family: var(--ui);
+}
+.dp-setwin-foot {
+  font-size: 11px;
+  line-height: 1.55;
+  color: #6f6961;
+}
+.dp-setwin-foot b {
+  color: var(--ink);
+}
+
+/* 後台頁面裡的小表單 */
+.dp-form {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  font-size: 11px;
+}
+.dp-form label {
+  color: #7a7268;
+  font-weight: 700;
+}
+.dp-input {
+  display: flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid #cfc3b2;
+  border-radius: 6px;
+  background: #fff;
+  font-family: var(--code);
+  font-size: 11px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* 視窗裡留一點邊 */
+.dp-pad {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 9px 11px;
+  font-family: var(--ui);
+}
+
+/* ───────── apiGuard 面板 ───────── */
+.dp-gates {
+  font-family: var(--ui);
+}
+.dp-gates .ck {
+  gap: 4px;
+  padding: 3px 10px 6px;
+}
+.dp-gates .ck-item {
+  align-items: center;
+  padding: 3px 8px;
+}
+.dp-gates .ck-item > div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.dp-gates .ck-item b {
+  font-size: 11px;
+  white-space: nowrap;
+}
+.dp-gates .ck-item p {
+  margin: 0;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.dp-verdict {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 34px;
+  margin: 0 10px 9px;
+  padding: 5px 10px;
+  border: 1.25px dashed #cfc3b2;
+  border-radius: 8px;
+  font-family: var(--ui);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #7a7268;
+  animation: rise 0.3s var(--ease-out) both;
+}
+.dp-verdict.ok {
+  border-style: solid;
+  border-color: #a9cf96;
+  background: #f0f8ec;
+  color: var(--green-ink);
+}
+.dp-verdict.bad {
+  border-style: solid;
+  border-color: #e3a49a;
+  background: #fdf0ed;
+  color: var(--red-ink);
+}
+.dp-wait {
+  font-weight: 400;
+}
+
+/* ───────── 上傳頁 ───────── */
+.dp-file-pick {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.dp-file-ico {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 36px;
+  border: 1.25px solid #c94a3c;
+  border-radius: 4px 9px 4px 4px;
+  background: #fdf0ed;
+  font-family: var(--code);
+  font-size: 8.5px;
+  font-weight: 800;
+  color: var(--red-ink);
+}
+.dp-file-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+.dp-file-size {
+  font-family: var(--code);
+  font-size: 10.5px;
+  color: #7a7268;
+}
+.dp-cat {
+  display: grid;
+  place-items: center;
+  height: 78px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #fde8c8, #f6cfa0);
+  font-size: 40px;
+}
+.dp-console-in {
+  padding: 4px 10px;
+  border-bottom: 1px solid #eee5d8;
+  font-family: var(--code);
+  font-size: 10.5px;
+  color: #2a2622;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dp-console-in b {
+  color: #2f62a8;
+}

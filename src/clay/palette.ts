@@ -38,7 +38,7 @@ export function clay(color: string, gloss = 0.28) {
 }
 
 /** 封包（token）種類 */
-export type TokenKind = 'request' | 'response' | 'malicious' | 'cookie' | 'mail' | 'empty' | 'safe' | 'layers' | 'frame' | 'task' | 'micro'
+export type TokenKind = 'request' | 'response' | 'malicious' | 'cookie' | 'mail' | 'empty' | 'safe' | 'layers' | 'frame' | 'task' | 'micro' | 'secret' | 'file'
 
 export const TOKEN_COLOR: Record<TokenKind, string> = {
   request: CLAY.orange,
@@ -52,4 +52,6 @@ export const TOKEN_COLOR: Record<TokenKind, string> = {
   frame: CLAY.blue,
   task: CLAY.yellow,
   micro: CLAY.lav,
+  secret: CLAY.yellowDeep,
+  file: CLAY.white,
 }

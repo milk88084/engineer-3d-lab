@@ -1,0 +1,250 @@
+/* ═════════════ 找出問題 → 選對處理方式 ═════════════ */
+
+/* 左邊：可以點的每一行 */
+.sl-doc {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 7px 0;
+}
+.sl-row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  padding: 1px 12px 1px 0;
+  text-align: left;
+  border-left: 3px solid transparent;
+  font-family: var(--code);
+  font-size: 11.5px;
+  line-height: 1.62;
+  white-space: pre-wrap;
+  word-break: break-all;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.sl-row:hover:not(.locked) {
+  background: #fdf3d6;
+  border-left-color: #e0b647;
+}
+.sl-row:focus-visible {
+  outline: 2px solid var(--blue-ink);
+  outline-offset: -2px;
+}
+.sl-no {
+  flex: none;
+  width: 34px;
+  padding-right: 10px;
+  text-align: right;
+  color: #b9b0a2;
+  user-select: none;
+}
+.sl-text {
+  flex: 1;
+  min-width: 0;
+}
+.sl-row.dim .sl-text {
+  color: #a39a8e;
+}
+.sl-row.hit {
+  background: #fbe2de;
+  border-left-color: var(--red);
+}
+.sl-row.hit .sl-no {
+  color: var(--red-ink);
+  font-weight: 800;
+}
+.sl-row.miss {
+  background: #fdf6dd;
+  border-left-color: #d9a92c;
+  animation: sl-shake 0.36s ease;
+}
+@keyframes sl-shake {
+  25% {
+    transform: translateX(-3px);
+  }
+  75% {
+    transform: translateX(3px);
+  }
+}
+.sl-row.locked {
+  cursor: default;
+}
+
+/* 文字模式（AI 的報告、讀圖結果）：一段一段，不顯示行號 */
+.sl-doc.text {
+  gap: 3px;
+  padding: 10px 12px;
+}
+.sl-doc.text .sl-row {
+  padding: 3px 10px;
+  border-radius: 7px;
+  border-left-width: 3px;
+  font-family: var(--ui);
+  font-size: 12.5px;
+  line-height: 1.65;
+  word-break: normal;
+}
+
+/* 右邊：你的判斷 */
+.sl-judge {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 10px 12px 12px;
+}
+.sl-step h5 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 5px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.sl-step h5 i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.25px solid var(--ink);
+  background: #fff;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 800;
+}
+.sl-step.now h5 i {
+  background: var(--yellow);
+}
+.sl-step.done h5 i {
+  background: var(--green);
+}
+.sl-step.todo {
+  opacity: 0.4;
+}
+.sl-hint {
+  font-size: 11.5px;
+  color: #7a7268;
+}
+.sl-fb {
+  padding: 6px 10px;
+  border: 1.25px solid;
+  border-radius: 8px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  animation: rise 0.3s var(--ease-out) both;
+}
+.sl-fb.miss {
+  border-color: #e7cf86;
+  background: #fdf6dd;
+  color: #6b5010;
+}
+.sl-fb.found {
+  border-color: #b3d3ac;
+  background: #f0f8ec;
+  color: #2f5520;
+}
+.sl-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+.sl-opt {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 8px;
+  align-items: start;
+  padding: 6px 10px;
+  border: 1.25px solid #cfc3b2;
+  border-radius: 8px;
+  background: #fffdf8;
+  text-align: left;
+  font-size: 11.5px;
+  line-height: 1.55;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.12s;
+}
+.sl-opt:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: var(--yellow-2);
+}
+.sl-opt:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.sl-opt:disabled {
+  cursor: default;
+}
+.sl-opt i {
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  margin-top: 1px;
+  border-radius: 50%;
+  border: 1.25px solid #cfc3b2;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 800;
+}
+.sl-opt.ok {
+  border-color: #6ea24c;
+  background: #e2f1da;
+}
+.sl-opt.ok i {
+  border-color: #6ea24c;
+  background: var(--green);
+}
+.sl-opt.bad {
+  border-color: #e3a49a;
+  background: #fbe9e5;
+  opacity: 0.75;
+}
+.sl-opt.bad i {
+  border-color: var(--red);
+  background: var(--pink);
+  color: var(--red-ink);
+}
+.sl-opt code,
+.sl-fb code,
+.sl-take code {
+  font-family: var(--code);
+  font-size: 0.92em;
+  padding: 0 3px;
+  border-radius: 3px;
+  background: rgba(29, 27, 24, 0.07);
+}
+.sl-take {
+  margin-top: auto;
+  padding: 8px 11px;
+  border: 1.25px solid var(--ink-2);
+  border-radius: 9px;
+  background: var(--green-2);
+  font-size: 12px;
+  line-height: 1.6;
+  animation: rise 0.4s var(--ease-out) both;
+}
+.sl-take b {
+  display: block;
+  font-size: 10.5px;
+  color: var(--green-ink);
+}
+
+/* 下方：分數 */
+.sl-score {
+  align-items: center;
+}
+.sl .sim-say h2 {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

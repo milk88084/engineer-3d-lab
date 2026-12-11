@@ -1,0 +1,716 @@
+/* ═════════════ RAG、Agent 迴圈、AI 資安 ═════════════ */
+
+/* 段落顏色 */
+.agp-doc .c0,
+.agp-chunk.c0 {
+  --c: #f8e3a3;
+  --cd: #d9a92c;
+}
+.agp-doc .c1,
+.agp-chunk.c1 {
+  --c: #cfe6c0;
+  --cd: #6ea24c;
+}
+.agp-doc .c2,
+.agp-chunk.c2 {
+  --c: #ddd2f5;
+  --cd: #8f74d6;
+}
+.agp-doc .c3,
+.agp-chunk.c3 {
+  --c: #d3e3f7;
+  --cd: #4a8fe0;
+}
+.agp-doc .c4,
+.agp-chunk.c4 {
+  --c: #f9d5d0;
+  --cd: #d9574a;
+}
+
+.agp-foot {
+  flex: none;
+  padding: 4px 11px 6px;
+  border-top: 1px solid #e6dccd;
+  border-radius: 0 0 9.5px 9.5px;
+  background: #f6f1e8;
+  font-family: var(--ui);
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #6f6961;
+}
+.agp-empty {
+  margin: auto;
+  font-family: var(--ui);
+  font-size: 11.5px;
+  color: #a39a8e;
+}
+
+/* ───────── 原始文件 ───────── */
+.agp-doc {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 8px 12px;
+  font-family: var(--ui);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.agp-doc-row {
+  position: relative;
+}
+.agp-line {
+  padding: 1px 8px 1px 10px;
+  border-left: 3px solid transparent;
+  white-space: pre-wrap;
+  transition:
+    background 0.45s,
+    border-color 0.45s;
+}
+.agp-line.head {
+  font-weight: 800;
+  color: var(--ink);
+}
+.agp-line[class*=' c'] {
+  background: var(--c);
+  border-left-color: var(--cd);
+}
+.agp-line.hl {
+  background: #fdf0c4;
+  border-left-color: #d9a92c;
+  font-weight: 600;
+  animation: agp-hl 1.2s ease both;
+}
+@keyframes agp-hl {
+  0%,
+  30% {
+    background: var(--yellow);
+  }
+}
+.agp-cut {
+  position: relative;
+  height: 9px;
+  margin: 1px 0;
+  animation: agp-cut-in 0.45s var(--ease-out) both;
+}
+.agp-cut::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4px;
+  border-top: 1.5px dashed var(--ink-2);
+}
+.agp-cut span {
+  position: absolute;
+  left: -2px;
+  top: -6px;
+  font-size: 13px;
+  line-height: 1;
+  background: #fffdf8;
+  color: var(--ink);
+}
+@keyframes agp-cut-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ───────── 切好的段落 ───────── */
+.agp-chunks {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px;
+  font-family: var(--ui);
+}
+.agp-chunk {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: 9px;
+  padding: 4px 9px;
+  border: 1.25px solid var(--cd);
+  border-left-width: 5px;
+  border-radius: 8px;
+  background: #fffdf8;
+  font-size: 11px;
+  line-height: 1.45;
+  animation: rise 0.35s var(--ease-out) both;
+  transition:
+    opacity 0.35s,
+    background 0.35s,
+    box-shadow 0.35s;
+}
+.agp-chunk-no {
+  font-family: var(--code);
+  font-size: 11px;
+  color: var(--cd);
+}
+.agp-chunk-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.agp-chunk-title {
+  font-weight: 800;
+  font-size: 11.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.agp-chunk-text {
+  color: #5a544c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.agp-chunk-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+}
+.agp-chunk-side em {
+  font-style: normal;
+  font-family: var(--code);
+  font-size: 11px;
+  font-weight: 800;
+}
+.agp-chunk-side small {
+  font-size: 9.5px;
+  color: #8a8175;
+  white-space: nowrap;
+}
+.agp-chunk.hit {
+  background: var(--c);
+  box-shadow: 2px 2px 0 0 var(--ink-2);
+}
+.agp-chunk.bad {
+  border-color: var(--red);
+  background: #fbe2de;
+  box-shadow: 2px 2px 0 0 var(--red);
+}
+.agp-chunk.cut {
+  border-style: dashed;
+  border-color: var(--red);
+  background: #fdf0ed;
+}
+.agp-chunk.dim {
+  border-color: #ddd2c2;
+  background: #fbf8f3;
+}
+.agp-chunk.dim > * {
+  opacity: 0.42;
+}
+.agp-chunks.compact .agp-chunk {
+  padding: 3px 9px;
+}
+.agp-chunks.compact .agp-chunk-main {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 8px;
+}
+.agp-chunks.compact .agp-chunk-title {
+  flex: none;
+}
+.agp-chunks.compact .agp-chunk-side {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 7px;
+}
+.agp-chunk.fresh {
+  animation:
+    rise 0.35s var(--ease-out) both,
+    ctx-flash 1.4s ease both;
+}
+
+/* ───────── 意思地圖 ───────── */
+.agp-map {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 4px 8px;
+}
+.agp-map svg {
+  max-width: 100%;
+  max-height: 100%;
+  overflow: visible;
+}
+.agp-map-pt circle {
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  transition: r 0.3s;
+  animation: agp-pop 0.45s var(--ease-spring) both;
+}
+.agp-map-pt.c0 circle {
+  fill: #f6d778;
+}
+.agp-map-pt.c1 circle {
+  fill: #a8dc7a;
+}
+.agp-map-pt.c2 circle {
+  fill: #b9a3ea;
+}
+.agp-map-pt.c3 circle {
+  fill: #9cc3f0;
+}
+.agp-map-pt.c4 circle {
+  fill: #f0a59b;
+}
+.agp-map-pt text,
+.agp-map-q text {
+  font-family: var(--ui);
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--ink-2);
+  paint-order: stroke;
+  stroke: #fffdf8;
+  stroke-width: 3px;
+}
+.agp-map-pt.hit circle {
+  stroke-width: 2.2;
+}
+.agp-map-pt.bad circle {
+  stroke: var(--red);
+  stroke-width: 2.4;
+}
+.agp-map-pt.bad text {
+  fill: var(--red-ink);
+}
+.agp-map-q polygon {
+  fill: var(--orange, #f2a65a);
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  animation: agp-pop 0.5s var(--ease-spring) both;
+}
+.agp-map-q text {
+  fill: var(--ink);
+}
+.agp-map-link {
+  stroke: var(--ink-2);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 3;
+  animation: agp-draw 0.6s ease both;
+}
+.agp-map-link.bad {
+  stroke: var(--red);
+}
+@keyframes agp-pop {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes agp-draw {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ───────── 引用 ───────── */
+.agp-cite {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 2px;
+  padding: 0 7px 0 2px;
+  border: 1.25px solid #a9cf96;
+  border-radius: 99px;
+  background: #eef7e8;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--green-ink);
+  white-space: nowrap;
+  vertical-align: 1px;
+  transition:
+    background 0.25s,
+    box-shadow 0.25s;
+}
+.agp-cite b {
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--green-ink);
+  color: #fff;
+  font-size: 9.5px;
+}
+.agp-cite.on {
+  background: var(--green);
+  box-shadow: 0 0 0 2.5px rgba(110, 162, 76, 0.35);
+}
+.agp-cite.bad {
+  border-color: #e3a49a;
+  background: #fdf0ed;
+  color: var(--red-ink);
+}
+.agp-cite.bad b {
+  background: var(--red);
+}
+
+/* ───────── Agent 迴圈 ───────── */
+.agp-dial {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 6px 10px 8px;
+  font-family: var(--ui);
+}
+.agp-dial-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.agp-dial-ring ellipse {
+  fill: none;
+  stroke: #cfc3b2;
+  stroke-width: 2.2;
+  stroke-dasharray: 5 4;
+  vector-effect: non-scaling-stroke;
+}
+.agp-dial.warn .agp-dial-ring ellipse {
+  stroke: #e0b647;
+}
+.agp-dial.danger .agp-dial-ring ellipse {
+  stroke: var(--red);
+}
+.agp-dial-arrow {
+  position: absolute;
+  font-size: 13px;
+  line-height: 1;
+  color: #b9b0a2;
+  transform: translate(-50%, -50%) rotate(var(--r));
+  transition:
+    color 0.25s,
+    transform 0.25s;
+}
+.agp-dial-arrow.on {
+  color: var(--ink);
+  transform: translate(-50%, -50%) rotate(var(--r)) scale(1.35);
+}
+.agp-dial-arrow.a1 {
+  left: 67%;
+  top: 23%;
+  --r: 45deg;
+}
+.agp-dial-arrow.a2 {
+  left: 67%;
+  top: 77%;
+  --r: 135deg;
+}
+.agp-dial-arrow.a3 {
+  left: 33%;
+  top: 77%;
+  --r: -135deg;
+}
+.agp-dial-arrow.a4 {
+  left: 33%;
+  top: 23%;
+  --r: -45deg;
+}
+.agp-dial-mid {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+.agp-dial-mid b {
+  font-family: var(--code);
+  font-size: 15px;
+  font-weight: 800;
+  animation: agp-lap 0.4s var(--ease-spring) both;
+}
+.agp-dial.warn .agp-dial-mid b {
+  color: var(--yellow-ink);
+}
+.agp-dial.danger .agp-dial-mid b {
+  color: var(--red-ink);
+}
+.agp-dial-mid em {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 700;
+  color: #7a7268;
+}
+@keyframes agp-lap {
+  from {
+    transform: scale(1.5);
+  }
+}
+.agp-st {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 2px 10px;
+  border: 1.25px solid #cfc3b2;
+  border-radius: 99px;
+  background: #fffdf8;
+  font-size: 11px;
+  font-weight: 700;
+  color: #8a8175;
+  white-space: nowrap;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+.agp-st.on {
+  border-color: var(--ink);
+  background: var(--yellow);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 0 var(--ink);
+}
+.agp-st.edge {
+  transform: none;
+  font-size: 10.5px;
+  border-style: dashed;
+}
+.agp-st.edge.in {
+  left: 0;
+  top: 0;
+}
+.agp-st.edge.out {
+  left: 0;
+  bottom: 0;
+}
+.agp-st.edge.stop {
+  right: 0;
+  bottom: 0;
+}
+.agp-st.edge.on {
+  border-style: solid;
+}
+.agp-st.edge.on.safe {
+  background: var(--green);
+}
+.agp-st.edge.on.warn {
+  background: var(--yellow);
+}
+.agp-st.edge.on.bad {
+  border-color: var(--red);
+  background: var(--pink);
+  color: var(--red-ink);
+  box-shadow: 2px 2px 0 0 var(--red);
+}
+
+/* ───────── 失敗案例 ───────── */
+.agp-fails {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 8px 10px;
+  font-family: var(--ui);
+}
+.agp-fail {
+  padding: 6px 10px 7px;
+  border: 1.25px solid #e9b3ab;
+  border-radius: 9px;
+  background: #fdf0ed;
+  animation: rise 0.4s var(--ease-out) both;
+}
+.agp-fail.warn {
+  border-color: #e7cf86;
+  background: #fdf8e6;
+}
+.agp-fail h6 {
+  margin: 0 0 3px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.agp-fail dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 9px;
+  row-gap: 1px;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.agp-fail dt {
+  font-weight: 800;
+  color: #8a8175;
+}
+.agp-fail dd {
+  margin: 0;
+  color: #3e3a34;
+}
+.agp-fail code {
+  font-family: var(--code);
+  font-size: 10.5px;
+}
+
+/* ───────── 資安：被藏起來的字、可疑內容 ───────── */
+.agp-hidden {
+  color: #fffdf8;
+  font-size: 2px;
+  line-height: 1;
+}
+.agp-hidden.shown {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  outline: 1.75px dashed var(--red);
+  outline-offset: 1px;
+  background: rgba(249, 213, 208, 0.75);
+  color: var(--red-ink);
+  font-size: 11px;
+  line-height: 1.55;
+  animation: mk-in 0.5s var(--ease-spring) both;
+}
+.agp-mail {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #2c2823;
+}
+.agp-mail-meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  margin-bottom: 6px;
+  font-size: 10.5px;
+  color: #7a7268;
+}
+.agp-mail-meta b {
+  font-weight: 700;
+}
+.agp-field {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  column-gap: 8px;
+  font-size: 11.5px;
+  line-height: 1.75;
+}
+.agp-field b {
+  font-weight: 600;
+  color: #7a7268;
+}
+.agp-ai {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+.agp-ai-warn {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--yellow-ink);
+}
+.agp-ai-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--lav-ink);
+}
+
+/* ───────── Agent 的規則 ───────── */
+.agp-rules {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 11px;
+  font-family: var(--ui);
+}
+.agp-rules h6 {
+  margin: 0 0 3px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #7a7268;
+}
+.agp-rule {
+  display: grid;
+  grid-template-columns: 17px 1fr auto;
+  align-items: center;
+  column-gap: 7px;
+  margin-bottom: 3px;
+  padding: 3px 8px;
+  border: 1.25px solid #d6e6cc;
+  border-radius: 7px;
+  background: #f6fbf2;
+  font-size: 11px;
+  line-height: 1.45;
+  transition:
+    background 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.agp-rule i {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--green-ink);
+  font-style: normal;
+  font-size: 9.5px;
+  font-weight: 800;
+}
+.agp-rule em {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+  animation: note-in 0.4s var(--ease-spring) both;
+}
+.agp-rule.hit {
+  border-color: var(--ink);
+  background: var(--yellow-2, #fdf3d6);
+  box-shadow: 2px 2px 0 0 var(--ink);
+}
+.agp-rule.hit i {
+  background: var(--yellow);
+  color: var(--yellow-ink);
+}
+.agp-rule.hit em {
+  color: var(--yellow-ink);
+}
+.agp-rule.block {
+  border-color: var(--ink);
+  background: #fdf0ed;
+  box-shadow: 2px 2px 0 0 var(--ink);
+}
+.agp-rule.block i {
+  background: var(--pink);
+  color: var(--red-ink);
+}
+.agp-rule.block em {
+  color: var(--red-ink);
+}
+
+/* ───────── 資安：面板內距 ───────── */
+.agp-raw {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 8px 12px;
+}
+.agp-pad {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 7px 11px;
+}

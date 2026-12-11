@@ -1,0 +1,644 @@
+/* ═════════════ 系統整合章節 ═════════════ */
+
+/* ───────── 時間軸 ───────── */
+.ta {
+  flex: none;
+  padding: 44px 26px 46px;
+  font-family: var(--ui);
+}
+.ta-track {
+  position: relative;
+  height: 4px;
+}
+.ta-line {
+  position: absolute;
+  inset: 0;
+  border-radius: 99px;
+  background: #d8cebf;
+}
+.ta-tick {
+  position: absolute;
+  top: 12px;
+  transform: translateX(-50%);
+  font-family: var(--code);
+  font-size: 9.5px;
+  color: #a39a8e;
+  white-space: nowrap;
+}
+.ta-tick::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -10px;
+  width: 1px;
+  height: 6px;
+  background: #c9bfb0;
+}
+.ta-span {
+  position: absolute;
+  top: -5px;
+  height: 14px;
+  border-radius: 4px;
+}
+.ta-span em {
+  position: absolute;
+  left: 50%;
+  top: 31px;
+  transform: translateX(-50%);
+  font-style: normal;
+  font-size: 9.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.ta-span.wait {
+  background: repeating-linear-gradient(90deg, #f3dfa0 0 5px, transparent 5px 9px);
+}
+.ta-span.wait em {
+  color: var(--yellow-ink);
+}
+.ta-span.down {
+  background: repeating-linear-gradient(135deg, #e9c4bd 0 4px, #f7e3df 4px 8px);
+}
+.ta-span.down em {
+  color: var(--red-ink);
+}
+.ta-span.run {
+  background: #cfe3b2;
+}
+.ta-span.run em {
+  color: var(--green-ink);
+}
+.ta-now {
+  position: absolute;
+  top: -14px;
+  width: 2px;
+  height: 32px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: var(--blue-ink);
+  transition: left 0.25s linear;
+}
+.ta-ev {
+  position: absolute;
+  top: 2px;
+  transform: translate(-50%, -50%);
+  animation: ta-in 0.35s var(--ease-spring) both;
+}
+@keyframes ta-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+}
+.ta-ev > i {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink-2);
+  background: #fff;
+  font-style: normal;
+  font-family: var(--code);
+  font-size: 10px;
+  font-weight: 800;
+}
+.ta-lbl {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  white-space: nowrap;
+  line-height: 1.3;
+}
+.ta-ev.below .ta-lbl {
+  bottom: auto;
+  top: 24px;
+}
+.ta-lbl b {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.ta-lbl span {
+  font-size: 9.5px;
+  color: #7a7268;
+}
+.ta-ev.ok > i {
+  border-color: #5d8f3f;
+  background: var(--green);
+  color: var(--green-ink);
+}
+.ta-ev.bad > i {
+  border-color: var(--red);
+  background: var(--pink);
+  color: var(--red-ink);
+}
+.ta-ev.bad .ta-lbl b {
+  color: var(--red-ink);
+}
+.ta-ev.warn > i {
+  border-color: #c9962a;
+  background: var(--yellow);
+  color: var(--yellow-ink);
+}
+.ta-ev.now > i {
+  border-color: var(--blue-ink);
+  background: var(--blue);
+  color: var(--blue-ink);
+  box-shadow: 0 0 0 4px rgba(74, 143, 224, 0.22);
+}
+.ta-ev.todo > i {
+  border-style: dashed;
+  border-color: #b9b0a2;
+}
+.ta-ev.todo .ta-lbl,
+.ta-ev.skip .ta-lbl {
+  opacity: 0.55;
+}
+.ta-ev.skip > i {
+  border-color: #c9bfb0;
+  background: #f1ece4;
+  color: #a39a8e;
+}
+
+/* ───────── 逾時長條 ───────── */
+.tb {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 10px 12px;
+  font-family: var(--ui);
+}
+.tb-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.tb-head b {
+  font-size: 11.5px;
+}
+.tb-val {
+  font-family: var(--code);
+  font-size: 11px;
+  font-weight: 700;
+}
+.tb-val em {
+  font-style: normal;
+  font-weight: 400;
+  color: #8a8175;
+}
+.tb-track {
+  position: relative;
+  height: 12px;
+  border: 1.25px solid #cfc3b2;
+  border-radius: 99px;
+  background: #f6f1e8;
+}
+.tb-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 99px;
+  background: #9cc3f0;
+  transition: width 0.12s linear;
+}
+.tb-limit {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ink-2);
+}
+.tb-limit::after {
+  content: '上限';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 8.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.tb-row.ok .tb-fill {
+  background: #9fcf7f;
+}
+.tb-row.bad .tb-fill {
+  background: #ee8b7f;
+}
+.tb-row.bad .tb-val {
+  color: var(--red-ink);
+}
+.tb-row.ok .tb-val {
+  color: var(--green-ink);
+}
+.tb-row.idle {
+  opacity: 0.5;
+}
+.tb-note {
+  margin-top: 4px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #6f6961;
+}
+.tb-row.bad .tb-note {
+  color: var(--red-ink);
+}
+.tb-row.ok .tb-note {
+  color: var(--green-ink);
+}
+
+/* ───────── 登入頁 ───────── */
+.lp {
+  flex: 1;
+  display: grid;
+  place-items: center;
+}
+.lp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 250px;
+  padding: 11px 16px 11px;
+  border: 1px solid #ddd2c2;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 8px 20px -14px rgba(60, 40, 20, 0.5);
+  animation: rise 0.35s var(--ease-out) both;
+}
+.lp-card h4 {
+  margin: 0 0 2px;
+  font-size: 14px;
+  font-weight: 800;
+}
+.lp-hint {
+  margin: -2px 0 2px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #7a7268;
+}
+.lp-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #6f6961;
+}
+.lp-field {
+  display: flex;
+  align-items: center;
+  height: 25px;
+  padding: 0 9px;
+  border: 1.25px solid #cfc3b2;
+  border-radius: 7px;
+  background: #fffdf8;
+  font-family: var(--code);
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+.lp-field.code {
+  letter-spacing: 0.3em;
+}
+.lp-field.focus {
+  border-color: #4a8fe0;
+  box-shadow: 0 0 0 3px rgba(74, 143, 224, 0.15);
+}
+.lp-field .ph {
+  font-style: normal;
+  color: #b9b0a2;
+  letter-spacing: 0.02em;
+}
+.lp-caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 13px;
+  margin-left: 1px;
+  background: var(--ink);
+  animation: bw-blink 1s steps(1) infinite;
+}
+.lp-btn {
+  display: grid;
+  place-items: center;
+  height: 28px;
+  margin-top: 3px;
+  border-radius: 8px;
+  background: var(--ap, #4a4640);
+  color: #fffdf8;
+  font-size: 12px;
+  font-weight: 800;
+  transition: transform 0.12s;
+}
+.lp-btn.pressed {
+  transform: scale(0.95);
+  filter: brightness(0.9);
+}
+.lp-error {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #fbe2de;
+  font-size: 10.5px;
+  color: var(--red-ink);
+}
+.lp-foot {
+  font-size: 10px;
+  line-height: 1.5;
+  color: #8a8175;
+  text-align: center;
+}
+
+/* ───────── API 文件頁 ───────── */
+.apidoc {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  background: #fbfaf7;
+  font-family: var(--ui);
+  color: #2c2823;
+}
+.apidoc-side {
+  flex: none;
+  width: 100px;
+  padding: 12px 8px;
+  border-right: 1px solid #e6dccd;
+  background: #f2f5f1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 10.5px;
+}
+.apidoc-side b {
+  margin: 0 0 6px 6px;
+  font-size: 11px;
+  color: #3d6b47;
+}
+.apidoc-side span {
+  padding: 3px 7px;
+  border-radius: 5px;
+  color: #6f6961;
+  white-space: nowrap;
+}
+.apidoc-side span.on {
+  background: #fff;
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: inset 2px 0 0 #5b8f6a;
+}
+.apidoc-main {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.apidoc-ep {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--code);
+  font-size: 12px;
+  font-weight: 700;
+}
+.apidoc-ep i {
+  padding: 1px 7px;
+  border-radius: 5px;
+  background: #3d8a4f;
+  color: #fff;
+  font-style: normal;
+  font-size: 10px;
+}
+.apidoc-sec {
+  padding: 5px 9px 6px;
+  border: 1.25px solid transparent;
+  border-radius: 8px;
+  transition:
+    background 0.3s,
+    border-color 0.3s;
+}
+.apidoc-sec h6 {
+  margin: 0 0 3px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.apidoc-sec p,
+.apidoc-sec li {
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: #4a4640;
+}
+.apidoc-sec ul {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.apidoc-sec code {
+  font-family: var(--code);
+  font-size: 10px;
+  padding: 0 3px;
+  border-radius: 3px;
+  background: rgba(29, 27, 24, 0.07);
+}
+.apidoc-sec.hot {
+  border-color: #e0b647;
+  background: #fdf6dd;
+}
+.apidoc-sec.done {
+  border-color: #b3d3ac;
+  background: #f3faef;
+}
+
+/* ───────── 後台頁裡的表格（執行紀錄） ───────── */
+.runs {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 10.5px;
+}
+.runs th,
+.runs td {
+  height: 24px;
+  padding: 0 6px;
+  border-bottom: 1px solid #ece4d7;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.runs th {
+  height: 21px;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #8a8175;
+}
+.runs td.mono {
+  font-family: var(--code);
+  font-size: 10px;
+}
+.runs tr.sel td {
+  background: #e3eefa;
+}
+.runs tr.sel td:first-child {
+  box-shadow: inset 3px 0 0 #4a8fe0;
+}
+
+/* ───────── SSO：三種做法並排 ───────── */
+.proto {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  font-family: var(--ui);
+}
+.proto-item {
+  padding: 6px 9px 7px;
+  border: 1.25px solid #e3d9ca;
+  border-radius: 8px;
+  background: #fffdf8;
+  animation: rise 0.35s var(--ease-out) both;
+}
+.proto-item h6 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 3px;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.proto-item h6 em {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 700;
+  color: #7a7268;
+}
+.proto-item p {
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #5a544c;
+}
+.proto-item .http {
+  margin-top: 4px;
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: #f6f1e8;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.proto-item.on {
+  border-color: var(--ink);
+  background: var(--yellow-2);
+  box-shadow: 2px 2px 0 0 var(--ink);
+}
+.proto-item.ldap.on {
+  background: #fdf0ed;
+}
+.tb-foot {
+  margin-top: auto;
+  padding: 6px 9px;
+  border: 1.25px dashed #e3a49a;
+  border-radius: 8px;
+  background: #fdf0ed;
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: var(--red-ink);
+}
+.tb {
+  flex: 1;
+  min-height: 0;
+}
+
+/* ───────── SSO：回到系統、等待換證明 ───────── */
+.sso-wait {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 40px;
+  font-family: var(--ui);
+  text-align: center;
+}
+.sso-wait b {
+  font-size: 12px;
+  color: #7a7268;
+}
+.sso-wait p {
+  max-width: 330px;
+  padding: 9px 12px;
+  border: 1.25px solid #b8cfee;
+  border-radius: 9px;
+  background: #f1f6fd;
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: #2c3e57;
+  animation: rise 0.35s var(--ease-out) both;
+}
+.sso-wait code {
+  font-family: var(--code);
+  font-size: 10.5px;
+  padding: 0 3px;
+  border-radius: 3px;
+  background: rgba(29, 27, 24, 0.07);
+}
+.sso-spin {
+  width: 22px;
+  height: 22px;
+  border: 2.5px solid #d8cebf;
+  border-top-color: #2f62a8;
+  border-radius: 50%;
+  animation: sso-spin 0.9s linear infinite;
+}
+@keyframes sso-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ───────── 排程：資料表下方的小結、空白提示 ───────── */
+.sch-sum {
+  margin: 8px 10px;
+  padding: 7px 10px;
+  border: 1.25px solid;
+  border-radius: 8px;
+  font-family: var(--ui);
+  font-size: 11px;
+  line-height: 1.6;
+  animation: rise 0.35s var(--ease-out) both;
+}
+.sch-sum.danger {
+  border-color: #e9b3ab;
+  background: #fdf0ed;
+  color: var(--red-ink);
+}
+.sch-sum.safe {
+  border-color: #b3d3ac;
+  background: #f0f8ec;
+  color: var(--green-ink);
+}
+.sch-sum code {
+  font-family: var(--code);
+  font-size: 10.5px;
+  padding: 0 3px;
+  border-radius: 3px;
+  background: rgba(29, 27, 24, 0.07);
+}
+.sch-empty {
+  margin: auto;
+  font-family: var(--ui);
+  font-size: 11.5px;
+  color: #a39a8e;
+}

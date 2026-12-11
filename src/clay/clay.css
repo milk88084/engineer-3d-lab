@@ -195,6 +195,12 @@
 .pin-token.frame {
   background: var(--blue);
 }
+.pin-token.secret {
+  background: var(--yellow);
+}
+.pin-token.file {
+  background: var(--green-2);
+}
 .pin-token.task {
   background: var(--yellow);
 }

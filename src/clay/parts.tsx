@@ -460,6 +460,215 @@ export function TimerClock({ busy = false }: { busy?: boolean }) {
   )
 }
 
+/* ───────────── AI（Agent / 大型語言模型）：一顆機器人頭（思考時眼睛閃、天線發亮） ───────────── */
+
+const EYE: Record<'idle' | 'danger' | 'warn' | 'safe', string> = { idle: '#c9f2a2', danger: '#ff8a7a', warn: '#ffe08a', safe: '#c9f2a2' }
+
+export function BotHead({ busy = false, tone = 'idle', color = CLAY.blue }: { busy?: boolean; tone?: 'idle' | 'danger' | 'warn' | 'safe'; color?: string }) {
+  const eyes = useRef<THREE.Group>(null)
+  const bulb = useRef<THREE.MeshBasicMaterial>(null)
+  const eyeMat = useRef<THREE.MeshBasicMaterial>(null)
+  const eyeColor = useMemo(() => new THREE.Color(), [])
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime
+    // 思考中：眼睛左右掃動；平常偶爾眨眼
+    if (eyes.current) {
+      eyes.current.position.x = busy ? Math.sin(t * 5) * 0.07 : 0
+      const blink = !busy && t % 3.6 < 0.12 ? 0.15 : 1
+      eyes.current.scale.y = blink
+    }
+    if (bulb.current) {
+      const k = busy ? 0.5 + 0.5 * Math.sin(t * 10) : 0.25
+      bulb.current.color.set(CLAY.yellow).lerp(new THREE.Color('#fffbe0'), k)
+    }
+    if (eyeMat.current) eyeMat.current.color.copy(eyeColor.set(EYE[tone]))
+  })
+  return (
+    // 臉轉向鏡頭
+    <group rotation={[0, Math.PI / 4, 0]}>
+      {/* 脖子與底座 */}
+      <mesh position={[0, 0.12, 0]} castShadow>
+        <cylinderGeometry args={[0.5, 0.58, 0.24, 32]} />
+        <meshPhysicalMaterial {...clay(CLAY.greyDeep, 0.15)} />
+        <Ink px={1.4} />
+      </mesh>
+      {/* 頭 */}
+      <RoundedBox args={[1.5, 1.14, 1.2]} radius={0.3} smoothness={5} position={[0, 0.86, 0]} castShadow receiveShadow>
+        <meshPhysicalMaterial {...clay(color)} />
+        <Ink />
+      </RoundedBox>
+      {/* 臉：深色面板 */}
+      <RoundedBox args={[1.12, 0.66, 0.08]} radius={0.16} smoothness={4} position={[0, 0.88, 0.585]}>
+        <meshPhysicalMaterial {...clay(CLAY.plumDeep, 0.5)} />
+      </RoundedBox>
+      <group ref={eyes} position={[0, 0.92, 0.632]}>
+        {[-0.24, 0.24].map((x) => (
+          <mesh key={x} position={[x, 0, 0]}>
+            <circleGeometry args={[0.11, 24]} />
+            <meshBasicMaterial ref={x < 0 ? eyeMat : undefined} color={EYE[tone]} toneMapped={false} />
+          </mesh>
+        ))}
+      </group>
+      {/* 嘴巴：一排小點 */}
+      {[-0.12, 0, 0.12].map((x) => (
+        <mesh key={x} position={[x, 0.7, 0.632]}>
+          <circleGeometry args={[0.03, 10]} />
+          <meshBasicMaterial color={EYE[tone]} toneMapped={false} />
+        </mesh>
+      ))}
+      {/* 耳朵 */}
+      {[-0.8, 0.8].map((x) => (
+        <mesh key={x} position={[x, 0.86, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
+          <cylinderGeometry args={[0.2, 0.2, 0.14, 24]} />
+          <meshPhysicalMaterial {...clay(CLAY.lav)} />
+          <Ink px={1.3} />
+        </mesh>
+      ))}
+      {/* 天線 */}
+      <mesh position={[0, 1.58, 0]}>
+        <cylinderGeometry args={[0.035, 0.035, 0.32, 10]} />
+        <meshPhysicalMaterial {...clay(CLAY.slate, 0.2)} />
+      </mesh>
+      <mesh position={[0, 1.78, 0]} castShadow>
+        <sphereGeometry args={[0.13, 20, 20]} />
+        <meshBasicMaterial ref={bulb} color={CLAY.yellow} toneMapped={false} />
+        <Ink px={1.3} />
+      </mesh>
+    </group>
+  )
+}
+
+/* ───────────── 文件 / 試算表：兩張立著的紙（處理中會輕輕翻動） ───────────── */
+
+export function DocSheet({ variant = 'doc', busy = false, tone = 'idle' }: { variant?: 'doc' | 'sheet'; busy?: boolean; tone?: 'idle' | 'danger' | 'warn' | 'safe' }) {
+  const front = useRef<THREE.Group>(null)
+  useFrame(({ clock }) => {
+    if (front.current) front.current.rotation.x = busy ? -0.08 + Math.sin(clock.elapsedTime * 8) * 0.06 : -0.08
+  })
+  const head = tone === 'danger' ? CLAY.coral : tone === 'warn' ? CLAY.yellow : tone === 'safe' ? CLAY.green : variant === 'sheet' ? CLAY.greenDeep : CLAY.blue
+  const W = 1.1
+  const Hh = 1.42
+  return (
+    <group rotation={[0, Math.PI / 4, 0]}>
+      {/* 後面那一張 */}
+      <RoundedBox args={[W, Hh, 0.06]} radius={0.03} smoothness={2} position={[0.12, Hh / 2 + 0.04, -0.2]} rotation={[-0.08, 0, 0.04]} castShadow>
+        <meshPhysicalMaterial {...clay(CLAY.cream, 0.1)} />
+        <Ink px={1.4} />
+      </RoundedBox>
+      <group ref={front} position={[0, 0.02, 0]} rotation={[-0.08, 0, 0]}>
+        <RoundedBox args={[W, Hh, 0.07]} radius={0.03} smoothness={2} position={[0, Hh / 2, 0]} castShadow receiveShadow>
+          <meshPhysicalMaterial {...clay(CLAY.white, 0.1)} />
+          <Ink px={1.5} />
+        </RoundedBox>
+        {/* 標題列 */}
+        <mesh position={[0, Hh - 0.2, 0.038]}>
+          <planeGeometry args={[W - 0.2, 0.18]} />
+          <meshBasicMaterial color={head} />
+        </mesh>
+        {variant === 'sheet' ? (
+          // 試算表：格線
+          <group position={[0, Hh / 2 - 0.12, 0.038]}>
+            {[0, 1, 2, 3, 4].map((r) => (
+              <mesh key={`r${r}`} position={[0, 0.36 - r * 0.2, 0.001]}>
+                <planeGeometry args={[W - 0.2, 0.018]} />
+                <meshBasicMaterial color={INK} transparent opacity={0.35} />
+              </mesh>
+            ))}
+            {[-1, 0, 1].map((c) => (
+              <mesh key={`c${c}`} position={[c * 0.26, -0.04, 0.001]}>
+                <planeGeometry args={[0.018, 0.8]} />
+                <meshBasicMaterial color={INK} transparent opacity={0.35} />
+              </mesh>
+            ))}
+          </group>
+        ) : (
+          // 文件：幾行字
+          <group position={[0, Hh / 2 - 0.1, 0.038]}>
+            {[0.86, 0.7, 0.8, 0.5, 0.74].map((w, i) => (
+              <mesh key={i} position={[-(W - 0.2) / 2 + (w * (W - 0.2)) / 2, 0.32 - i * 0.17, 0.001]}>
+                <planeGeometry args={[w * (W - 0.2), 0.055]} />
+                <meshBasicMaterial color={INK} transparent opacity={0.42} />
+              </mesh>
+            ))}
+          </group>
+        )}
+        {/* 狀態標記：危險是驚嘆號、安全是打勾 */}
+        {(tone === 'danger' || tone === 'safe') && (
+          <group position={[W / 2 - 0.12, 0.22, 0.06]}>
+            <mesh>
+              <circleGeometry args={[0.2, 24]} />
+              <meshBasicMaterial color={tone === 'danger' ? CLAY.red : CLAY.greenDeep} />
+            </mesh>
+            {tone === 'danger' ? (
+              <>
+                <mesh position={[0, 0.04, 0.002]}>
+                  <planeGeometry args={[0.055, 0.17]} />
+                  <meshBasicMaterial color={CLAY.white} />
+                </mesh>
+                <mesh position={[0, -0.1, 0.002]}>
+                  <circleGeometry args={[0.032, 10]} />
+                  <meshBasicMaterial color={CLAY.white} />
+                </mesh>
+              </>
+            ) : (
+              <>
+                <mesh position={[-0.05, -0.03, 0.002]} rotation={[0, 0, 0.75]}>
+                  <planeGeometry args={[0.05, 0.12]} />
+                  <meshBasicMaterial color={CLAY.white} />
+                </mesh>
+                <mesh position={[0.035, 0.01, 0.002]} rotation={[0, 0, -0.65]}>
+                  <planeGeometry args={[0.05, 0.22]} />
+                  <meshBasicMaterial color={CLAY.white} />
+                </mesh>
+              </>
+            )}
+          </group>
+        )}
+      </group>
+    </group>
+  )
+}
+
+/* ───────────── 鑰匙（密鑰、token）：立在小底座上，使用中會慢慢轉 ───────────── */
+
+export function KeyProp({ busy = false }: { busy?: boolean }) {
+  const spin = useRef<THREE.Group>(null)
+  useFrame((_, delta) => {
+    if (spin.current) spin.current.rotation.y += Math.min(delta, 0.05) * (busy ? 2.6 : 0.5)
+  })
+  return (
+    <group>
+      <mesh position={[0, 0.09, 0]} castShadow receiveShadow>
+        <cylinderGeometry args={[0.55, 0.6, 0.18, 36]} />
+        <meshPhysicalMaterial {...clay(CLAY.cream, 0.15)} />
+        <Ink px={1.4} />
+      </mesh>
+      <group ref={spin} position={[0, 0.18, 0]}>
+        {/* 把手（圓環） */}
+        <mesh position={[0, 1.18, 0]} castShadow>
+          <torusGeometry args={[0.3, 0.11, 16, 36]} />
+          <meshPhysicalMaterial {...clay(CLAY.yellowDeep, 0.5)} />
+          <Ink px={1.4} />
+        </mesh>
+        {/* 鑰匙桿 */}
+        <mesh position={[0, 0.5, 0]} castShadow>
+          <cylinderGeometry args={[0.075, 0.075, 0.82, 16]} />
+          <meshPhysicalMaterial {...clay(CLAY.yellowDeep, 0.5)} />
+          <Ink px={1.3} />
+        </mesh>
+        {/* 鑰匙齒 */}
+        {[0.18, 0.38].map((y, i) => (
+          <mesh key={y} position={[0.13, y, 0]} castShadow>
+            <boxGeometry args={[0.2, i === 0 ? 0.12 : 0.1, 0.1]} />
+            <meshPhysicalMaterial {...clay(CLAY.yellowDeep, 0.5)} />
+            <Ink px={1.2} />
+          </mesh>
+        ))}
+      </group>
+    </group>
+  )
+}
+
 /* ───────────── 筆電（螢幕會依狀態換畫面） ───────────── */
 
 export type ScreenState = 'page' | 'loading' | 'infected' | 'exec' | 'leak' | 'safe' | 'blocked' | 'mail' | 'locked' | 'dark'
@@ -885,6 +1094,44 @@ export function TokenMesh({ kind }: { kind: TokenKind }) {
             <planeGeometry args={[0.17, 0.06]} />
             <meshBasicMaterial color={CLAY.orange} />
           </mesh>
+        </group>
+      )
+    case 'secret':
+      return (
+        <group rotation={[0.3, 0, 0.5]}>
+          <mesh position={[0, 0.14, 0]} castShadow>
+            <torusGeometry args={[0.11, 0.045, 12, 24]} />
+            <meshPhysicalMaterial {...clay(CLAY.yellowDeep, 0.5)} />
+            <Ink px={1.2} />
+          </mesh>
+          <mesh position={[0, -0.1, 0]}>
+            <cylinderGeometry args={[0.035, 0.035, 0.32, 10]} />
+            <meshPhysicalMaterial {...clay(CLAY.yellowDeep, 0.5)} />
+            <Ink px={1.1} />
+          </mesh>
+          <mesh position={[0.06, -0.2, 0]}>
+            <boxGeometry args={[0.09, 0.06, 0.05]} />
+            <meshPhysicalMaterial {...clay(CLAY.yellowDeep, 0.5)} />
+          </mesh>
+        </group>
+      )
+    case 'file':
+      return (
+        <group rotation={[0.3, 0.35, 0]}>
+          <RoundedBox args={[0.36, 0.46, 0.05]} radius={0.02} smoothness={2} castShadow>
+            <meshPhysicalMaterial {...clay(CLAY.white, 0.2)} />
+            <Ink px={1.3} />
+          </RoundedBox>
+          <mesh position={[0, 0.15, 0.027]}>
+            <planeGeometry args={[0.26, 0.06]} />
+            <meshBasicMaterial color={CLAY.greenDeep} />
+          </mesh>
+          {[0.04, -0.06, -0.16].map((y) => (
+            <mesh key={y} position={[0, y, 0.027]}>
+              <planeGeometry args={[0.26, 0.03]} />
+              <meshBasicMaterial color={INK} transparent opacity={0.4} />
+            </mesh>
+          ))}
         </group>
       )
     case 'task':

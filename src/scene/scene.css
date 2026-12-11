@@ -126,51 +126,77 @@
   --below: 43px;
   --above: 110px;
 }
-.node-anchor.evil {
+.node-anchor.n-evil {
   --above: 128px;
 }
-.node-anchor.database {
+.node-anchor.n-database {
   --below: 31px;
   --above: 92px;
 }
-.node-anchor.shield {
+.node-anchor.n-shield {
   --below: 16px;
   --above: 88px;
 }
-.node-anchor.gpu {
+.node-anchor.n-gpu {
   --below: 46px;
   --above: 70px;
 }
-.node-anchor.gpu .node-name {
+.node-anchor.n-gpu .node-name {
   background: var(--lav-2, #ece4fb);
 }
-.node-anchor.dns {
+.node-anchor.n-dns {
   --below: 30px;
   --above: 94px;
 }
-.node-anchor.cache {
+.node-anchor.n-cache {
   --below: 40px;
   --above: 90px;
 }
-.node-anchor.loop {
+.node-anchor.n-loop {
   --below: 37px;
   --above: 64px;
 }
-.node-anchor.timer {
+.node-anchor.n-timer {
   --below: 24px;
   --above: 90px;
 }
-.node-anchor.dns .node-name,
-.node-anchor.cache .node-name {
+.node-anchor.n-bot {
+  --below: 40px;
+  --above: 108px;
+}
+.node-anchor.n-bot .node-name {
+  background: var(--blue-2);
+}
+.node-anchor.n-doc,
+.node-anchor.n-sheet {
+  --below: 28px;
+  --above: 86px;
+}
+.node-anchor.n-sheet .node-name {
+  background: var(--green-2);
+}
+.node-anchor.n-key {
+  --below: 26px;
+  --above: 96px;
+}
+.node-anchor.n-key .node-name {
+  background: var(--yellow-2);
+}
+.node-anchor.n-person {
+  --below: 24px;
+  --above: 84px;
+}
+.node-anchor.n-dns .node-name,
+.node-anchor.n-cache .node-name {
   background: var(--yellow-2);
 }
 /* Event Loop：下方是封包進出的路，名牌改放在上面 */
-.node-anchor.loop .node-name {
+.node-anchor.n-loop .node-name {
   top: auto;
   bottom: var(--above);
   background: var(--lav-2, #ece4fb);
 }
-.node-anchor.loop .node-info {
+.node-anchor.n-loop .node-info {
   bottom: calc(var(--above) + 30px);
 }
 .node-name {
@@ -195,14 +221,14 @@
     opacity 0.3s,
     transform 0.2s var(--ease-spring);
 }
-.node-anchor.evil .node-name {
+.node-anchor.n-evil .node-name {
   background: var(--pink-2);
 }
 .node-name.hot {
   background: var(--green);
   transform: translateX(-50%) scale(1.06);
 }
-.node-anchor.evil .node-name.hot {
+.node-anchor.n-evil .node-name.hot {
   background: var(--pink);
 }
 .node-anchor.off .node-name {

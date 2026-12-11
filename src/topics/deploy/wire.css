@@ -1,0 +1,377 @@
+/* ═════════════ 部署資安速查（notes-deploy） ═════════════ */
+
+.dn-layers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.dn-layer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 11px 11px;
+  border: var(--bw) solid var(--ink);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-key-2);
+  animation: rise 0.45s var(--ease-out) both;
+}
+.dn-layer:nth-child(2) {
+  animation-delay: 0.05s;
+}
+.dn-layer:nth-child(3) {
+  animation-delay: 0.1s;
+}
+.dn-layer:nth-child(4) {
+  animation-delay: 0.15s;
+}
+.dn-layer.yellow {
+  background: var(--yellow-2);
+}
+.dn-layer.lav {
+  background: var(--lav-2);
+}
+.dn-layer.green {
+  background: var(--green-2);
+}
+.dn-layer.pink {
+  background: var(--pink-2);
+}
+.dn-layer b {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 900;
+}
+.dn-layer > span:last-child {
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.dn-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dn-checks li {
+  display: grid;
+  grid-template-columns: 15px 1fr;
+  gap: 8px;
+  align-items: start;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.dn-checks li i {
+  width: 13px;
+  height: 13px;
+  margin-top: 4px;
+  border: 1.25px solid var(--ink-2);
+  border-radius: 3.5px;
+  background: #fff;
+}
+.dn-checks code,
+.dn-ai code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: rgba(29, 27, 24, 0.06);
+}
+.dn-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: auto;
+  font-size: 11.5px !important;
+  color: var(--muted) !important;
+}
+.dn-more a {
+  color: var(--blue-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dn-ai {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.dn-ai section {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fffdf8;
+}
+.dn-ai h4 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 800;
+}
+@media (max-width: 900px) {
+  .dn-layers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dn-ai {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ═════════════ 課程：會員中心的個人資料頁 ═════════════ */
+
+.wr-page .ap-head {
+  height: 30px;
+}
+.wr-page .ap-body {
+  padding: 10px 13px;
+}
+
+.wr-form {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: 360px;
+}
+.wr-field {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+}
+.wr-field > span {
+  color: #7a7268;
+  font-weight: 700;
+}
+.wr-field > b {
+  height: 24px;
+  display: flex;
+  align-items: center;
+  padding: 0 9px;
+  border: 1px solid #d6cbbb;
+  border-radius: 6px;
+  background: #fff;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.wr-form-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+  padding-left: 82px;
+}
+.wr-save {
+  display: inline-flex;
+  align-items: center;
+  height: 27px;
+  padding: 0 16px;
+  border-radius: 7px;
+  background: #c27a3a;
+  color: #fffdf8;
+  font-size: 11.5px;
+  font-weight: 800;
+  transition:
+    transform 0.12s,
+    filter 0.12s;
+}
+.wr-save.pressed {
+  transform: scale(0.94);
+  filter: brightness(0.9);
+}
+.wr-save.saving {
+  opacity: 0.7;
+}
+.wr-toast {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  animation: rise 0.3s var(--ease-out) both;
+}
+.wr-toast.safe {
+  color: var(--green-ink);
+}
+.wr-toast.danger {
+  color: var(--red-ink);
+}
+
+/* 「寫進 log 之前先問」：四個問題排成 2×2 */
+.wr-ask {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.wr-ask .ck {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 7px 9px;
+}
+.wr-ask .ck-item {
+  padding: 4px 8px;
+}
+
+/* 終端機裡的「看得到 / 看不到」 */
+.wr-seen {
+  color: #ffd9d2;
+}
+.wr-hex {
+  color: #8f879a;
+  letter-spacing: 0.04em;
+}
+
+/* ═════════════ 課程：安全公告、Dependabot PR ═════════════ */
+
+.wr-adv {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 12px;
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+.wr-adv-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.wr-adv-head h5 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+}
+.wr-sev {
+  display: inline-flex;
+  align-items: center;
+  height: 19px;
+  padding: 0 8px;
+  border-radius: 99px;
+  background: var(--red);
+  color: #fffdf8;
+  font-size: 10px;
+  font-weight: 800;
+}
+.wr-adv p {
+  margin: 0;
+  color: var(--ink-2);
+}
+.wr-adv code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: rgba(29, 27, 24, 0.06);
+}
+.wr-ver {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid #e2d8c9;
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 11px;
+}
+.wr-ver > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 9px;
+}
+.wr-ver > div + div {
+  border-left: 1px solid #e2d8c9;
+}
+.wr-ver b {
+  font-size: 10px;
+  color: #7a7268;
+}
+.wr-ver span {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+.wr-ver .bad {
+  background: #fdf0ed;
+}
+.wr-ver .good {
+  background: #f3faef;
+}
+.wr-you {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  animation: rise 0.35s var(--ease-out) both;
+}
+.wr-you.danger {
+  background: #fbe2de;
+  color: var(--red-ink);
+}
+.wr-you.safe {
+  background: #e2f1da;
+  color: var(--green-ink);
+}
+
+.wr-pr {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.wr-pr-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.wr-pr-state {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 99px;
+  background: #3f8f4f;
+  color: #fffdf8;
+  font-size: 10px;
+  font-weight: 800;
+}
+.wr-pr-state.merged {
+  background: #7a5bc4;
+}
+.wr-pr-meta {
+  font-size: 10.5px;
+  color: #7a7268;
+}
+.wr-diff {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.6;
+  border: 1px solid #e2d8c9;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.wr-diff div {
+  padding: 0 8px;
+  white-space: pre;
+}
+.wr-diff .del {
+  background: #fbe2de;
+  color: #8a2b20;
+}
+.wr-diff .add {
+  background: #e2f1da;
+  color: #2f5520;
+}
+.wr-diff .ctx {
+  color: #a39a8e;
+}
+.wr-bad {
+  color: var(--red-ink);
+}
