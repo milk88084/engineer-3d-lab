@@ -50,7 +50,7 @@ export interface BgTab {
 function Favicon({ site, loading }: { site: SiteKind; loading?: boolean }) {
   if (loading) return <span className="bw-fav spin" />
   return (
-    <span className={`bw-fav ${site}`}>
+    <span className={`bw-fav f-${site}`}>
       {site === 'forum' && (
         <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
           <circle cx="6" cy="10" r="2.6" />

@@ -1,0 +1,467 @@
+/* ═════════════ 導入專案流程：訪談、白板、規格書、範圍 ═════════════ */
+
+/* ───────── 對話 ───────── */
+.dv-talk {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 7px;
+  padding: 10px 12px;
+  background: #fbf8f3;
+  font-family: var(--ui);
+}
+.dv-msg {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  animation: rise 0.35s var(--ease-out) both;
+}
+.dv-msg.dv-m-me {
+  flex-direction: row-reverse;
+}
+.dv-who {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 30px;
+  height: 20px;
+  padding: 0 6px;
+  border: 1.25px solid var(--ink);
+  border-radius: 99px;
+  background: var(--yellow-2);
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.dv-msg.dv-m-me .dv-who {
+  background: var(--blue-2);
+}
+.dv-bubble {
+  max-width: 82%;
+  padding: 6px 10px;
+  border: 1.25px solid #ddd2c2;
+  border-radius: 10px;
+  border-bottom-left-radius: 3px;
+  background: #fff;
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+.dv-msg.dv-m-me .dv-bubble {
+  border-color: var(--ink-2);
+  border-radius: 10px;
+  border-bottom-right-radius: 3px;
+  background: #e8f0fb;
+}
+.dv-msg.danger .dv-bubble {
+  border-color: #e9b3ab;
+  background: #fdf0ed;
+}
+.dv-msg.safe .dv-bubble {
+  border-color: #b3d3ac;
+  background: #f0f8ec;
+}
+.dv-msg.warn .dv-bubble {
+  border-color: #e7cf86;
+  background: #fdf6dd;
+}
+.dv-msg.dv-m-note {
+  justify-content: center;
+}
+.dv-msg.dv-m-note .dv-bubble {
+  max-width: 100%;
+  padding: 2px 10px;
+  border: none;
+  border-radius: 99px;
+  background: #efe8dc;
+  color: #7a7268;
+  font-size: 10.5px;
+}
+.dv-caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 12px;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: var(--ink);
+  animation: dv-blink 1s steps(1) infinite;
+}
+@keyframes dv-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ───────── 白板 ───────── */
+.dv-board {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #fff;
+  background-image: radial-gradient(#ece4d7 1px, transparent 1px);
+  background-size: 14px 14px;
+  font-family: var(--ui);
+}
+.dv-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dv-step {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 10px 5px 7px;
+  border: 1.25px solid #d9cdb9;
+  border-radius: 7px;
+  background: #fdf6dd;
+  box-shadow: 1px 2px 0 0 #e3d6bd;
+  animation: rise 0.4s var(--ease-out) both;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+.dv-step i {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1.25px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+.dv-step b {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.dv-step span {
+  display: block;
+  font-size: 10px;
+  color: #7a7268;
+}
+.dv-step em {
+  font-style: normal;
+  font-family: var(--code);
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #6f6961;
+}
+.dv-step.pain {
+  border-color: #e09a8f;
+  background: #fbe2de;
+  box-shadow: 1px 2px 0 0 #e9b3ab;
+}
+.dv-step.pain i {
+  border-color: var(--red-ink);
+  background: var(--red-ink);
+  color: #fff;
+}
+.dv-step.pain em {
+  color: var(--red-ink);
+}
+.dv-step.ok {
+  background: #f3f8ec;
+  border-color: #cfe0bd;
+  box-shadow: 1px 2px 0 0 #dbe8cc;
+}
+.dv-step.odd {
+  border-style: dashed;
+}
+.dv-step.fresh {
+  animation: dv-pop 0.6s var(--ease-out) both;
+}
+@keyframes dv-pop {
+  0% {
+    transform: scale(0.96);
+  }
+  45% {
+    transform: scale(1.025);
+  }
+}
+.dv-sticky {
+  align-self: flex-end;
+  max-width: 78%;
+  padding: 6px 10px;
+  border: 1.25px dashed #c9a74c;
+  border-radius: 6px;
+  background: #fff6d6;
+  font-size: 10.5px;
+  line-height: 1.5;
+  transform: rotate(-1.2deg);
+  animation: rise 0.4s var(--ease-out) both;
+}
+.dv-sticky b {
+  color: var(--yellow-ink);
+}
+.dv-board-foot {
+  margin-top: auto;
+  padding: 6px 10px;
+  border: 1.25px solid var(--ink-2);
+  border-radius: 8px;
+  background: var(--card);
+  font-size: 11px;
+  line-height: 1.5;
+  animation: rise 0.4s var(--ease-out) both;
+}
+.dv-board-foot b {
+  color: var(--red-ink);
+}
+.dv-board-foot strong {
+  color: var(--green-ink);
+}
+
+/* ───────── 文件 ───────── */
+.dv-doc {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 12px;
+  background: #fffdf8;
+  font-family: var(--ui);
+}
+.dv-part h6 {
+  margin: 0 0 2px;
+  padding-bottom: 2px;
+  border-bottom: 1.25px solid var(--ink-2);
+  font-size: 11px;
+  font-weight: 800;
+}
+.dv-part.wait h6 {
+  border-bottom-color: #ddd2c2;
+  color: #a39a8e;
+}
+.dv-wait {
+  margin: 0;
+  padding: 2px 6px;
+  font-size: 10.5px;
+  color: #b3aa9d;
+}
+.dv-row {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  column-gap: 10px;
+  padding: 2px 6px;
+  border-bottom: 1px solid #f0e9dd;
+  font-size: 11px;
+  line-height: 1.5;
+  animation: rise 0.35s var(--ease-out) both;
+}
+.dv-row b {
+  font-weight: 700;
+  color: #6f6961;
+}
+.dv-row s {
+  margin-right: 6px;
+  color: #b3aa9d;
+}
+.dv-row.danger {
+  background: #fbe2de;
+}
+.dv-row.safe {
+  background: #e2f1da;
+}
+.dv-row.warn {
+  background: #fcf1cf;
+}
+.dv-row.fresh {
+  animation: dv-fresh 1.4s ease both;
+}
+@keyframes dv-fresh {
+  0% {
+    background: #fff2b8;
+  }
+}
+
+/* ───────── 範圍 ───────── */
+.dv-scope-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  font-family: var(--ui);
+}
+.dv-scope {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.dv-col {
+  border: 1.25px solid var(--ink-2);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+.dv-col h6 {
+  margin: 0;
+  padding: 4px 8px;
+  border-bottom: 1.25px solid var(--ink-2);
+  font-size: 11px;
+  font-weight: 800;
+}
+.dv-col.now h6 {
+  background: var(--green);
+}
+.dv-col.later h6 {
+  background: var(--yellow);
+}
+.dv-col.no h6 {
+  background: #e9e2d6;
+}
+.dv-col ul {
+  margin: 0;
+  padding: 5px 8px 7px 22px;
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+.dv-col li {
+  margin: 2px 0;
+  animation: rise 0.35s var(--ease-out) both;
+}
+.dv-col.no li {
+  color: #7a7268;
+}
+
+/* ───────── 名詞小卡 ───────── */
+.dv-gloss {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 5px 9px;
+  border: 1.25px solid var(--ink-2);
+  border-radius: 8px;
+  background: var(--blue-2);
+  font-family: var(--ui);
+  font-size: 11px;
+  line-height: 1.5;
+  animation: rise 0.4s var(--ease-out) both;
+}
+.dv-gloss b {
+  flex: none;
+  padding: 0 7px;
+  border-radius: 99px;
+  background: #fff;
+  border: 1px solid var(--ink-2);
+  font-size: 10.5px;
+}
+.dv-gloss.yellow {
+  background: var(--yellow-2);
+}
+.dv-gloss.green {
+  background: var(--green-2);
+}
+.dv-gloss.pink {
+  background: var(--pink-2);
+}
+
+/* 面板裡的留白與排列 */
+.dv-pad {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 9px 11px;
+  font-family: var(--ui);
+}
+
+/* 「翻譯」：一句話可能有好幾種意思 */
+.dv-meaning {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.dv-quote {
+  padding: 7px 11px;
+  border: 1.25px solid var(--ink);
+  border-radius: 9px;
+  background: var(--yellow-2);
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+}
+.dv-maybe {
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 9px;
+  border: 1.25px dashed #cfc3b2;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 11px;
+  animation: rise 0.35s var(--ease-out) both;
+}
+.dv-maybe i {
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 800;
+  color: #a39a8e;
+  text-align: center;
+}
+.dv-maybe em {
+  font-style: normal;
+  font-size: 10px;
+  color: #8a8175;
+  white-space: nowrap;
+}
+.dv-maybe.hit {
+  border-style: solid;
+  border-color: var(--red-ink);
+  background: #fbe2de;
+}
+.dv-maybe.hit i,
+.dv-maybe.hit em {
+  color: var(--red-ink);
+  font-weight: 800;
+}
+.dv-maybe.out {
+  opacity: 0.45;
+}
+
+/* 測試環境的橫幅 */
+.dv-env {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border: 1.25px solid var(--ink-2);
+  border-radius: 7px;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.dv-env.test {
+  background: var(--yellow-2);
+  color: var(--yellow-ink);
+}
+.dv-env.prod {
+  background: var(--green-2);
+  color: var(--green-ink);
+}
+.dv-env.warn {
+  background: var(--pink-2);
+  color: var(--red-ink);
+}

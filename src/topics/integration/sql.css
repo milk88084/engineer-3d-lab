@@ -1,0 +1,462 @@
+/* ═════════════ SQL 與資料庫基本功 / SQL 練習台 ═════════════ */
+
+/* ───────── 資料表 ───────── */
+.sq-tbl {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.sq-tbl table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-family: var(--code);
+  font-size: 11px;
+}
+.sq-tbl th {
+  padding: 3px 8px 2px;
+  text-align: left;
+  vertical-align: bottom;
+  font-weight: 700;
+  background: #f3ece0;
+  border-bottom: 1.25px solid #d8cdbb;
+  border-right: 1px solid #e6dccb;
+}
+.sq-tbl th code {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-family: var(--code);
+  font-size: 10.5px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sq-tbl th small {
+  display: block;
+  font-family: var(--ui);
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #8a8175;
+  white-space: nowrap;
+}
+.sq-tbl td {
+  padding: 2px 8px;
+  border-bottom: 1px solid #ece4d7;
+  border-right: 1px solid #ece4d7;
+  line-height: 1.45;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    opacity 0.25s;
+}
+.sq-tbl th.hl {
+  background: #f9e7a6;
+}
+.sq-tbl td.hl {
+  font-weight: 800;
+}
+.sq-tbl tr.hit td {
+  background: #e2f1da;
+}
+.sq-tbl tr.dim td {
+  color: #b5ab9d;
+}
+.sq-tbl tr.bad td {
+  background: #fbe2de;
+  color: #8f1f17;
+}
+.sq-tbl tr.g1 td {
+  background: #e3eefb;
+}
+.sq-tbl tr.g2 td {
+  background: #f9eccb;
+}
+.sq-tbl tr.g3 td {
+  background: #ece4fb;
+}
+.sq-tbl tr.g4 td {
+  background: #f6e1d9;
+}
+.sq-tbl tr.strike td:not(.sq-note) {
+  text-decoration: line-through;
+  text-decoration-color: var(--red);
+  color: #a39a8e;
+}
+.sq-tbl tr.fresh {
+  animation: sq-in 0.5s var(--ease-out) both;
+}
+@keyframes sq-in {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+.sq-tbl td.sq-note {
+  border-right: 0;
+  font-family: var(--ui);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #6b6358;
+}
+.sq-tbl tr.hit td.sq-note {
+  color: var(--green-ink);
+}
+.sq-tbl tr.bad td.sq-note {
+  color: var(--red-ink);
+}
+.sq-tbl tr.sq-empty td {
+  padding: 10px 8px;
+  text-align: center;
+  font-family: var(--ui);
+  color: #9a9184;
+  white-space: normal;
+}
+.sq-more {
+  padding: 4px 10px;
+  font-family: var(--ui);
+  font-size: 10.5px;
+  color: #8a8175;
+}
+
+/* ───────── 一句結論 ───────── */
+.sq-verdict {
+  margin: 8px 10px 10px;
+  padding: 6px 10px;
+  border: 1.25px solid;
+  border-radius: 8px;
+  font-family: var(--ui);
+  font-size: 11.5px;
+  line-height: 1.6;
+  animation: rise 0.35s var(--ease-out) both;
+}
+.sq-verdict.good {
+  border-color: #b3d3ac;
+  background: #f0f8ec;
+  color: #2f5520;
+}
+.sq-verdict.bad {
+  border-color: #e3a49a;
+  background: #fbe9e5;
+  color: #7c2118;
+}
+.sq-verdict.info {
+  border-color: #cdbfe9;
+  background: #f4effc;
+  color: #4b3a78;
+}
+
+/* ───────── 課程：一個面板裡放好幾張表 ───────── */
+.sq-stack {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 10px 10px;
+}
+.sq-pair {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 10px;
+  align-items: start;
+}
+.sq-cap {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0 0 4px;
+  font-family: var(--ui);
+  font-size: 11px;
+  font-weight: 800;
+}
+.sq-cap code {
+  font-family: var(--code);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: rgba(29, 27, 24, 0.07);
+}
+.sq-cap em {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 10.5px;
+  color: #8a8175;
+}
+.sq-box {
+  border: 1.25px solid #d8cdbb;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #fffdf8;
+}
+
+/* ───────── 索引：一頁一頁翻 vs. 先查目錄 ───────── */
+.sq-race {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  font-family: var(--ui);
+}
+.sq-lane {
+  padding: 9px 11px 10px;
+  border: 1.25px solid #d8cdbb;
+  border-radius: 9px;
+  background: #fffdf8;
+  transition: opacity 0.3s;
+}
+.sq-lane.off {
+  opacity: 0.35;
+}
+.sq-lane h6 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.sq-lane h6 em {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 11px;
+  color: #8a8175;
+}
+.sq-pages {
+  display: grid;
+  grid-template-columns: repeat(40, 1fr);
+  gap: 2px;
+  height: 26px;
+}
+.sq-pages i {
+  border-radius: 2px;
+  background: #ece4d7;
+  transition: background 0.15s;
+}
+.sq-pages i.read {
+  background: #f3c57a;
+}
+.sq-pages i.hit {
+  background: #6ea24c;
+}
+.sq-toc {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-height: 26px;
+  font-size: 11px;
+}
+.sq-toc b {
+  padding: 2px 7px;
+  border: 1.25px solid var(--ink-2);
+  border-radius: 6px;
+  background: var(--lav-2);
+  font-family: var(--code);
+  font-size: 10.5px;
+}
+.sq-toc span {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: #e2f1da;
+  font-family: var(--code);
+  font-size: 10.5px;
+  animation: sq-in 0.4s var(--ease-out) both;
+}
+.sq-stat {
+  display: flex;
+  gap: 14px;
+  margin-top: 7px;
+  font-size: 11px;
+  color: #6b6358;
+}
+.sq-stat b {
+  font-family: var(--code);
+  font-size: 13px;
+  color: var(--ink);
+}
+.sq-lane.slow .sq-stat b.t {
+  color: var(--red-ink);
+}
+.sq-lane.fast .sq-stat b.t {
+  color: var(--green-ink);
+}
+.sq-race-foot {
+  margin-top: auto;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #f6efe3;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #5c544a;
+}
+.sq-race-foot b {
+  color: var(--ink);
+}
+
+/* ───────── 練習台 ───────── */
+.sq-box.used {
+  border-color: var(--ink-2);
+  box-shadow: 0 0 0 2px #f9e7a6;
+}
+.sq-null {
+  padding: 0 4px;
+  border-radius: 3px;
+  background: #f1e9fb;
+  color: #6b54a8;
+  font-style: italic;
+}
+.sl-opt.sq-opt {
+  align-items: start;
+}
+.sl-opt.sq-opt i {
+  font-size: 9.5px;
+}
+.sl-opt.sq-opt .sq-sql {
+  display: block;
+  padding: 0;
+  background: none;
+  font-family: var(--code);
+  font-size: 11px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.sl-opt.sq-opt.sq-last {
+  box-shadow: 0 0 0 2px rgba(29, 27, 24, 0.12);
+  opacity: 1;
+}
+.sq-err {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 10px 12px 0;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: #2b2723;
+  font-family: var(--ui);
+  font-size: 11.5px;
+  color: #f4b9ae;
+  animation: rise 0.3s var(--ease-out) both;
+}
+.sq-err code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--code);
+  font-size: 11px;
+  color: #ff9f8f;
+}
+.sq-err span {
+  color: #e9e0d2;
+}
+
+/* ───────── 查詢視窗下方的白話對照 ───────── */
+.sq-plain {
+  margin: 0 12px 10px;
+  padding: 7px 10px 8px;
+  border: 1.25px dashed #cdbfe9;
+  border-radius: 8px;
+  background: #f8f4fd;
+  font-family: var(--ui);
+  font-size: 11.5px;
+  line-height: 1.55;
+  animation: rise 0.35s var(--ease-out) both;
+}
+.sq-plain {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 14px;
+  row-gap: 3px;
+}
+.sq-plain dt {
+  grid-column: 1 / -1;
+  margin-bottom: 1px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #6b54a8;
+}
+.sq-plain div {
+  display: contents;
+}
+.sq-plain b {
+  font-family: var(--code);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.sq-plain span {
+  color: #4a443d;
+}
+
+/* 表頭：中文意思放同一行 */
+.sq-tbl.flat th code,
+.sq-tbl.flat th small {
+  display: inline;
+}
+.sq-tbl.flat th small {
+  margin-left: 5px;
+}
+
+/* 練習台：右邊「你的答案」 */
+.sq-judge {
+  gap: 12px;
+}
+.sq-judge .sl-step h5 em {
+  margin-left: 4px;
+}
+.sq-res-tag {
+  font-style: normal;
+  font-size: 10.5px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1.25px solid;
+}
+.sq-res-tag.ok {
+  border-color: #6ea24c;
+  background: #e2f1da;
+  color: var(--green-ink);
+}
+.sq-res-tag.bad {
+  border-color: #e3a49a;
+  background: #fbe9e5;
+  color: var(--red-ink);
+}
+.sq-res {
+  margin-top: 6px;
+}
+.sq-res.err {
+  border: 0;
+  background: none;
+}
+.sq-res .sq-err {
+  margin: 0;
+}
+.sq-say-uses {
+  display: block;
+  margin-top: 2px;
+  color: #6b54a8;
+}
+.sq-say-uses b {
+  margin-right: 6px;
+  padding: 0 6px;
+  border-radius: 4px;
+  border: 1px solid #cdbfe9;
+  background: #f8f4fd;
+  font-size: 0.88em;
+}
+.sq-say-uses code,
+.sim-say code {
+  font-family: var(--code);
+}

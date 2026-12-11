@@ -1,0 +1,391 @@
+/* ═════════════ 課程總覽：左邊選課程，右邊看課表 ═════════════ */
+.ovc {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 14px;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding-top: 4px;
+}
+
+/* ───────── 左：課程清單 ───────── */
+.ovc-side {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ovc-side-head {
+  padding: 8px 4px 12px;
+}
+.ovc-side-head h1 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 900;
+}
+.ovc-side-head p {
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.ovc-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 2px 4px 4px 2px;
+}
+.ovc-course {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px 10px 10px;
+  border: var(--bw) solid var(--line-2);
+  border-radius: 12px;
+  background: var(--card);
+  text-align: left;
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    box-shadow 0.15s,
+    transform 0.07s;
+}
+.ovc-course:hover {
+  border-color: var(--ink-2);
+  background: #fffdf8;
+}
+.ovc-course:active {
+  transform: translateY(1px);
+}
+.ovc-course.on {
+  border-color: var(--ink);
+  background: color-mix(in srgb, var(--ch) 30%, #fffdf8);
+  box-shadow: 3px 3px 0 0 var(--ink);
+}
+.ovc-no {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  border: 1.5px solid var(--ink);
+  border-radius: 9px;
+  background: var(--ch);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 800;
+}
+.ovc-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ovc-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14.5px;
+  font-weight: 800;
+}
+.ovc-tag {
+  padding: 0 6px;
+  border: 1.25px solid var(--ink-2);
+  border-radius: 5px;
+  background: var(--pink);
+  font-size: 10.5px;
+  line-height: 16px;
+}
+.ovc-desc {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  display: -webkit-box;
+  /* 清單裡只露一行，完整說明在右邊課表 */
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ovc-prog {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.ovc-bar {
+  flex: 1;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--line);
+  border: 1px solid var(--line-2);
+  overflow: hidden;
+}
+.ovc-bar.lg {
+  height: 9px;
+}
+.ovc-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: #8fbf62;
+  transition: width 0.5s var(--ease-out);
+}
+.ovc-side-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 6px 2px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.ovc-side-foot button {
+  font-size: 11.5px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ovc-side-foot button:hover {
+  color: var(--red-ink);
+}
+
+/* ───────── 右：選到的課程 ───────── */
+.ovc-detail {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: rise 0.35s var(--ease-out) both;
+}
+.ovc-head {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  padding: 22px 26px 18px;
+  border-bottom: 1.5px solid var(--ink-2);
+  background: color-mix(in srgb, var(--ch) 32%, #fffdf8);
+}
+.ovc-head-text {
+  flex: 1;
+  min-width: 0;
+}
+.ovc-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.ovc-pri {
+  padding: 0 7px;
+  border: 1.25px solid var(--ink-2);
+  border-radius: 5px;
+  font-size: 11px;
+  line-height: 18px;
+}
+.ovc-pri.P0 {
+  background: var(--pink);
+}
+.ovc-pri.P1 {
+  background: var(--yellow);
+}
+.ovc-pri.P2 {
+  background: var(--lav);
+}
+.ovc-head h2 {
+  margin-top: 4px;
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 900;
+}
+.ovc-head p {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.ovc-cta {
+  flex: none;
+  max-width: 46%;
+  height: 48px;
+  padding: 0 18px;
+  font-size: 14.5px;
+}
+.ovc-cta span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ovc-meter {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 26px 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.ovc-meter .ovc-bar {
+  max-width: 360px;
+}
+.ovc-meter b {
+  color: var(--ink);
+}
+
+/* 課表：每一步一行，用一條線串起來 */
+.ovc-steps {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0;
+  padding: 10px 18px 18px;
+  list-style: none;
+}
+.ovc-steps li {
+  position: relative;
+}
+.ovc-steps li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 27px;
+  top: 40px;
+  bottom: -6px;
+  border-left: 2px dotted var(--line-2);
+}
+.ovc-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 12px 9px 12px;
+  border: 1.5px solid transparent;
+  border-radius: 11px;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.ovc-step:hover {
+  background: rgba(80, 60, 35, 0.06);
+}
+.ovc-dot {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--ink-2);
+  border-radius: 50%;
+  background: var(--card);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 800;
+}
+.ovc-step.lab .ovc-dot {
+  background: var(--yellow-2);
+}
+.ovc-step.notes .ovc-dot {
+  border-radius: 9px;
+}
+.ovc-step.done .ovc-dot {
+  background: #8fbf62;
+  border-color: var(--ink);
+}
+.ovc-step-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.ovc-step-text b {
+  font-size: 14px;
+  font-weight: 800;
+}
+.ovc-step-text small {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ovc-step.done .ovc-step-text b {
+  color: var(--ink-2);
+}
+.ovc-kind {
+  flex: none;
+  font-size: 11px;
+  color: var(--faint);
+}
+.ovc-flag {
+  flex: none;
+  padding: 2px 9px;
+  border: 1.25px solid var(--ink);
+  border-radius: 999px;
+  background: var(--yellow);
+  font-size: 11px;
+  font-weight: 800;
+}
+.ovc-go {
+  flex: none;
+  color: var(--faint);
+  transition:
+    transform 0.15s,
+    color 0.15s;
+}
+.ovc-step:hover .ovc-go {
+  color: var(--ink);
+  transform: translateX(3px);
+}
+.ovc-step.next {
+  border-color: var(--ink);
+  background: color-mix(in srgb, var(--ch) 20%, #fffdf8);
+  box-shadow: 3px 3px 0 0 var(--ink);
+}
+.ovc-step.next .ovc-dot {
+  background: var(--ch);
+  border-color: var(--ink);
+}
+
+/* ───────── 窄螢幕：上下排、整頁捲動 ───────── */
+@media (max-width: 1000px) {
+  .ovc {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-y: auto;
+  }
+  .ovc-list {
+    overflow: visible;
+  }
+  .ovc-detail {
+    overflow: visible;
+  }
+  .ovc-steps {
+    overflow: visible;
+  }
+  .ovc-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ovc-cta {
+    max-width: none;
+  }
+  .ovc-kind {
+    display: none;
+  }
+}
+
+.ovc-note {
+  padding: 16px 26px 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}

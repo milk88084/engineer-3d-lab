@@ -669,6 +669,50 @@ export function KeyProp({ busy = false }: { busy?: boolean }) {
   )
 }
 
+/* ───────────── 雲（雲端服務：一朵浮在底座上的雲） ───────────── */
+
+export function CloudPuff({ busy = false, tone = 'idle' }: { busy?: boolean; tone?: 'idle' | 'danger' | 'warn' | 'safe' }) {
+  const float = useRef<THREE.Group>(null)
+  useFrame(({ clock }) => {
+    if (float.current) float.current.position.y = 0.95 + Math.sin(clock.elapsedTime * (busy ? 4 : 1.4)) * (busy ? 0.07 : 0.04)
+  })
+  // 雲本身一直是白的；狀態只染在底座上，不然整朵染綠會像花椰菜
+  const base = tone === 'danger' ? CLAY.coral : tone === 'warn' ? CLAY.yellow : tone === 'safe' ? CLAY.green : CLAY.blue
+  const stem = tone === 'danger' ? CLAY.coralDeep : tone === 'warn' ? CLAY.yellowDeep : tone === 'safe' ? CLAY.greenDeep : CLAY.blueDeep
+  // 幾顆球疊成一朵雲
+  const puffs: [number, number, number, number][] = [
+    [0, 0.12, 0, 0.5],
+    [-0.46, -0.04, 0.05, 0.36],
+    [0.46, -0.04, -0.05, 0.38],
+    [-0.2, 0.02, 0.3, 0.34],
+    [0.22, 0.0, 0.28, 0.33],
+    [0.05, -0.06, -0.3, 0.34],
+  ]
+  return (
+    <group>
+      <mesh position={[0, 0.07, 0]} castShadow receiveShadow>
+        <cylinderGeometry args={[0.7, 0.76, 0.14, 36]} />
+        <meshPhysicalMaterial {...clay(base, 0.15)} />
+        <Ink px={1.4} />
+      </mesh>
+      {/* 底座到雲的細柱：雲是「連得到」的服務 */}
+      <mesh position={[0, 0.45, 0]}>
+        <cylinderGeometry args={[0.05, 0.05, 0.62, 12]} />
+        <meshPhysicalMaterial {...clay(stem, 0.2)} />
+      </mesh>
+      <group ref={float} position={[0, 0.95, 0]}>
+        {puffs.map(([x, y, z, r], i) => (
+          <mesh key={i} position={[x, y, z]} castShadow>
+            <sphereGeometry args={[r, 24, 18]} />
+            <meshPhysicalMaterial {...clay(CLAY.white, 0.35)} />
+            <Ink px={1.3} />
+          </mesh>
+        ))}
+      </group>
+    </group>
+  )
+}
+
 /* ───────────── 筆電（螢幕會依狀態換畫面） ───────────── */
 
 export type ScreenState = 'page' | 'loading' | 'infected' | 'exec' | 'leak' | 'safe' | 'blocked' | 'mail' | 'locked' | 'dark'

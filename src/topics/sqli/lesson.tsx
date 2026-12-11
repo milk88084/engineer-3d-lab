@@ -161,7 +161,7 @@ export const sqli: SimLessonData = {
   id: 'sqli',
   title: 'SQL Injection',
   cast: CAST,
-  next: { label: '回到學習地圖', to: '/' },
+  next: { label: '回到課程總覽', to: '/' },
   beats: [
     /* ───────── 1. 正常登入 ───────── */
     {

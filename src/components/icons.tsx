@@ -245,3 +245,16 @@ export const IconDatabase = (p: P) => (
     <path d="M4.500 6.500v11c0 1.700 3.400 3 7.500 3s7.500-1.300 7.500-3v-11M4.500 12c0 1.700 3.400 3 7.500 3s7.500-1.300 7.500-3" />
   </Svg>
 )
+export const IconPin = (p: P) => (
+  <Svg {...p}>
+    <path d="M9 3.500h6M10 3.500v5.200L6.800 12.500h10.400L14 8.700V3.500" />
+    <path d="M12 12.500v8" />
+  </Svg>
+)
+export const IconHome = (p: P) => (
+  <Svg {...p}>
+    <path d="M3.500 11L12 4l8.500 7" />
+    <path d="M5.500 9.500V20h13V9.500" />
+    <path d="M10 20v-5.500h4V20" />
+  </Svg>
+)

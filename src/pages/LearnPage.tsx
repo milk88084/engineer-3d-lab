@@ -1,5 +1,11 @@
+import { dlvGolive } from '../topics/delivery/golive'
+import { dlvInterview } from '../topics/delivery/interview'
+import { infraCloud } from '../topics/infra/cloud'
+import { infraInstall } from '../topics/infra/install'
+import { infraNetwork } from '../topics/infra/network'
+import { infraServer } from '../topics/infra/server'
+import { intSql } from '../topics/integration/sql'
 import { Navigate, useParams } from 'react-router-dom'
-import { findItem } from '../course/registry'
 import { SimLesson } from '../lesson/SimLesson'
 import type { SimLessonData } from '../lesson/SimLesson'
 import { AppShell } from '../shell/AppShell'
@@ -60,17 +66,23 @@ const LESSONS: Record<string, SimLessonData> = {
   'ai-errors': aiErrors,
   'ai-guardrails': aiGuardrails,
   'ai-security': aiSecurity,
+  'int-sql': intSql,
+  'dlv-interview': dlvInterview,
+  'dlv-golive': dlvGolive,
+  'infra-network': infraNetwork,
+  'infra-server': infraServer,
+  'infra-cloud': infraCloud,
+  'infra-install': infraInstall,
 }
 
 /** 「學習」模式：依網址上的課程 id 顯示對應的課 */
 export default function LearnPage() {
   const { id = '' } = useParams()
   const lesson = LESSONS[id]
-  if (!lesson) return <Navigate to="/learn/xss-stored" replace />
-  const found = findItem(id)
+  if (!lesson) return <Navigate to="/learn" replace />
 
   return (
-    <AppShell mode="learn" activeId={id} layout="fill" crumb={found ? `${found.chapter.no}. ${found.chapter.title}` : undefined} title={lesson.title}>
+    <AppShell mode="learn" activeId={id} layout="fill" title={lesson.title}>
       {/* key：換課時整個重來 */}
       <SimLesson key={id} data={lesson} />
     </AppShell>

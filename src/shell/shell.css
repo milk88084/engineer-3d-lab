@@ -88,22 +88,137 @@
   white-space: nowrap;
 }
 .top-title {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
   min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 900;
 }
-.top-title span {
-  font-size: 11.5px;
+/* 這一章沒有的分頁 */
+.mode.off {
+  color: var(--faint);
+  cursor: not-allowed;
+}
+.mode.off:hover {
+  background: none;
+}
+
+/* 目前的課程：切換章節 */
+.chsw {
+  position: relative;
+  flex: none;
+  margin: 0 6px;
+}
+.chsw-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 260px;
+  height: 30px;
+  padding: 0 10px 0 9px;
+  border: var(--bw) solid var(--ink-2);
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: var(--shadow-key-2);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    background 0.15s,
+    transform 0.07s;
+}
+.chsw-btn:hover,
+.chsw-btn.on {
+  background: #fffdf8;
+}
+.chsw-btn:active {
+  transform: translateY(1px);
+}
+.chsw-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  border: 1.25px solid var(--ink);
+}
+.chsw-no {
+  font-family: var(--font-mono);
+  font-size: 11px;
   color: var(--muted);
+}
+.chsw-name {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.top-title b {
-  font-family: var(--font-serif);
-  font-size: 17px;
-  font-weight: 900;
+.chsw-chev {
+  flex: none;
+  color: var(--muted);
+  transform: rotate(90deg);
+}
+.chsw-menu {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 300px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  box-shadow: var(--shadow-card);
+  animation: rise 0.18s var(--ease-out) both;
+}
+.chsw-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 32px;
+  padding: 0 9px;
+  border-radius: 7px;
+  text-align: left;
+  font-size: 13px;
+}
+.chsw-opt:hover {
+  background: rgba(80, 60, 35, 0.07);
+}
+.chsw-opt.on {
+  background: var(--green);
+  font-weight: 700;
+  box-shadow: var(--shadow-key);
+}
+.chsw-opt-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chsw-opt-num {
+  flex: none;
+  font-size: 11px;
+  color: var(--muted);
+}
+.chsw-pri {
+  flex: none;
+  padding: 0 5px;
+  border: 1px solid var(--ink-2);
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 15px;
+}
+.chsw-pri.P0 {
+  background: var(--pink);
+}
+.chsw-pri.P1 {
+  background: var(--yellow);
+}
+.chsw-pri.P2 {
+  background: var(--lav);
 }
 
 /* 主體 */
@@ -119,7 +234,7 @@
   min-height: 0;
   padding: 0 12px 12px;
 }
-/* 內容 + 右欄（地圖、速查表） */
+/* 內容 + 右欄（速查表） */
 .content.cols {
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--right-w);
@@ -128,7 +243,7 @@
      .app 是 overflow: hidden，所以要讓這一層自己捲，內容才不會被切掉 */
   overflow-y: auto;
 }
-/* 整個區域都給教學舞台（課程、實驗室） */
+/* 整個區域都給內容（課程、實驗室、總覽） */
 .content.fill {
   display: flex;
   flex-direction: column;
@@ -187,30 +302,26 @@
     opacity: 0;
   }
 }
-/* 寬螢幕：側邊欄佔一欄，收起時寬度歸零 */
-@media (min-width: 1700px) {
-  .side-wrap {
+/* 釘選：側邊欄佔一欄，和內容並排（窄螢幕沒有空間，一律用抽屜） */
+@media (min-width: 1000px) {
+  .app.side-docked .side-wrap {
     position: relative;
     z-index: auto;
     flex: none;
-    width: 0;
+    width: var(--side-w);
     padding: 0;
     overflow: hidden;
     background: none;
     border: none;
     box-shadow: none;
     transform: none;
-    visibility: hidden;
-    transition:
-      width 0.28s var(--ease-out),
-      visibility 0s linear 0.28s;
-  }
-  .app.side-open .side-wrap {
-    width: var(--side-w);
     visibility: visible;
-    transition:
-      width 0.28s var(--ease-out),
-      visibility 0s;
+    animation: side-dock 0.28s var(--ease-out) both;
+  }
+}
+@keyframes side-dock {
+  from {
+    width: 0;
   }
 }
 
@@ -234,6 +345,32 @@
   gap: 8px;
   font-size: 13.5px;
   font-weight: 800;
+}
+.side-head-tools {
+  display: inline-flex;
+  gap: 3px;
+}
+.side-tool {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1.25px solid transparent;
+  border-radius: 7px;
+  color: var(--muted);
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.side-tool:hover {
+  background: rgba(80, 60, 35, 0.08);
+  color: var(--ink);
+}
+.side-tool.on {
+  border-color: var(--ink-2);
+  background: var(--yellow);
+  color: var(--ink);
+  box-shadow: var(--shadow-key-2);
 }
 .side-count {
   font-size: 10.5px;
@@ -261,6 +398,9 @@
 }
 .side-chapter-row:hover {
   background: rgba(80, 60, 35, 0.06);
+}
+.side-chapter.current > .side-chapter-row {
+  background: rgba(80, 60, 35, 0.07);
 }
 .side-chev {
   color: var(--muted);
@@ -398,8 +538,12 @@ a.side-item.active:hover {
   }
   .side-toggle span,
   .logo span,
+  .chsw-name,
   .top-right {
     display: none;
+  }
+  .chsw {
+    margin: 0 2px;
   }
   .modes {
     padding-left: 0;

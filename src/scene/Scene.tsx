@@ -163,6 +163,11 @@ const NODE_ICON: Record<NodeKind, ReactNode> = {
       <path d="M4.500 21a7.500 7.500 0 0 1 15 0" />
     </svg>
   ),
+  cloud: (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M7 18.500h10a4 4 0 0 0 .600-7.950A5.500 5.500 0 0 0 6.900 9.600 4.500 4.500 0 0 0 7 18.500z" />
+    </svg>
+  ),
 }
 
 /* ───────── 會自己移動、點擊的游標 ───────── */

@@ -190,7 +190,7 @@ export function DeliveryNotes() {
       subtitle="從需求訪談到上線後回饋，六個階段各要確認什麼。可以直接拿來勾。"
       points={['先講好成功標準與驗收標準，再開始做', '先確認環境：資料能不能出去、網路、權限', 'UAT 案例用客戶的真實情境寫', '上線前：備份（還原過）、回滾方案、冒煙測試', '使用者與管理者分開教', '常見問題整理好，回報給研發']}
       links={[
-        { label: '回學習地圖', to: '/', primary: true },
+        { label: '回到課程總覽', to: '/', primary: true },
         { label: '系統整合速查', to: '/notes/notes-integration' },
       ]}
     >

@@ -6,7 +6,7 @@ import { Environment, Lightformer } from '@react-three/drei'
 import { IsoGrid } from '../clay/ClayStage'
 import { CLAY, INK, TOKEN_COLOR } from '../clay/palette'
 import type { TokenKind } from '../clay/palette'
-import { Blob, BotHead, CacheBox, Database, DnsBook, DocSheet, GpuCard, KeyProp, LoopRing, Pop, ServerBlock, ShieldProp, TimerClock, TokenMesh, useBounce } from '../clay/parts'
+import { Blob, BotHead, CacheBox, CloudPuff, Database, DnsBook, DocSheet, GpuCard, KeyProp, LoopRing, Pop, ServerBlock, ShieldProp, TimerClock, TokenMesh, useBounce } from '../clay/parts'
 import type { Bouncer } from '../clay/parts'
 import { PinProjector, pinEntry } from '../clay/pins'
 import type { PinRegistry } from '../clay/pins'
@@ -29,7 +29,7 @@ const DIST = 60
 const SIN_EL = Math.sin(EL)
 const HALF = Math.SQRT1_2
 
-export type NodeKind = 'server' | 'evil' | 'database' | 'shield' | 'gpu' | 'dns' | 'cache' | 'loop' | 'timer' | 'bot' | 'doc' | 'sheet' | 'key' | 'person'
+export type NodeKind = 'server' | 'evil' | 'database' | 'shield' | 'gpu' | 'dns' | 'cache' | 'loop' | 'timer' | 'bot' | 'doc' | 'sheet' | 'key' | 'person' | 'cloud'
 export type NodeTone = 'idle' | 'danger' | 'safe' | 'warn'
 
 export interface CanvasNode {
@@ -236,9 +236,9 @@ function Floor() {
 
 /* ───────── 節點 ───────── */
 
-const TRIM: Record<NodeKind, number> = { server: 1.3, evil: 1.3, database: 1.1, shield: 0.7, gpu: 1.35, dns: 1.0, cache: 1.25, loop: 1.2, timer: 0.95, bot: 1.2, doc: 0.9, sheet: 0.9, key: 0.75, person: 0.75 }
+const TRIM: Record<NodeKind, number> = { server: 1.3, evil: 1.3, database: 1.1, shield: 0.7, gpu: 1.35, dns: 1.0, cache: 1.25, loop: 1.2, timer: 0.95, bot: 1.2, doc: 0.9, sheet: 0.9, key: 0.75, person: 0.75, cloud: 1.15 }
 /** 警示光圈的半徑 */
-const RING: Record<NodeKind, number> = { server: 1.25, evil: 1.25, database: 1.05, shield: 0.8, gpu: 1.45, dns: 1.0, cache: 1.2, loop: 1.15, timer: 0.9, bot: 1.15, doc: 0.95, sheet: 0.95, key: 0.8, person: 0.8 }
+const RING: Record<NodeKind, number> = { server: 1.25, evil: 1.25, database: 1.05, shield: 0.8, gpu: 1.45, dns: 1.0, cache: 1.2, loop: 1.15, timer: 0.9, bot: 1.15, doc: 0.95, sheet: 0.95, key: 0.8, person: 0.8, cloud: 0.9 }
 /** 腳下影子的形狀與大小 */
 const SHADOW: Record<NodeKind, { shape: 'box' | 'round'; size: number }> = {
   server: { shape: 'box', size: 1.7 },
@@ -255,6 +255,7 @@ const SHADOW: Record<NodeKind, { shape: 'box' | 'round'; size: number }> = {
   sheet: { shape: 'box', size: 1.1 },
   key: { shape: 'round', size: 1.1 },
   person: { shape: 'round', size: 0.95 },
+  cloud: { shape: 'round', size: 1.4 },
 }
 
 function NodeBody({
@@ -346,6 +347,7 @@ function NodeBody({
               {kind === 'doc' && <DocSheet busy={node.busy} tone={tone} />}
               {kind === 'sheet' && <DocSheet variant="sheet" busy={node.busy} tone={tone} />}
               {kind === 'key' && <KeyProp busy={node.busy} />}
+              {kind === 'cloud' && <CloudPuff busy={node.busy} tone={tone} />}
               {kind === 'person' && (
                 <group rotation={[0, Math.PI / 4, 0]} scale={1.25}>
                   <Blob variant="victim" mood={tone === 'danger' || tone === 'warn' ? 'worried' : 'idle'} />

@@ -186,6 +186,13 @@
   --below: 24px;
   --above: 84px;
 }
+.node-anchor.n-cloud {
+  --below: 30px;
+  --above: 112px;
+}
+.node-anchor.n-cloud .node-name {
+  background: var(--blue-2, #e3eefb);
+}
 .node-anchor.n-dns .node-name,
 .node-anchor.n-cache .node-name {
   background: var(--yellow-2);

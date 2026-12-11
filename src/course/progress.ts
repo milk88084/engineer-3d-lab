@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 
-/** 學習進度：存在 localStorage，側邊欄、地圖、進度條共用 */
+/** 學習進度：存在 localStorage，側邊欄、課程總覽、進度條共用 */
 
 const KEY = 'see-how-progress-v1'
 

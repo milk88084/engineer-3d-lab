@@ -3,6 +3,7 @@ import { Navigate, useParams } from 'react-router-dom'
 import { AiNotes } from '../notes/AiNotes'
 import { DeliveryNotes } from '../notes/DeliveryNotes'
 import { DeployNotes } from '../notes/DeployNotes'
+import { InfraNotes } from '../notes/InfraNotes'
 import { IntegrationNotes } from '../notes/IntegrationNotes'
 import { RenderNotes, XssNotes } from '../notes/Notes'
 import { AppShell } from '../shell/AppShell'
@@ -15,13 +16,14 @@ const NOTES: Record<string, () => ReactNode> = {
   'notes-integration': () => <IntegrationNotes />,
   'notes-ai': () => <AiNotes />,
   'notes-delivery': () => <DeliveryNotes />,
+  'notes-infra': () => <InfraNotes />,
 }
 
 /** 「速查表」模式 */
 export default function NotesPage() {
   const { id = '' } = useParams()
   const notes = NOTES[id]
-  if (!notes) return <Navigate to="/notes/notes-xss" replace />
+  if (!notes) return <Navigate to="/notes" replace />
   return (
     <AppShell mode="notes" activeId={id}>
       {notes()}

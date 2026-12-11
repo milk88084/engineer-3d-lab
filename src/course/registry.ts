@@ -1,5 +1,5 @@
 /**
- * 課程清單：側邊欄、學習地圖、進度統計都從這裡讀。
+ * 課程清單：側邊欄、課程總覽、進度統計都從這裡讀。
  *
  * 三種模式（對應頂部分頁）：
  *   learn  學習     —— 3D 劇情課，一步一步看流程
@@ -17,7 +17,7 @@ export interface CourseItem {
   title: string
   /** 沒有 path = 規劃中（顯示鎖頭） */
   path?: string
-  /** 學習地圖上顯示的一句話 */
+  /** 課程總覽上顯示的一句話 */
   blurb?: string
 }
 
@@ -27,6 +27,10 @@ export interface Chapter {
   title: string
   /** 資料夾圖示的顏色 */
   color: string
+  /** 一句話說明這一章在學什麼（課程總覽用） */
+  desc?: string
+  /** 面試準備的優先順序（規劃檔：P0 面試前一定要看完） */
+  priority?: 'P0' | 'P1' | 'P2'
   items: CourseItem[]
 }
 
@@ -36,12 +40,13 @@ export const MODE_LABEL: Record<Mode, string> = {
   notes: '速查表',
 }
 
-const SECURITY = { id: 'security', no: '01', title: '資安攻防', color: '#ef9d8f' }
-const BROWSER = { id: 'browser', no: '02', title: '瀏覽器運作原理', color: '#b9a3ea' }
-const DEPLOY = { id: 'deploy', no: '03', title: '部署與資安', color: '#8fc7b8' }
-const INTEGRATION = { id: 'integration', no: '04', title: '系統整合', color: '#f2c879' }
-const AI = { id: 'ai', no: '05', title: 'AI 應用與出錯處理', color: '#9cc3f0' }
-const DELIVERY = { id: 'delivery', no: '06', title: '導入專案流程', color: '#d8b4a0' }
+const SECURITY = { id: 'security', no: '01', title: '資安攻防', color: '#ef9d8f', desc: '攻擊怎麼發生、怎麼擋：XSS、CSRF、SQL Injection、CORS。' }
+const BROWSER = { id: 'browser', no: '02', title: '瀏覽器運作原理', color: '#b9a3ea', desc: '從網址到畫面：渲染流程、Event Loop、HTTP 快取。' }
+const DEPLOY = { id: 'deploy', no: '03', title: '部署與資安', color: '#8fc7b8', desc: '上線前要檢查什麼：密鑰、網路權限、輸入檢查、log、套件更新。', priority: 'P0' as const }
+const INTEGRATION = { id: 'integration', no: '04', title: '系統整合', color: '#f2c879', desc: '和別人的系統接起來：API、資料庫與 SQL、資料匯入、排程、SSO、ERP／MES。', priority: 'P1' as const }
+const AI = { id: 'ai', no: '05', title: 'AI 應用與出錯處理', color: '#9cc3f0', desc: 'AI 怎麼放進系統、會怎麼出錯、怎麼用流程把錯擋下來。', priority: 'P0' as const }
+const DELIVERY = { id: 'delivery', no: '06', title: '導入專案流程', color: '#d8b4a0', desc: '把客戶的話翻成規格、驗收到上線，每個階段要確認什麼。', priority: 'P2' as const }
+const INFRA = { id: 'infra', no: '07', title: '客戶環境與基礎設施', color: '#b7c99a', desc: '客戶的機器在哪、網路怎麼通、產品怎麼裝進去：網路、伺服器、雲端。', priority: 'P1' as const }
 
 export const COURSE: Record<Mode, Chapter[]> = {
   learn: [
@@ -84,6 +89,7 @@ export const COURSE: Record<Mode, Chapter[]> = {
         { id: 'int-schedule', title: '排程、重試與補跑', path: '/learn/int-schedule', blurb: '每天 6 點的工作，失敗了怎麼辦' },
         { id: 'int-sso', title: 'SSO 單一登入', path: '/learn/int-sso', blurb: '為什麼登入一次，就能進公司所有系統' },
         { id: 'int-enterprise', title: 'ERP／MES 怎麼串', path: '/learn/int-enterprise', blurb: '老系統沒有 API，還有哪些路' },
+        { id: 'int-sql', title: 'SQL 與資料庫基本功', path: '/learn/int-sql', blurb: '客戶給你資料庫帳號，你第一件事查什麼' },
       ],
     },
     {
@@ -95,6 +101,22 @@ export const COURSE: Record<Mode, Chapter[]> = {
         { id: 'ai-errors', title: 'AI 會怎麼出錯', path: '/learn/ai-errors', blurb: '五種常見錯誤，各長什麼樣子' },
         { id: 'ai-guardrails', title: '怎麼發現、怎麼處理', path: '/learn/ai-guardrails', blurb: '不靠相信 AI，靠流程把錯擋下來' },
         { id: 'ai-security', title: 'AI 系統的資安', path: '/learn/ai-security', blurb: '客戶資料會不會被送出去' },
+      ],
+    },
+    {
+      ...DELIVERY,
+      items: [
+        { id: 'dlv-interview', title: '把客戶的話翻成規格', path: '/learn/dlv-interview', blurb: '「報表太慢」到底是哪裡慢' },
+        { id: 'dlv-golive', title: 'UAT 到上線初期', path: '/learn/dlv-golive', blurb: '客戶說「不能用」的那一天怎麼處理' },
+      ],
+    },
+    {
+      ...INFRA,
+      items: [
+        { id: 'infra-network', title: '客戶環境的網路', path: '/learn/infra-network', blurb: '服務明明有開，為什麼客戶連不到' },
+        { id: 'infra-server', title: 'Linux 與 Windows Server', path: '/learn/infra-server', blurb: '兩種伺服器，做的是同一件事' },
+        { id: 'infra-cloud', title: '地端、雲端、混合', path: '/learn/infra-cloud', blurb: '客戶的資料能不能出公司，決定了架構' },
+        { id: 'infra-install', title: '把產品裝進客戶環境', path: '/learn/infra-install', blurb: '同一套產品，裝到十個客戶都不一樣' },
       ],
     },
   ],
@@ -113,11 +135,18 @@ export const COURSE: Record<Mode, Chapter[]> = {
     },
     {
       ...INTEGRATION,
-      items: [{ id: 'lab-integration', title: '匯入客戶的 CSV', path: '/lab/lab-integration', blurb: '設定欄位對應與去重規則，看成功、失敗、重複各幾筆' }],
+      items: [
+        { id: 'lab-integration', title: '匯入客戶的 CSV', path: '/lab/lab-integration', blurb: '設定欄位對應與去重規則，看成功、失敗、重複各幾筆' },
+        { id: 'lab-sql', title: 'SQL 練習台', path: '/lab/lab-sql', blurb: '訂單、客戶、產品三張表，五題由淺到深' },
+      ],
     },
     {
       ...AI,
       items: [{ id: 'lab-ai-check', title: '抓出 AI 的錯', path: '/lab/lab-ai-check', blurb: '五份 AI 產出：哪裡錯了、該怎麼處理' }],
+    },
+    {
+      ...INFRA,
+      items: [{ id: 'lab-troubleshoot', title: '客戶說連不到', path: '/lab/lab-troubleshoot', blurb: '四個情境：一層一層查，找出是哪裡斷了' }],
     },
   ],
   notes: [
@@ -145,6 +174,10 @@ export const COURSE: Record<Mode, Chapter[]> = {
       ...DELIVERY,
       items: [{ id: 'notes-delivery', title: '導入專案檢查清單', path: '/notes/notes-delivery' }],
     },
+    {
+      ...INFRA,
+      items: [{ id: 'notes-infra', title: '客戶環境速查', path: '/notes/notes-infra' }],
+    },
   ],
 }
 
@@ -167,8 +200,8 @@ export function findItem(id: string): { mode: Mode; chapter: Chapter; item: Cour
   return null
 }
 
-/** 學習地圖的路線：課程與實驗穿插。
- *  03～05 章依面試的優先順序排：AI（P0）→ 部署與資安（P0）→ 系統整合（P1）→ 其餘的 AI 課。 */
+/** 建議的學習順序：課程與實驗穿插（課程總覽的「建議下一站」、每堂課最後的「下一課」都照這個走）。
+ *  03～07 章依面試的優先順序排：AI、部署與資安（P0）→ 客戶環境、API、SQL、SSO（P1）→ 其餘依時間。 */
 export const JOURNEY: string[] = [
   'xss-stored',
   'xss-reflected',
@@ -192,26 +225,37 @@ export const JOURNEY: string[] = [
   'deploy-network',
   'deploy-input',
   'lab-deploy-check',
-  // 之後依時間
-  'deploy-https-log',
-  'deploy-supplychain',
+  // P1：盡量完成
+  'infra-network',
+  'infra-cloud',
+  'infra-server',
+  'infra-install',
+  'lab-troubleshoot',
   'int-rest',
+  'int-sql',
+  'lab-sql',
   'int-sso',
   'int-schedule',
+  // 之後依時間
+  'dlv-interview',
+  'dlv-golive',
   'int-etl',
   'int-enterprise',
-  'lab-integration',
   'ai-rag',
   'ai-agent-loop',
   'ai-security',
+  // 規劃的順序沒排到的，接在最後
+  'deploy-https-log',
+  'deploy-supplychain',
+  'lab-integration',
 ]
 
-/** 下一站：照學習地圖的路線（最後一站回地圖） */
+/** 下一站：照建議順序（最後一站回課程總覽） */
 export function nextStop(id: string): { label: string; to: string } {
   const i = JOURNEY.indexOf(id)
   const nextId = i === -1 ? undefined : JOURNEY[i + 1]
   const f = nextId ? findItem(nextId) : null
-  if (!f || !f.item.path) return { label: '回到學習地圖', to: '/' }
+  if (!f || !f.item.path) return { label: '回到課程總覽', to: '/' }
   const here = findItem(id)
   const prefix = f.mode === 'lab' ? '換你動手' : here && here.chapter.id !== f.chapter.id ? '下一章' : '下一課'
   return { label: `${prefix}：${f.item.title}`, to: f.item.path }

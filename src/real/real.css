@@ -104,37 +104,37 @@
   background: #f1a45a;
   color: #fffdf8;
 }
-.bw-fav.mail {
+.bw-fav.f-mail {
   background: #6f9dd8;
 }
-.bw-fav.shop {
+.bw-fav.f-shop {
   background: #e8823a;
 }
-.bw-fav.blank {
+.bw-fav.f-blank {
   background: var(--bw-dim);
 }
-.bw-fav.bank {
+.bw-fav.f-bank {
   background: #4f8f6a;
 }
-.bw-fav.cats {
+.bw-fav.f-cats {
   background: #dd7366;
 }
-.bw-fav.api {
+.bw-fav.f-api {
   background: #8a7bc4;
 }
-.bw-fav.git {
+.bw-fav.f-git {
   background: #2c2823;
 }
-.bw-fav.cloud {
+.bw-fav.f-cloud {
   background: #4a8fe0;
 }
-.bw-fav.docs {
+.bw-fav.f-docs {
   background: #5b8f6a;
 }
-.bw-fav.idp {
+.bw-fav.f-idp {
   background: #2f62a8;
 }
-.bw-fav.app {
+.bw-fav.f-app {
   background: #c27a3a;
 }
 .bw-fav.spin {
