@@ -1,3 +1,5 @@
+import { deployCicd } from '../topics/deploy/cicd'
+import { infraDocker } from '../topics/infra/docker'
 import { dlvGolive } from '../topics/delivery/golive'
 import { dlvInterview } from '../topics/delivery/interview'
 import { infraCloud } from '../topics/infra/cloud'
@@ -73,6 +75,8 @@ const LESSONS: Record<string, SimLessonData> = {
   'infra-server': infraServer,
   'infra-cloud': infraCloud,
   'infra-install': infraInstall,
+  'infra-docker': infraDocker,
+  'deploy-cicd': deployCicd,
 }
 
 /** 「學習」模式：依網址上的課程 id 顯示對應的課 */

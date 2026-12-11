@@ -42,11 +42,11 @@ export const MODE_LABEL: Record<Mode, string> = {
 
 const SECURITY = { id: 'security', no: '01', title: '資安攻防', color: '#ef9d8f', desc: '攻擊怎麼發生、怎麼擋：XSS、CSRF、SQL Injection、CORS。' }
 const BROWSER = { id: 'browser', no: '02', title: '瀏覽器運作原理', color: '#b9a3ea', desc: '從網址到畫面：渲染流程、Event Loop、HTTP 快取。' }
-const DEPLOY = { id: 'deploy', no: '03', title: '部署與資安', color: '#8fc7b8', desc: '上線前要檢查什麼：密鑰、網路權限、輸入檢查、log、套件更新。', priority: 'P0' as const }
+const DEPLOY = { id: 'deploy', no: '03', title: '部署與資安', color: '#8fc7b8', desc: '上線前要檢查什麼：密鑰、網路權限、輸入檢查、log、套件更新，以及 CI/CD 自動部署。', priority: 'P0' as const }
 const INTEGRATION = { id: 'integration', no: '04', title: '系統整合', color: '#f2c879', desc: '和別人的系統接起來：API、資料庫與 SQL、資料匯入、排程、SSO、ERP／MES。', priority: 'P1' as const }
 const AI = { id: 'ai', no: '05', title: 'AI 應用與出錯處理', color: '#9cc3f0', desc: 'AI 怎麼放進系統、會怎麼出錯、怎麼用流程把錯擋下來。', priority: 'P0' as const }
 const DELIVERY = { id: 'delivery', no: '06', title: '導入專案流程', color: '#d8b4a0', desc: '把客戶的話翻成規格、驗收到上線，每個階段要確認什麼。', priority: 'P2' as const }
-const INFRA = { id: 'infra', no: '07', title: '客戶環境與基礎設施', color: '#b7c99a', desc: '客戶的機器在哪、網路怎麼通、產品怎麼裝進去：網路、伺服器、雲端。', priority: 'P1' as const }
+const INFRA = { id: 'infra', no: '07', title: '客戶環境與基礎設施', color: '#b7c99a', desc: '客戶的機器在哪、網路怎麼通、產品怎麼裝進去：網路、伺服器、雲端、Docker。', priority: 'P1' as const }
 
 export const COURSE: Record<Mode, Chapter[]> = {
   learn: [
@@ -79,6 +79,7 @@ export const COURSE: Record<Mode, Chapter[]> = {
         { id: 'deploy-input', title: '進來的東西都要檢查', path: '/learn/deploy-input', blurb: '上傳一個檔案，伺服器要擋哪幾關' },
         { id: 'deploy-https-log', title: '傳輸加密與 log', path: '/learn/deploy-https-log', blurb: '資料在路上和在 log 裡都可能外洩' },
         { id: 'deploy-supplychain', title: '套件漏洞與更新', path: '/learn/deploy-supplychain', blurb: '自己沒寫錯，也會因為套件被打' },
+        { id: 'deploy-cicd', title: '從 push 到上線：CI/CD', path: '/learn/deploy-cicd', blurb: '程式一推上去，誰幫你測試、打包、部署' },
       ],
     },
     {
@@ -116,6 +117,7 @@ export const COURSE: Record<Mode, Chapter[]> = {
         { id: 'infra-network', title: '客戶環境的網路', path: '/learn/infra-network', blurb: '服務明明有開，為什麼客戶連不到' },
         { id: 'infra-server', title: 'Linux 與 Windows Server', path: '/learn/infra-server', blurb: '兩種伺服器，做的是同一件事' },
         { id: 'infra-cloud', title: '地端、雲端、混合', path: '/learn/infra-cloud', blurb: '客戶的資料能不能出公司，決定了架構' },
+        { id: 'infra-docker', title: 'Docker 基本功', path: '/learn/infra-docker', blurb: '映像檔、容器、Volume：把產品裝箱帶著走' },
         { id: 'infra-install', title: '把產品裝進客戶環境', path: '/learn/infra-install', blurb: '同一套產品，裝到十個客戶都不一樣' },
       ],
     },
@@ -229,7 +231,9 @@ export const JOURNEY: string[] = [
   'infra-network',
   'infra-cloud',
   'infra-server',
+  'infra-docker',
   'infra-install',
+  'deploy-cicd',
   'lab-troubleshoot',
   'int-rest',
   'int-sql',

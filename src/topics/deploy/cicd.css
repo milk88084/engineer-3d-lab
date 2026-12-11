@@ -1,0 +1,242 @@
+/* 從 push 到上線：CI/CD（ci- 開頭） */
+
+/* ───────── 每一行附白話說明的 YAML ───────── */
+.ci-yaml {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 6px 0;
+}
+.ci-yrow {
+  display: flex;
+  align-items: stretch;
+}
+.ci-ycode {
+  flex: 1;
+  min-width: 0;
+  padding: 0 11px;
+}
+.ci-ycode .cl {
+  font-size: 11px;
+  line-height: 16px;
+}
+.ci-ycode .cl-row {
+  white-space: pre;
+  word-break: normal;
+}
+.ci-ynote {
+  flex: none;
+  width: 142px;
+  padding: 0 8px 0 8px;
+  border-left: 1px dashed #e0d6c6;
+  font-size: 10.5px;
+  line-height: 16px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ci-yrow.on .ci-ynote {
+  color: var(--ink);
+  font-weight: 700;
+  background: #fff1b8;
+}
+.ci-yfoot {
+  flex: none;
+  padding: 5px 11px;
+  border-top: 1px solid #e6dccd;
+  font-size: 11px;
+  color: var(--muted);
+}
+.ci-yfoot code {
+  font-family: var(--code);
+  font-size: 10.5px;
+}
+
+/* ───────── PR 卡片 ───────── */
+.ci-pr {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+}
+.ci-pr-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 800;
+}
+.ci-pr-state {
+  padding: 1px 8px;
+  border: 1.25px solid var(--ink-2);
+  border-radius: 99px;
+  background: var(--lav);
+  font-size: 10.5px;
+}
+.ci-pr-state.ok {
+  background: var(--green);
+}
+.ci-pr-meta {
+  font-family: var(--code);
+  font-size: 11px;
+  color: var(--muted);
+}
+.ci-merge {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 11px;
+  border: 1.25px dashed var(--line-2);
+  border-radius: 9px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.ci-merge b {
+  color: var(--ink);
+  font-size: 12.5px;
+}
+.ci-merge.bad {
+  border-style: solid;
+  border-color: #dd7366;
+  background: #fbe2de;
+}
+.ci-merge.ok {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  border-style: solid;
+  border-color: #84b65a;
+  background: #e2f1da;
+}
+.ci-merge-btn {
+  padding: 3px 10px;
+  border: 1.25px solid var(--ink);
+  border-radius: 7px;
+  background: #4f9a3a;
+  color: #fff;
+  font-weight: 800;
+  font-size: 11.5px;
+}
+
+/* ───────── Actions 執行頁 ───────── */
+.ci-graph {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 10px;
+}
+.ci-arrow {
+  color: var(--muted);
+  font-weight: 800;
+}
+.ci-job {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 6px;
+  align-items: center;
+  padding: 5px 8px;
+  border: 1.25px solid #ddd2c2;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 11px;
+}
+.ci-job i {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 99px;
+  background: var(--line);
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 800;
+}
+.ci-job b {
+  font-family: var(--code);
+  font-size: 11px;
+}
+.ci-job span {
+  color: var(--muted);
+  font-size: 10.5px;
+}
+.ci-job.ok i {
+  background: var(--green);
+}
+.ci-job.wait {
+  border-color: #e0b647;
+  background: #fff6d8;
+}
+.ci-job.wait i {
+  background: var(--yellow);
+}
+.ci-job.run {
+  border-color: #6f9dd8;
+}
+.ci-job.run i {
+  background: var(--blue);
+}
+.ci-approve-p {
+  margin: 2px 0 8px;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.ci-approve-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ci-check {
+  font-family: var(--code);
+  font-size: 11.5px;
+}
+
+/* ───────── 持續交付 vs 持續部署 ───────── */
+.ci-cmp {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 10px 12px;
+}
+.ci-cmp > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 10px;
+  border: 1.25px solid var(--line-2);
+  border-radius: 9px;
+  background: #fffdf8;
+  transition:
+    background 0.3s,
+    border-color 0.3s;
+}
+.ci-cmp > div.on {
+  border-color: var(--ink);
+  background: #e2f1da;
+}
+.ci-cmp b {
+  font-size: 13.5px;
+}
+.ci-cmp em {
+  font-family: var(--code);
+  font-style: normal;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.ci-cmp span {
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* ───────── 部署紀錄 ───────── */
+.ci-hist-foot {
+  margin: 0 10px 10px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #e2f1da;
+  font-size: 12px;
+  line-height: 1.5;
+  animation: rise 0.35s var(--ease-out) both;
+}
