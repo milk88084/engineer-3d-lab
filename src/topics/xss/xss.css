@@ -1,0 +1,111 @@
+/* ═════════════ XSS 課程專用的畫面元素 ═════════════ */
+
+/* 「這個網址裡有什麼」：把惡意網址拆開來看 */
+.anat {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 10px;
+  z-index: 7;
+  padding: 9px 12px 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fffdf8;
+  box-shadow: 2.5px 3px 0 0 var(--ink);
+  font-family: var(--font-mono);
+  animation: note-in 0.4s var(--ease-spring) both;
+}
+.anat h4 {
+  margin: 0 0 5px;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.anat-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  padding: 2px 6px;
+  margin: 0 -6px;
+  border-radius: 5px;
+  font-size: 11px;
+  line-height: 1.6;
+  animation: rise 0.35s var(--ease-out) both;
+}
+.anat-row code {
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 11px;
+  font-weight: 700;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+.anat-row span {
+  color: var(--ink-2);
+  font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+}
+.anat-row.ok code {
+  color: #6f6961;
+}
+.anat-row.bad {
+  background: var(--pink-2);
+}
+.anat-row.bad code {
+  color: var(--red-ink);
+}
+.anat-row.hot {
+  background: var(--pink);
+}
+.anat-row.hot code {
+  color: #8f1f17;
+}
+.anat-row.good {
+  background: var(--green-2);
+}
+.anat-row.good code {
+  color: var(--green-ink);
+}
+
+/* 其他訪客的小視窗（儲存型：每個人都中招） */
+.visitors {
+  position: absolute;
+  right: 12px;
+  top: 52px;
+  z-index: 7;
+  width: 196px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.visitor {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 10px 0 7px;
+  border: 1.5px solid var(--ink);
+  border-radius: 9px;
+  background: #fffdf8;
+  box-shadow: 2px 2.5px 0 0 var(--ink);
+  font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  animation: note-in 0.45s var(--ease-spring) both;
+}
+.visitor small {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.visitor.hit {
+  background: var(--pink);
+}
+.visitor.hit small {
+  color: var(--red-ink);
+  font-weight: 800;
+}

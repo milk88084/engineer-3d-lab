@@ -1,0 +1,209 @@
+/* ═════════════ 一般頁面（地圖、速查表）的共用版面 ═════════════ */
+.lesson {
+  gap: 12px;
+}
+
+/* 標題區 */
+.lesson-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 6px 0 14px;
+}
+.crumb {
+  font-size: 11.5px;
+  color: var(--ink-2);
+  letter-spacing: 0.03em;
+  margin-bottom: 5px;
+}
+.lesson-title {
+  font-family: var(--font-serif);
+  font-size: 29px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: 0.005em;
+}
+.lesson-sub {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.lesson-meta {
+  display: flex;
+  gap: 7px;
+  flex: none;
+  padding-bottom: 20px;
+}
+
+/* 3D 舞台卡 */
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 260px;
+  overflow: hidden;
+  background: #faf3e9;
+}
+.stage-legend {
+  position: absolute;
+  left: 12px;
+  bottom: 9px;
+  z-index: 4;
+  display: flex;
+  gap: 14px;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.stage-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.stage-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.25px solid var(--ink-2);
+}
+.stage-hint {
+  position: absolute;
+  right: 12px;
+  bottom: 9px;
+  z-index: 4;
+  font-size: 10.5px;
+  color: var(--faint);
+}
+
+/* 右欄卡片 */
+.step {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel-2);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-card);
+}
+.step-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 15px 14px 10px;
+}
+.step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.step-no {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.step-title {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1.3;
+}
+.step-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+.step-nav {
+  flex: none;
+  padding: 10px 14px 10px;
+  border-top: 1px solid var(--line);
+}
+.step-nav-row {
+  display: flex;
+  gap: 8px;
+}
+.step-next {
+  flex: 1;
+  justify-content: space-between;
+  padding: 0 12px 0 15px;
+  min-width: 0;
+}
+.step-next span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 重點清單 */
+.learn {
+  flex: none;
+  padding: 12px 14px 13px;
+  background: var(--panel-2);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-card);
+}
+.learn h3 {
+  font-size: 12.5px;
+  font-weight: 800;
+  margin-bottom: 9px;
+}
+.learn ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.learn li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+.learn li i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  margin-top: 1.5px;
+  border-radius: 4px;
+  border: var(--bw) solid var(--ink-2);
+  background: var(--card);
+  transition: background 0.25s;
+}
+.learn li.got {
+  color: var(--ink);
+}
+.learn li.got i {
+  background: var(--green);
+  animation: pop 0.35s var(--ease-spring);
+}
+
+@media (max-width: 900px) {
+  .lesson-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .lesson-meta {
+    padding-bottom: 0;
+  }
+  .stage {
+    flex: none;
+    height: min(62vh, 520px);
+  }
+  .stage-hint {
+    display: none;
+  }
+  .step-scroll {
+    overflow: visible;
+  }
+}

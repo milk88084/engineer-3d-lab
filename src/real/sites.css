@@ -1,0 +1,754 @@
+/* ═════════════ 示範用的假網站（顯示在瀏覽器視窗裡） ═════════════ */
+.site {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #2b2722;
+  background: #fffdf8;
+}
+
+/* ───────── 喵喵論壇 ───────── */
+.f-top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 40px;
+  padding: 0 14px;
+  background: #fff1dc;
+  border-bottom: 1px solid #f0d6aa;
+}
+.f-logo {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #b5540f;
+  font-size: 14.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.f-search {
+  flex: 1;
+  min-width: 0;
+  max-width: 300px;
+  display: flex;
+  gap: 6px;
+}
+.f-input,
+.f-ta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid #dccbb0;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 12.5px;
+  white-space: pre;
+  overflow: hidden;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.f-input > span:first-child,
+.f-ta > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: clip;
+}
+.f-input.focus,
+.f-ta.focus {
+  border-color: #e8823a;
+  box-shadow: 0 0 0 2.5px rgba(232, 130, 58, 0.22);
+}
+.ph {
+  color: #b9ae9d;
+}
+.f-caret {
+  flex: none;
+  width: 1.5px;
+  height: 14px;
+  margin-left: 1px;
+  background: #2b2722;
+  animation: bw-blink 1s steps(2, start) infinite;
+}
+.f-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 13px;
+  border-radius: 6px;
+  background: #e8823a;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    transform 0.08s,
+    filter 0.08s;
+}
+.f-btn.pressed {
+  transform: translateY(1.5px) scale(0.97);
+  filter: brightness(0.88);
+}
+.f-user,
+.f-login {
+  flex: none;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.f-user {
+  animation: rise 0.4s var(--ease-out) both;
+}
+.f-user.stolen {
+  padding: 2px 9px 2px 3px;
+  border: 1.5px solid var(--red);
+  border-radius: 99px;
+  background: var(--pink-2);
+  animation: note-in 0.5s var(--ease-spring) both;
+}
+.f-user em {
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--red-ink);
+}
+.f-login {
+  height: 25px;
+  padding: 0 12px;
+  border: 1px solid #dccbb0;
+  border-radius: 6px;
+  color: #b5540f;
+  background: #fff;
+}
+.f-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.f-scroll {
+  padding: 11px 16px 12px;
+  transition: transform 0.7s var(--ease-out);
+}
+.f-h {
+  margin: 0 0 2px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  word-break: break-all;
+}
+.f-sub {
+  margin-bottom: 8px;
+  font-size: 11.5px;
+  color: #8b8176;
+}
+.f-text {
+  margin-bottom: 9px;
+  font-size: 12.5px;
+  color: #3d3832;
+}
+.f-item {
+  padding: 6px 0 7px;
+  border-top: 1px solid #f0e8da;
+}
+.f-item b {
+  display: block;
+  color: #2a5ea8;
+  font-size: 13px;
+  font-weight: 500;
+}
+.f-item span {
+  display: block;
+  font-size: 11px;
+  color: #978d81;
+}
+.f-cm-head {
+  padding-top: 7px;
+  margin-bottom: 3px;
+  border-top: 1px solid #f0e8da;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #6f665b;
+}
+.f-cm {
+  display: flex;
+  gap: 9px;
+  padding: 5px 6px;
+  margin: 0 -6px;
+  border-radius: 7px;
+}
+.f-cm b {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.f-cm p {
+  font-size: 12.5px;
+  word-break: break-all;
+}
+.f-cm > div {
+  min-width: 0;
+}
+.f-cm .avatar {
+  margin-top: 2px;
+}
+.f-cm.fresh {
+  animation: cm-in 0.6s var(--ease-out) both;
+}
+@keyframes cm-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    background: #fff1b8;
+  }
+}
+.f-cm.danger {
+  background: var(--pink-2);
+  box-shadow: inset 0 0 0 1.5px rgba(217, 87, 74, 0.55);
+}
+.f-cm.safe {
+  background: #edf6e7;
+  box-shadow: inset 0 0 0 1.5px rgba(111, 156, 74, 0.5);
+}
+.f-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  margin-top: 8px;
+}
+.f-ta {
+  align-items: flex-start;
+  height: auto;
+  min-height: 46px;
+  padding: 5px 9px;
+  white-space: pre-wrap;
+  word-break: break-all;
+  line-height: 1.5;
+}
+.f-ta > span:first-child {
+  overflow: visible;
+}
+.f-ta .f-caret {
+  margin-top: 3px;
+}
+.f-hello {
+  position: relative;
+  margin-bottom: 10px;
+  padding: 11px 14px 4px;
+  border: 1px solid #f0d6aa;
+  border-radius: 9px;
+  background: #fff7ea;
+}
+.f-hello .f-h {
+  font-size: 18px;
+  min-height: 26px;
+}
+.f-hello-tag {
+  display: inline-block;
+  margin-bottom: 3px;
+  padding: 0 8px;
+  border-radius: 99px;
+  background: #e8823a;
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.f-skel {
+  display: inline-block;
+  width: 150px;
+  height: 17px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #f0e3cd, #f8efdf, #f0e3cd);
+  background-size: 200% 100%;
+  animation: f-skel 1s linear infinite;
+}
+@keyframes f-skel {
+  to {
+    background-position: -200% 0;
+  }
+}
+.f-broken {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin: 0 2px;
+  border: 1px solid #b9b0a2;
+  background:
+    linear-gradient(135deg, transparent 46%, #b9b0a2 46% 54%, transparent 54%),
+    #f3ece0;
+  vertical-align: -2px;
+}
+.f-lock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 26px 0;
+  color: #b9ae9d;
+  font-size: 12px;
+}
+
+/* ───────── 喵郵 ───────── */
+.m-top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: 0 14px;
+  background: #e6effb;
+  border-bottom: 1px solid #c8d9f0;
+}
+.m-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #2a5ea8;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+.m-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: #5d6b80;
+}
+.m-cols {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 212px minmax(0, 1fr);
+}
+.m-list {
+  border-right: 1px solid #e4ebf5;
+  overflow: hidden;
+}
+.m-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 6px;
+  padding: 7px 10px 8px 14px;
+  border-bottom: 1px solid #eef2f8;
+  font-size: 11.5px;
+  color: #6b7482;
+}
+.m-row b {
+  font-size: 12px;
+  font-weight: 500;
+  color: #2b2722;
+}
+.m-row span {
+  grid-column: 1 / -1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.m-row i {
+  font-style: normal;
+  font-size: 10.5px;
+  color: #9aa3b0;
+}
+.m-row.unread {
+  background: #f4f8fe;
+  animation: mail-in 0.7s var(--ease-spring) both;
+}
+.m-row.unread b {
+  font-weight: 700;
+}
+.m-row.unread::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 13px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2a7be0;
+}
+.m-row.active {
+  background: #dce9fb;
+}
+@keyframes mail-in {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+    background: #fff1b8;
+  }
+}
+.m-read {
+  position: relative;
+  min-width: 0;
+  padding: 12px 16px;
+}
+.m-empty {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #b3bac6;
+  font-size: 12px;
+}
+.m-msg {
+  animation: rise 0.35s var(--ease-out) both;
+}
+.m-msg h3 {
+  margin: 0 0 2px;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+.m-from {
+  margin-bottom: 9px;
+  font-size: 11px;
+  color: #8b93a0;
+}
+.m-spoof {
+  margin-left: 7px;
+  padding: 0 7px;
+  border: 1px solid var(--red);
+  border-radius: 99px;
+  background: var(--pink-2);
+  color: var(--red-ink);
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.m-msg p {
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  color: #3d3832;
+}
+.m-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  margin-top: 6px;
+  padding: 0 18px;
+  border-radius: 7px;
+  background: #e8823a;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  transition:
+    transform 0.1s,
+    filter 0.15s,
+    box-shadow 0.15s;
+}
+.m-btn.hover {
+  filter: brightness(1.07);
+  box-shadow: 0 4px 10px -4px rgba(232, 130, 58, 0.8);
+}
+.m-btn.pressed {
+  transform: translateY(1.5px) scale(0.97);
+  filter: brightness(0.9);
+}
+
+/* ───────── 貓奴日報（evil.example） ───────── */
+.ct-top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 38px;
+  padding: 0 14px;
+  background: #fbe3dd;
+  border-bottom: 1px solid #f0c4ba;
+}
+.ct-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #b3402f;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+.ct-tag {
+  font-size: 11px;
+  color: #9a6a61;
+}
+.ct-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 14px;
+  padding: 12px 14px;
+}
+.ct-video {
+  position: relative;
+  flex: none;
+  width: 208px;
+  height: 130px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f7e3c8;
+}
+.ct-video i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin: -19px;
+  border-radius: 50%;
+  background: rgba(29, 27, 24, 0.72);
+  color: #fffdf8;
+  font-style: normal;
+  font-size: 13px;
+  padding-left: 2px;
+}
+.ct-video.playing i {
+  opacity: 0;
+}
+.ct-video.playing svg {
+  animation: ct-bob 0.9s ease-in-out infinite alternate;
+}
+@keyframes ct-bob {
+  to {
+    transform: translateY(-3px) rotate(-1.5deg);
+  }
+}
+.ct-info {
+  flex: 1;
+  min-width: 0;
+}
+.ct-info h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.ct-info > p {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  color: #8b8176;
+}
+/* 頁面裡看不見的東西（隱藏表單、背景程式），用虛線框標出來 */
+.ct-hidden {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border: 1.5px dashed var(--red);
+  border-radius: 7px;
+  background: var(--pink-2);
+  color: var(--red-ink);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  animation: note-in 0.4s var(--ease-spring) both;
+}
+
+/* ───────── 喵喵銀行（bank.example） ───────── */
+.bk-top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: 0 14px;
+  background: #e2f1e6;
+  border-bottom: 1px solid #bcdcc6;
+}
+.bk-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #2f6b47;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+.bk-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.bk-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 11px 14px 0;
+  overflow: hidden;
+}
+.bk-bal {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  height: 44px;
+  padding: 9px 14px 0;
+  border: 1px solid #cfe3d5;
+  border-radius: 9px;
+  background: #f4faf5;
+  font-size: 12px;
+  color: #5d6b62;
+}
+.bk-bal b {
+  font-size: 19px;
+  font-weight: 700;
+  color: #1f3d2b;
+  font-variant-numeric: tabular-nums;
+  animation: bk-bal 0.7s var(--ease-out) both;
+}
+@keyframes bk-bal {
+  from {
+    color: #c0392b;
+    transform: scale(1.12);
+  }
+}
+.bk-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 10px;
+}
+.bk-body h3 {
+  margin: 0 0 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #5d6b62;
+}
+.bk-fields {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+.bk-fields label {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 10.5px;
+  color: #7c877f;
+}
+.bk-fields label:nth-child(2) {
+  flex: 0.72;
+}
+.bk-fields .f-input {
+  flex: none;
+}
+.bk-btn {
+  background: #3f8a5c;
+}
+.bk-toast {
+  margin-top: 6px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #e2f1da;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #2f6b47;
+  animation: rise 0.35s var(--ease-out) both;
+}
+.bk-toast.danger {
+  background: var(--pink-2);
+  color: var(--red-ink);
+}
+.bk-txs li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 38px;
+  gap: 8px;
+  align-items: baseline;
+  margin: 0 -6px;
+  padding: 3px 6px;
+  border-top: 1px solid #edf3ee;
+  border-radius: 5px;
+  font-size: 12px;
+}
+.bk-txs li span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bk-txs li b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.bk-txs li i {
+  font-style: normal;
+  font-size: 10.5px;
+  color: #9aa59d;
+  text-align: right;
+}
+.bk-txs li.fresh {
+  animation: cm-in 0.6s var(--ease-out) both;
+}
+.bk-txs li.danger {
+  background: var(--pink-2);
+  box-shadow: inset 0 0 0 1.5px rgba(217, 87, 74, 0.55);
+  color: var(--red-ink);
+}
+
+/* ───────── 論壇登入頁（SQL Injection 課） ───────── */
+.sq-login {
+  max-width: 320px;
+  margin: 6px auto 0;
+  padding: 16px 18px 18px;
+  border: 1px solid #f0d6aa;
+  border-radius: 11px;
+  background: #fff7ea;
+}
+.sq-login h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+.sq-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 10px;
+  font-size: 11px;
+  color: #8b8176;
+}
+.sq-field .f-input {
+  flex: none;
+  height: 30px;
+  background: #fff;
+}
+.sq-btn {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 32px;
+  margin-top: 2px;
+}
+.sq-toast {
+  margin-top: 11px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  background: #e2f1da;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #2f6b47;
+  text-align: center;
+  animation: rise 0.35s var(--ease-out) both;
+}
+.sq-toast.danger {
+  background: var(--pink-2);
+  color: var(--red-ink);
+  text-align: left;
+  font-family: var(--font-mono);
+  font-weight: 600;
+}

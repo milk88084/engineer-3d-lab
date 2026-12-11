@@ -1,0 +1,416 @@
+/* ═════════════ Event Loop 課 ═════════════ */
+
+/* ───────── 示範頁面：喵喵商店的商品頁（畫在瀏覽器視窗裡） ───────── */
+.el-page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #2b2722;
+  background: #fffdf8;
+  transition: filter 0.3s;
+}
+/* 主執行緒被佔住：動畫全部停住、畫面變灰一點 */
+.el-page.frozen {
+  filter: saturate(0.45) brightness(0.97);
+}
+.el-page.frozen * {
+  animation-play-state: paused !important;
+}
+.el-top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 34px;
+  padding: 0 13px;
+  background: #f6d778;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.el-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.el-cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.el-cart b {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: #2b2722;
+  color: #fffdf8;
+  font-size: 11px;
+}
+.el-cart b.bump {
+  background: #c9541a;
+  animation: el-bump 0.55s var(--ease-spring) both;
+}
+@keyframes el-bump {
+  from {
+    transform: scale(1.9);
+    background: #f6d778;
+    color: #2b2722;
+  }
+}
+.el-body {
+  flex: 1;
+  min-height: 0;
+  padding: 10px 14px 0;
+}
+.el-prod {
+  display: flex;
+  gap: 12px;
+}
+.el-img {
+  flex: none;
+  width: 74px;
+  height: 74px;
+  border-radius: 9px;
+  overflow: hidden;
+}
+.el-info {
+  flex: 1;
+  min-width: 0;
+}
+.el-info h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.el-info p {
+  margin: 0 0 7px;
+  font-size: 11.5px;
+  color: #8b8176;
+}
+.el-info p b {
+  color: #3f6b2b;
+  font-weight: 700;
+  animation: rise 0.4s var(--ease-out) both;
+}
+.el-info p b.bad {
+  color: var(--red-ink);
+}
+.el-info p b.wait {
+  color: #8b8176;
+  font-weight: 500;
+}
+.el-btns {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.el-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 27px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: #e8823a;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    transform 0.08s,
+    filter 0.08s;
+}
+.el-btn.alt {
+  border-color: #dccbb0;
+  background: #fff;
+  color: #b5540f;
+}
+.el-btn.pressed {
+  transform: translateY(1.5px) scale(0.97);
+  filter: brightness(0.88);
+}
+.el-status {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #3f6b2b;
+  white-space: nowrap;
+  animation: rise 0.3s var(--ease-out) both;
+}
+/* 小進度條：分段工作做到哪裡 */
+.el-status i {
+  position: relative;
+  width: 46px;
+  height: 6px;
+  border-radius: 3px;
+  background: #e6dccb;
+  overflow: hidden;
+}
+.el-status i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: var(--p, 0%);
+  border-radius: 3px;
+  background: #6ea24c;
+  transition: width 0.35s var(--ease-out);
+}
+/* 一直在動的小橫幅：主執行緒卡住時它會停下來 */
+.el-live {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+  margin-top: 10px;
+  padding: 0 10px;
+  border-radius: 7px;
+  background: #fff1dc;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #b5540f;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.el-live > i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e5604f;
+  animation: el-pulse 0.9s ease-in-out infinite;
+}
+.el-live > span {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(-45deg, #f3c58f 0 8px, #fbe3c4 8px 16px);
+  background-size: 22.63px 100%;
+  animation: el-stripes 0.55s linear infinite;
+}
+.el-live > em {
+  flex: none;
+  font-style: normal;
+  font-size: 10.5px;
+  color: #8b8176;
+}
+@keyframes el-pulse {
+  50% {
+    transform: scale(1.6);
+    opacity: 0.45;
+  }
+}
+@keyframes el-stripes {
+  to {
+    background-position: 22.63px 0;
+  }
+}
+
+/* ───────── 右上：程式碼 ───────── */
+.el-code {
+  flex: 1;
+  min-height: 0;
+  padding: 7px 11px 6px;
+  overflow: hidden;
+}
+/* 行尾的小註記（例如「在這裡暫停」） */
+.el-code .cl-val {
+  font-family: var(--ui);
+}
+
+/* ───────── 右下：瀏覽器內部（呼叫堆疊、微任務佇列、任務佇列） ───────── */
+.el-rt {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 9px 6px 12px;
+  font-family: var(--ui);
+}
+.el-strip {
+  position: relative;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: 8px;
+  padding: 0 7px 0 9px;
+  border: 1.25px solid #d9cfc0;
+  border-radius: 8px;
+  background: #fffdf8;
+  transition:
+    border-color 0.25s,
+    background 0.25s,
+    box-shadow 0.25s;
+}
+.el-strip.stack {
+  flex: 1;
+}
+.el-strip.q {
+  flex: none;
+  height: 30px;
+}
+/* 現在輪到這一條 */
+.el-strip.hot {
+  border-color: var(--ink);
+  background: var(--yellow-2);
+  box-shadow: 0 2px 0 0 var(--ink);
+}
+.el-strip-label {
+  align-self: center;
+  line-height: 1.25;
+}
+.el-strip-label b {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.el-strip-label span {
+  display: block;
+  font-size: 10px;
+  color: #8b8379;
+  white-space: nowrap;
+}
+.el-strip.q .el-strip-label {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+.el-strip.q .el-strip-label b {
+  font-size: 11px;
+}
+.el-frames {
+  min-height: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-start;
+  gap: 3px;
+  padding: 4px 0;
+  overflow: hidden;
+}
+.el-frame {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 19px;
+  padding: 0 9px;
+  border: 1.25px solid var(--ink-2);
+  border-radius: 6px;
+  background: #f3ece0;
+  font-family: var(--code);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  animation: el-push 0.32s var(--ease-spring) both;
+}
+/* 最上面那一格 = 正在執行 */
+.el-frame:last-child {
+  background: var(--yellow);
+}
+.el-frame small {
+  margin-left: auto;
+  font-family: var(--ui);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--red-ink);
+}
+.el-frame .el-prog {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--red);
+  animation: el-prog linear both;
+}
+@keyframes el-prog {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+@keyframes el-push {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+.el-none {
+  align-self: center;
+  font-size: 10.5px;
+  color: #b3aa9d;
+  white-space: nowrap;
+}
+.el-frames .el-none {
+  margin: auto 0;
+}
+.el-chips {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow: hidden;
+}
+.el-chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 9px;
+  border: 1.25px solid var(--ink-2);
+  border-radius: 99px;
+  background: var(--yellow);
+  font-family: var(--code);
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  animation: el-enq 0.35s var(--ease-spring) both;
+}
+.el-strip.micro .el-chip {
+  background: var(--lav);
+}
+@keyframes el-enq {
+  from {
+    opacity: 0;
+    transform: translateX(16px) scale(0.85);
+  }
+}
+
+/* ───────── 回顧卡裡的「迴圈」 ───────── */
+.el-loop {
+  margin: 0;
+  padding: 7px 11px 8px;
+  border: 1.25px solid var(--ink-2);
+  border-radius: 8px;
+  background: #fffdf8;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.7;
+  white-space: pre;
+  overflow: hidden;
+  animation: rise 0.45s var(--ease-out) 0.9s both;
+}
+.el-loop em {
+  font-style: normal;
+  color: var(--muted);
+}
+.el-loop b {
+  font-weight: 800;
+}

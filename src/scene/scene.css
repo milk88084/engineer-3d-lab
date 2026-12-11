@@ -1,0 +1,389 @@
+/* ═════════════ 教學舞台：真實視窗（DOM）× 黏土伺服器（3D） ═════════════ */
+.scene {
+  --s: 1;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+/* 整個舞台可以拖曳平移、滾輪縮放 */
+.scene:not(.narrow) {
+  cursor: grab;
+}
+.scene.panning {
+  cursor: grabbing;
+}
+.scene.panning,
+.scene.panning * {
+  user-select: none;
+}
+.scene.hovering {
+  cursor: pointer;
+}
+/* 課程舞台：放在兩個視窗中間的上方（3D 的名牌、標籤多半在方塊下方） */
+.scene > .view-ctl {
+  top: 6px;
+  right: auto;
+  transform: translateX(-50%);
+}
+
+/* 3D 層：鋪滿整個舞台，在視窗底下 */
+.scene-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.scene-canvas canvas {
+  display: block;
+}
+
+/* 設計座標層：以設計尺寸排版，再整體等比例縮放 */
+.scene-root {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 0.5fr 0.17fr 0.33fr;
+  padding: 14px 14px 12px;
+  transform-origin: 0 0;
+  pointer-events: none;
+  transition: grid-template-columns 0.55s var(--ease-out);
+}
+.lane {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+.lane-left,
+.lane-right {
+  pointer-events: auto;
+}
+
+/* ───────── 左欄：前後疊放的視窗 ───────── */
+.slot {
+  position: absolute;
+  inset: 0;
+  transform-origin: 30% 50%;
+  transition:
+    transform 0.55s var(--ease-out),
+    filter 0.45s ease,
+    opacity 0.35s ease;
+  animation: slot-in 0.55s var(--ease-out) both;
+}
+.slot[data-depth='1'] {
+  transform: translate(-10px, -11px) scale(0.985);
+  filter: brightness(0.93) saturate(0.85);
+  pointer-events: none;
+}
+.slot[data-depth='2'] {
+  transform: translate(-18px, -20px) scale(0.97);
+  filter: brightness(0.88) saturate(0.7);
+  pointer-events: none;
+}
+@keyframes slot-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+}
+
+/* ───────── 右欄：由上往下排的面板 ───────── */
+.colstack {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.colstack-item {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  transition: flex-grow 0.5s var(--ease-out);
+  animation: col-in 0.5s var(--ease-out) both;
+}
+@keyframes col-in {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+}
+
+/* ───────── 中欄：3D 節點的定位點與標籤 ───────── */
+.lane-mid {
+  pointer-events: none;
+}
+.node-anchor {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transition:
+    left 0.55s var(--ease-out),
+    top 0.55s var(--ease-out);
+  /* 節點模型在螢幕上的大小（設計像素），標籤依此擺放 */
+  --below: 43px;
+  --above: 110px;
+}
+.node-anchor.evil {
+  --above: 128px;
+}
+.node-anchor.database {
+  --below: 31px;
+  --above: 92px;
+}
+.node-anchor.shield {
+  --below: 16px;
+  --above: 88px;
+}
+.node-anchor.gpu {
+  --below: 46px;
+  --above: 70px;
+}
+.node-anchor.gpu .node-name {
+  background: var(--lav-2, #ece4fb);
+}
+.node-anchor.dns {
+  --below: 30px;
+  --above: 94px;
+}
+.node-anchor.cache {
+  --below: 40px;
+  --above: 90px;
+}
+.node-anchor.loop {
+  --below: 37px;
+  --above: 64px;
+}
+.node-anchor.timer {
+  --below: 24px;
+  --above: 90px;
+}
+.node-anchor.dns .node-name,
+.node-anchor.cache .node-name {
+  background: var(--yellow-2);
+}
+/* Event Loop：下方是封包進出的路，名牌改放在上面 */
+.node-anchor.loop .node-name {
+  top: auto;
+  bottom: var(--above);
+  background: var(--lav-2, #ece4fb);
+}
+.node-anchor.loop .node-info {
+  bottom: calc(var(--above) + 30px);
+}
+.node-name {
+  position: absolute;
+  left: 0;
+  top: var(--below);
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 11px 0 9px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: #fffdf8;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 0 var(--ink);
+  transition:
+    background 0.15s,
+    opacity 0.3s,
+    transform 0.2s var(--ease-spring);
+}
+.node-anchor.evil .node-name {
+  background: var(--pink-2);
+}
+.node-name.hot {
+  background: var(--green);
+  transform: translateX(-50%) scale(1.06);
+}
+.node-anchor.evil .node-name.hot {
+  background: var(--pink);
+}
+.node-anchor.off .node-name {
+  opacity: 0;
+}
+/* 狀態徽章：放在名稱底下（上方留給別的節點，才不會互相蓋住） */
+.node-badge {
+  position: absolute;
+  left: 0;
+  top: calc(var(--below) + 29px);
+  transform: translateX(-50%);
+  animation: badge-pop 0.4s var(--ease-spring) both;
+}
+@keyframes badge-pop {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.6);
+  }
+}
+.node-info {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--above) + 4px);
+  transform: translateX(-50%);
+  width: 210px;
+  padding: 8px 11px 9px;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fffdf8;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  box-shadow: 2px 3px 0 0 var(--ink);
+  animation: badge-pop 0.3s var(--ease-spring) both;
+  z-index: 5;
+}
+
+/* ───────── 視窗邊緣的連接埠（封包從這裡進出） ───────── */
+.port {
+  position: absolute;
+  z-index: 3;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: #fffdf8;
+  pointer-events: none;
+}
+.port.right {
+  right: 0;
+  left: auto;
+}
+.port.left {
+  left: 0;
+}
+.port.top {
+  top: 0;
+}
+.port.bottom {
+  bottom: 0;
+  top: auto;
+}
+.port::after {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  opacity: 0;
+}
+.port.hit {
+  animation: port-hit 0.5s var(--ease-spring);
+}
+.port.hit::after {
+  animation: port-ring 0.6s ease-out;
+}
+@keyframes port-hit {
+  40% {
+    transform: scale(1.7);
+    background: var(--yellow);
+  }
+}
+@keyframes port-ring {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3.4);
+  }
+}
+
+/* ───────── 封包標籤（跟著 3D 封包移動，實際像素座標） ───────── */
+.scene-pins {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: hidden;
+}
+.scene-pins .pin-token {
+  transform: translate(-50%, -100%) scale(var(--s));
+  transform-origin: 50% 100%;
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  line-height: 19px;
+}
+
+/* ───────── 游標 ───────── */
+.cur {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  transition:
+    transform 0.62s cubic-bezier(0.3, 0.7, 0.15, 1),
+    opacity 0.3s;
+}
+.cur.hide {
+  opacity: 0;
+}
+.cur-arrow {
+  position: absolute;
+  left: -3px;
+  top: -2px;
+  filter: drop-shadow(1px 2px 0 rgba(29, 27, 24, 0.25));
+}
+.cur-arrow.pressed {
+  animation: cur-press 0.34s ease;
+}
+@keyframes cur-press {
+  35% {
+    transform: scale(0.8) translate(1px, 2px);
+  }
+}
+.cur-ripple {
+  position: absolute;
+  left: -15px;
+  top: -15px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2.5px solid var(--ink);
+  animation: cur-ripple 0.55s ease-out both;
+}
+@keyframes cur-ripple {
+  from {
+    opacity: 0.9;
+    transform: scale(0.25);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+/* ───────── 窄螢幕：三欄改成上下排列 ───────── */
+.scene.narrow {
+  height: auto;
+  overflow: visible;
+}
+.scene.narrow .scene-root {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 10px;
+}
+.scene.narrow .lane-left {
+  height: 440px;
+}
+.scene.narrow .lane-mid {
+  height: 190px;
+}
+.scene.narrow .lane-right {
+  height: 420px;
+}

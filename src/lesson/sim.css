@@ -1,0 +1,328 @@
+/* ═════════════ 課程畫面：舞台佔滿，下方一條旁白 ═════════════ */
+.sim {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 舞台 */
+.sim-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-panel);
+  background:
+    radial-gradient(120% 90% at 50% 0%, #fbf5ec 0%, rgba(251, 245, 236, 0) 60%),
+    #f7efe3;
+  box-shadow: var(--shadow-panel);
+  overflow: hidden;
+}
+
+/* 旁白列 */
+.sim-bar {
+  flex: none;
+  padding: 7px 12px 10px;
+  background: var(--panel-2);
+}
+
+/* 段落時間軸 */
+.sim-line {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.sim-line li {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.sim-line button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: 22px;
+  padding: 0 8px 0 2px;
+  border-radius: 6px;
+  font-size: 11px;
+  color: var(--faint);
+  white-space: nowrap;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.sim-line button:hover {
+  background: rgba(80, 60, 35, 0.07);
+  color: var(--ink-2);
+}
+.sim-line button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* 圓點 */
+.sim-line i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: var(--bw) solid var(--line-2);
+  background: var(--card);
+  color: var(--ink);
+  transition:
+    transform 0.2s var(--ease-spring),
+    background 0.2s;
+}
+/* 連接線 */
+.sim-line li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--line);
+}
+.sim-line li.past::after {
+  background: var(--ink-2);
+}
+.sim-line li.now::after {
+  background: var(--ink);
+  height: 2.5px;
+}
+.sim-line li.past button {
+  color: var(--muted);
+}
+.sim-line li.past i {
+  background: var(--green-2);
+  border-color: var(--ink-2);
+}
+.sim-line li.now button {
+  color: var(--ink);
+  font-weight: 700;
+}
+.sim-line li.now i {
+  background: var(--green);
+  border-color: var(--ink);
+  transform: scale(1.18);
+  box-shadow: 0 1.5px 0 0 var(--ink);
+}
+
+.sim-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sim-say {
+  flex: 1;
+  min-width: 0;
+  animation: rise 0.4s var(--ease-out) both;
+}
+.sim-say h2 {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.3;
+}
+.sim-say p {
+  margin-top: 1px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.sim-say strong {
+  color: var(--ink);
+  font-weight: 700;
+  background: linear-gradient(transparent 60%, var(--yellow) 60%);
+}
+.sim-tools {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.sim-tools .key {
+  justify-content: flex-start;
+  height: 25px;
+  font-size: 11.5px;
+}
+.sim-next {
+  flex: none;
+  min-width: 190px;
+  max-width: 250px;
+  justify-content: space-between;
+  height: 44px;
+  padding: 0 13px 0 16px;
+  font-size: 13.5px;
+}
+.sim-next span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sim-row > .key.icon {
+  flex: none;
+  width: 38px;
+  height: 44px;
+}
+
+/* 最後一幕的回顧卡（放在右欄） */
+.recap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 14px 15px 13px;
+  border: 1.5px solid var(--ink);
+  border-radius: 11px;
+  background: var(--card);
+  box-shadow: 3px 4px 0 0 var(--ink);
+  overflow: hidden;
+}
+.recap h3 {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 900;
+}
+.recap ol {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  counter-reset: recap;
+}
+.recap li {
+  position: relative;
+  padding-left: 27px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  animation: rise 0.45s var(--ease-out) both;
+}
+.recap li:nth-child(2) {
+  animation-delay: 0.25s;
+}
+.recap li:nth-child(3) {
+  animation-delay: 0.5s;
+}
+.recap li:nth-child(4) {
+  animation-delay: 0.75s;
+}
+.recap li::before {
+  counter-increment: recap;
+  content: counter(recap);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: var(--bw) solid var(--ink);
+  background: var(--green);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.recap li b {
+  color: var(--ink);
+}
+.recap-foot {
+  margin-top: auto;
+  padding: 9px 11px;
+  border: var(--bw) solid var(--ink-2);
+  border-radius: 9px;
+  background: var(--green-2);
+  font-size: 12px;
+  line-height: 1.55;
+  animation: rise 0.45s var(--ease-out) 1s both;
+}
+.recap-foot.pink {
+  background: var(--pink-2);
+}
+.recap-foot b {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  color: var(--green-ink);
+}
+.recap-foot.pink b {
+  color: var(--red-ink);
+}
+.recap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+}
+.recap th,
+.recap td {
+  padding: 5px 7px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  line-height: 1.45;
+}
+.recap th {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.recap tr.me td {
+  background: var(--yellow-2);
+  font-weight: 700;
+}
+
+/* ───────── 窄螢幕 ───────── */
+@media (max-width: 900px) {
+  .sim {
+    gap: 8px;
+  }
+  .sim-stage {
+    flex: none;
+    overflow: visible;
+  }
+  .sim-bar {
+    position: sticky;
+    bottom: 8px;
+    z-index: 30;
+    box-shadow:
+      var(--shadow-panel),
+      0 -6px 18px -10px rgba(29, 27, 24, 0.35);
+  }
+  .sim-line button span {
+    display: none;
+  }
+  .sim-line li.now button span {
+    display: inline;
+  }
+  .sim-line li {
+    flex: 0 0 auto;
+  }
+  .sim-line li.now {
+    flex: 1 1 auto;
+  }
+  .sim-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sim-say {
+    flex-basis: 100%;
+    order: -1;
+  }
+  .sim-tools {
+    flex-direction: row;
+  }
+  .sim-next {
+    flex: 1;
+    min-width: 0;
+    max-width: none;
+  }
+}

@@ -1,0 +1,433 @@
+/* ═════════════ 應用程式外殼：頂列 + 可收合的課程目錄 + 內容 ═════════════ */
+.app {
+  --side-w: 232px;
+  --right-w: 304px;
+  --top-h: 44px;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: var(--top-h) minmax(0, 1fr);
+  overflow: hidden;
+}
+
+/* 頂列 */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 14px 0 12px;
+  min-width: 0;
+}
+.side-toggle {
+  flex: none;
+}
+.logo {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  font-family: var(--font-serif);
+  white-space: nowrap;
+}
+.logo mark {
+  color: inherit;
+  background: linear-gradient(transparent 52%, var(--green) 52%);
+  padding: 0 3px;
+  margin-left: 1px;
+}
+.modes {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 10px;
+  min-width: 0;
+}
+.mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 8px;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background 0.15s,
+    transform 0.07s,
+    box-shadow 0.07s;
+}
+.mode:hover {
+  background: rgba(80, 60, 35, 0.07);
+}
+.mode.active {
+  padding: 0 20px;
+  background: var(--green);
+  color: var(--ink);
+  box-shadow: var(--shadow-key);
+}
+.mode.active:active {
+  transform: translate(1.5px, 2.5px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+.top-right {
+  margin-left: auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.top-note {
+  font-size: 11px;
+  color: var(--faint);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.top-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.top-title span {
+  font-size: 11.5px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.top-title b {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 900;
+}
+
+/* 主體 */
+.shell {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  min-width: 0;
+}
+.content {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 12px 12px;
+}
+/* 內容 + 右欄（地圖、速查表） */
+.content.cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--right-w);
+  gap: 12px;
+  /* 矮或窄的螢幕上，速查表和 XSS 沙盒會改成上下堆疊、比畫面高；
+     .app 是 overflow: hidden，所以要讓這一層自己捲，內容才不會被切掉 */
+  overflow-y: auto;
+}
+/* 整個區域都給教學舞台（課程、實驗室） */
+.content.fill {
+  display: flex;
+  flex-direction: column;
+}
+.col-center {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+}
+.col-right {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ───────── 側邊欄 ───────── */
+/* 一般寬度：抽屜，蓋在內容上面 */
+.side-wrap {
+  position: absolute;
+  z-index: 40;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(var(--side-w) + 26px);
+  padding: 0 12px 12px 0;
+  background: var(--paper);
+  border-right: var(--bw) solid var(--ink-2);
+  box-shadow: 5px 0 0 0 rgba(29, 27, 24, 0.1);
+  transform: translateX(-104%);
+  visibility: hidden;
+  transition:
+    transform 0.3s var(--ease-out),
+    visibility 0s linear 0.3s;
+}
+.app.side-open .side-wrap {
+  transform: none;
+  visibility: visible;
+  transition:
+    transform 0.3s var(--ease-out),
+    visibility 0s;
+}
+.side-scrim {
+  position: absolute;
+  z-index: 39;
+  inset: 0;
+  background: rgba(29, 27, 24, 0.16);
+  animation: scrim-in 0.25s ease both;
+  cursor: default;
+}
+@keyframes scrim-in {
+  from {
+    opacity: 0;
+  }
+}
+/* 寬螢幕：側邊欄佔一欄，收起時寬度歸零 */
+@media (min-width: 1700px) {
+  .side-wrap {
+    position: relative;
+    z-index: auto;
+    flex: none;
+    width: 0;
+    padding: 0;
+    overflow: hidden;
+    background: none;
+    border: none;
+    box-shadow: none;
+    transform: none;
+    visibility: hidden;
+    transition:
+      width 0.28s var(--ease-out),
+      visibility 0s linear 0.28s;
+  }
+  .app.side-open .side-wrap {
+    width: var(--side-w);
+    visibility: visible;
+    transition:
+      width 0.28s var(--ease-out),
+      visibility 0s;
+  }
+}
+
+.side {
+  width: var(--side-w);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 10px 0 0 12px;
+}
+.side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 8px 10px 0;
+}
+.side-head-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+.side-count {
+  font-size: 10.5px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.side-tree {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.side-chapter {
+  margin-bottom: 4px;
+}
+.side-chapter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 29px;
+  padding: 0 8px 0 0;
+  border-radius: 7px;
+  text-align: left;
+}
+.side-chapter-row:hover {
+  background: rgba(80, 60, 35, 0.06);
+}
+.side-chev {
+  color: var(--muted);
+  transition: transform 0.18s var(--ease-out);
+  flex: none;
+}
+.side-chev.open {
+  transform: rotate(90deg);
+}
+.side-chapter-name {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.side-items {
+  position: relative;
+  margin: 2px 0 6px 19px;
+  padding-left: 12px;
+  border-left: 1.25px solid var(--line-2);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.side-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  transition:
+    background 0.15s,
+    transform 0.07s;
+}
+.side-item::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  width: 9px;
+  border-top: 1.25px solid var(--line-2);
+}
+.side-item span {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+a.side-item:hover {
+  background: rgba(80, 60, 35, 0.07);
+}
+.side-item.active {
+  background: var(--green);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: var(--shadow-key);
+}
+a.side-item.active:hover {
+  background: var(--green);
+}
+.side-item.locked {
+  color: var(--faint);
+}
+.side-done {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7fae56;
+  border: 1px solid var(--ink-2);
+}
+
+/* 進度 */
+.side-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  margin: 10px 0 0;
+  padding: 0 10px 0 13px;
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: var(--shadow-card);
+  border-radius: 10px;
+  transition: transform 0.07s;
+}
+.side-progress:active {
+  transform: translateY(1px);
+}
+.side-progress-bar {
+  flex: 1;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--line);
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+}
+.side-progress-bar i {
+  display: block;
+  height: 100%;
+  background: #8fbf62;
+  border-radius: 99px;
+  transition: width 0.5s var(--ease-out);
+}
+.side-progress-num {
+  font-weight: 600;
+  color: var(--ink-2);
+  font-size: 11.5px;
+}
+
+/* ───────── 窄螢幕（平板直向、手機）：整頁上下捲動 ───────── */
+@media (max-width: 900px) {
+  .app {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: visible;
+    grid-template-rows: auto auto;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    gap: 8px;
+    height: var(--top-h);
+    padding: 0 10px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .side-toggle span,
+  .logo span,
+  .top-right {
+    display: none;
+  }
+  .modes {
+    padding-left: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .mode {
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .mode.active {
+    padding: 0 13px;
+  }
+  .shell {
+    display: block;
+  }
+  .side-wrap {
+    position: fixed;
+    top: var(--top-h);
+  }
+  .side-scrim {
+    position: fixed;
+    top: var(--top-h);
+  }
+  .content {
+    padding: 10px 10px 20px;
+  }
+  .content.cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

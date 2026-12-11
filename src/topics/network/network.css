@@ -1,0 +1,278 @@
+/* ═════════════ 網路兩堂課（從網址到畫面、HTTP 快取）共用的畫面元素 ═════════════ */
+
+/* 疊在頁面上的說明卡：把一個東西拆開來看（網址、憑證…） */
+.nw-card {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 10px;
+  z-index: 7;
+  padding: 9px 12px 9px;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fffdf8;
+  box-shadow: 2.5px 3px 0 0 var(--ink);
+  font-family: 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  animation: note-in 0.4s var(--ease-spring) both;
+}
+.nw-card h4 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 5px;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.nw-card h4 code {
+  padding: 1px 7px;
+  border: 1px solid #dccbb0;
+  border-radius: 99px;
+  background: #f6f1e8;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+.nw-row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  margin: 0 -6px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 11px;
+  line-height: 1.6;
+  animation: rise 0.35s var(--ease-out) both;
+}
+.nw-row code {
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.nw-row span {
+  color: var(--ink-2);
+}
+.nw-row.dim code {
+  color: #a39a8e;
+}
+.nw-row.hot {
+  background: var(--yellow-2);
+}
+/* 一項一項打勾的檢查 */
+.nw-row.check {
+  grid-template-columns: 16px 62px minmax(0, 1fr);
+  gap: 7px;
+}
+.nw-row.check > i {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1.5px solid #3f8f2f;
+  background: #47a85a;
+  color: #fffdf8;
+  font-style: normal;
+  font-size: 9.5px;
+  font-weight: 800;
+  animation: note-in 0.4s var(--ease-spring) both;
+}
+.nw-row.check > b {
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.nw-row.check code {
+  font-weight: 600;
+}
+
+/* 右下：線路上實際傳了什麼（深色小視窗） */
+.nw-wire {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  padding: 6px 12px 7px;
+  overflow: hidden;
+  font-family: var(--code);
+  font-size: 11px;
+  line-height: 1.7;
+  color: #d9d2c7;
+}
+.nw-wire-line {
+  display: grid;
+  grid-template-columns: 15px 112px minmax(0, 1fr);
+  gap: 6px;
+  align-items: baseline;
+  white-space: nowrap;
+  animation: dt-row 0.3s ease both;
+}
+.nw-wire-line > i {
+  font-style: normal;
+  font-weight: 800;
+  color: #f3a85c;
+}
+.nw-wire-line.in > i {
+  color: #9cc76f;
+}
+.nw-wire-line > b {
+  font-weight: 700;
+  color: #fffdf8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nw-wire-line > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--ui);
+  color: #b9b1c4;
+}
+.nw-wire-line.ok > i,
+.nw-wire-line.ok > b {
+  color: #b6d98f;
+}
+.nw-wire-line.say {
+  grid-template-columns: minmax(0, 1fr);
+  font-family: var(--ui);
+  color: #8f879a;
+}
+.nw-wire-line mark {
+  padding: 0 3px;
+  border-radius: 3px;
+  background: #f6d778;
+  color: #1d1b18;
+  font-weight: 800;
+}
+
+/* 還沒載入時的空白頁 */
+.nw-blank {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #fffdf8;
+  color: #b9b0a2;
+  font-family: 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  font-size: 12px;
+}
+
+/* 鍵盤按鍵（重新整理那一幕） */
+.nw-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.nw-keys kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 19px;
+  padding: 0 5px;
+  border: 1.25px solid var(--ink);
+  border-bottom-width: 2.5px;
+  border-radius: 5px;
+  background: #fffdf8;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* DevTools 的 Disable cache 勾選框那一列 */
+.nw-toolbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 22px;
+  padding: 0 9px;
+  border-bottom: 1px solid var(--dt-line);
+  background: #fbf8f2;
+  font-family: var(--ui);
+  font-size: 10.5px;
+  color: #5d564e;
+  white-space: nowrap;
+}
+.nw-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.nw-check i {
+  display: inline-grid;
+  place-items: center;
+  width: 11px;
+  height: 11px;
+  border: 1px solid #8b8379;
+  border-radius: 2.5px;
+  background: #fff;
+  font-style: normal;
+  font-size: 8.5px;
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+}
+.nw-check.on {
+  font-weight: 700;
+  color: #1a56c4;
+}
+.nw-check.on i {
+  border-color: #1a56c4;
+  background: #1a66d8;
+}
+
+/* 規則對照表（Cache-Control 怎麼寫） */
+.nw-rules {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-family: var(--ui);
+  font-size: 11px;
+}
+.nw-rules td {
+  padding: 5px 9px 6px;
+  border-bottom: 1px solid #ece4d7;
+  vertical-align: top;
+  line-height: 1.5;
+}
+.nw-rules tr:last-child td {
+  border-bottom: none;
+}
+.nw-rules td:first-child {
+  width: 43%;
+  font-family: var(--code);
+  font-size: 10.5px;
+  font-weight: 700;
+  word-break: break-all;
+}
+.nw-rules td em {
+  display: block;
+  font-style: normal;
+  font-size: 10px;
+  color: #8b8379;
+}
+.nw-rules tr {
+  animation: dt-row 0.35s ease both;
+}
+.nw-rules tr.hot td {
+  background: var(--yellow-2);
+}
+
+/* 換了新照片：同一張圖換個色調，看得出是不同的檔案 */
+.nw-photo {
+  position: absolute;
+  inset: 0;
+}
+.nw-photo .sh-img svg {
+  transition: filter 0.5s;
+}
+.nw-photo.is-new .sh-img svg {
+  filter: hue-rotate(150deg) saturate(1.2);
+}

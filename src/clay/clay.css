@@ -1,0 +1,267 @@
+/* ───────────── 黏土 3D 舞台 ───────────── */
+.clay-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.clay-stage.dragging {
+  cursor: grabbing;
+}
+
+/* 右上角：操作提示 / 回到原位 */
+.view-ctl {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+  display: flex;
+  pointer-events: none;
+}
+.view-hint {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.82);
+  border: 1px solid var(--line-2);
+  font-size: 10.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  animation: rise 0.3s var(--ease-out) both;
+}
+/* 操作提示：滑鼠移進舞台時出現幾秒就淡出，不會一直壓在畫面上
+   （注意不能沿用上面的進場動畫：動畫的最終狀態會蓋過 opacity: 0，讓提示一直顯示） */
+.view-hint.idle {
+  opacity: 0;
+  animation: none;
+}
+.clay-stage:hover .view-hint.idle,
+.scene:hover .view-hint.idle {
+  animation: view-peek 3.4s ease both;
+}
+@keyframes view-peek {
+  0% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  8%,
+  80% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.view-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border: var(--bw) solid var(--ink);
+  border-radius: 999px;
+  background: var(--yellow);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 0 var(--ink);
+  pointer-events: auto;
+  cursor: pointer;
+  animation: pop 0.35s var(--ease-spring) both;
+  transition:
+    transform 0.07s,
+    box-shadow 0.07s;
+}
+.view-reset:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.clay-stage.hovering {
+  cursor: pointer;
+}
+.clay-stage canvas {
+  display: block;
+}
+.clay-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.clay-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ───────────── Pin：釘在 3D 座標上的標籤 ───────────── */
+.pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  visibility: hidden;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* 節點名稱：墨框白底膠囊，放在節點下方 */
+.pin-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 12px 0 10px;
+  transform: translate(-50%, 4px);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: #fffdf8;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 0 var(--ink);
+  transition:
+    background 0.15s,
+    transform 0.18s var(--ease-spring);
+}
+.pin-name.hot {
+  background: var(--green);
+  transform: translate(-50%, 4px) scale(1.06);
+}
+.pin-name.bad {
+  background: var(--pink-2);
+}
+.pin-name.bad.hot {
+  background: var(--pink);
+}
+
+/* 狀態徽章：放在節點上方 */
+.pin-badge {
+  transform: translate(-50%, -100%);
+  animation: pin-pop 0.4s var(--ease-spring) both;
+}
+@keyframes pin-pop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -100%) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -100%) scale(1);
+  }
+}
+
+/* 封包標籤：跟著封包移動 */
+.pin-token {
+  transform: translate(-50%, -100%);
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: #fffdf8;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 1.5px 0 0 var(--ink);
+}
+.pin-token.malicious {
+  background: var(--pink);
+}
+.pin-token.cookie {
+  background: var(--yellow);
+}
+.pin-token.response,
+.pin-token.safe {
+  background: var(--green-2);
+}
+.pin-token.request {
+  background: #fde6cb;
+}
+.pin-token.empty {
+  background: var(--card);
+  color: var(--muted);
+}
+.pin-token.layers {
+  background: var(--lav);
+}
+.pin-token.frame {
+  background: var(--blue);
+}
+.pin-token.task {
+  background: var(--yellow);
+}
+.pin-token.micro {
+  background: var(--lav);
+}
+
+/* 對話泡泡：這一步在發生什麼 */
+.pin-bubble {
+  position: relative;
+  transform: translate(-50%, -100%);
+  max-width: 260px;
+  padding: 7px 13px 8px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px -10px rgba(29, 27, 24, 0.7);
+  animation: bubble-in 0.45s var(--ease-spring) 0.15s both;
+  margin-top: -10px;
+}
+.pin-bubble::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+  background: var(--ink);
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -80%) scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -100%) scale(1);
+  }
+}
+
+/* 點擊節點後出現的說明卡 */
+.pin-info {
+  position: relative;
+  transform: translate(-50%, -100%);
+  width: 220px;
+  padding: 9px 12px 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fffdf8;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  box-shadow: 2px 3px 0 0 var(--ink);
+  animation: bubble-in 0.3s var(--ease-spring) both;
+  margin-top: -10px;
+  z-index: 5;
+}
+.pin-info b {
+  display: block;
+  font-size: 12px;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
