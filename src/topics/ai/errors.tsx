@@ -278,7 +278,7 @@ export const aiErrors: SimLessonData = {
         const lines: [number, LogLine][] = [
           [2.6, { ts: '10:02:14', lv: 'INFO', text: '收到 AI 的輸出，JSON.parse 成功' }],
           [3.4, { ts: '10:02:14', lv: 'INFO', text: '寄出訂單確認信…' }],
-          [4.2, { ts: '10:02:14', lv: 'ERROR', text: 'TypeError: Cannot read properties of undefined', tone: 'danger' }],
+          [4.2, { ts: '10:02:14', lv: 'ERROR', text: "TypeError: Cannot read properties of undefined (reading 'toLowerCase')", tone: 'danger' }],
           [5.0, { ts: '10:02:14', lv: 'WARN', text: '訂單已存進資料庫，email 欄位是空的', tone: 'warn' }],
         ]
         return {
@@ -332,7 +332,7 @@ export const aiErrors: SimLessonData = {
       title: '截斷：輸出用完上限，停在半句',
       text: (
         <>
-          <strong>AI 的回答有長度上限，用完就直接停在半句。</strong>設定的輸出上限（<code>max_tokens</code>）太小、或要整理的內容太長，第 7 點就斷在「甲方得」。徵兆是<strong>結尾不完整</strong>，回應裡的停止原因寫著 <code>max_tokens</code>，不是正常結束；如果要的是 JSON，整段會解析失敗。
+          <strong>AI 的回答有長度上限，用完就直接停在半句。</strong>設定的輸出上限（<code>max_tokens</code>）太小、或要整理的內容太長，第 7 點就斷在「甲方得」。徵兆是<strong>結尾不完整</strong>，回應裡的停止原因寫著 <code>max_tokens</code>（這是 Claude API 的寫法；OpenAI 的是 <code>finish_reason: "length"</code>），不是正常結束；如果要的是 JSON，整段會解析失敗。
         </>
       ),
       duration: 8.6,

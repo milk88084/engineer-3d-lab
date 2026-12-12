@@ -191,7 +191,7 @@ export const deployNetwork: SimLessonData = {
           ]),
           nodes: {
             api: {},
-            evil: { busy: t.at(0.2) && !found, tone: found ? 'danger' : 'idle', badge: trying ? { text: '每秒 30 次登入嘗試', tone: 'pink' } : found ? { text: '找到開著的 5432', tone: 'pink' } : null },
+            evil: { busy: t.at(0.2) && !found, tone: found ? 'danger' : 'idle', badge: trying ? { text: '不停在試登入', tone: 'pink' } : found ? { text: '找到開著的 5432', tone: 'pink' } : null },
             db: { tone: 'danger', busy: trying, badge: t.at(6.4) ? { text: '日夜在挨打', tone: 'pink' } : { text: '公開 IP：34.80.12.7', tone: 'pink' } },
           },
           links: [...BASE_LINKS, { from: 'evil', to: 'db' }, { from: 'evil', to: 'scanner', kind: 'zoom' }, { from: 'db', to: 'dblog', kind: 'zoom' }],

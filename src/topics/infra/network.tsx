@@ -252,7 +252,7 @@ export const infraNetwork: SimLessonData = {
       text: (
         <>
           <strong>要找到一個服務，要知道兩件事：哪一棟樓、哪一扇門。</strong>
-          <code>IP</code> 是機器的門牌地址；<code>port</code> 是這台機器上的哪一扇門。門牌對、門也對，才有人應門；門牌對但那扇門後面沒人，就會看到「連線被拒絕」。
+          <code>IP</code> 是機器的門牌地址；<code>port</code> 是這台機器上的哪一扇門。門牌對、門也對，才有人應門；門牌對但那扇門後面沒人，通常會看到「連線被拒絕」（如果中間有防火牆把請求丟掉，看到的反而是「逾時」）。
         </>
       ),
       duration: 7.4,
@@ -275,8 +275,8 @@ export const infraNetwork: SimLessonData = {
                   [2.0, dim('IP 對、port 也對 → 有人應門')],
                   [3.1, dim('# 換敲 9090 號門')],
                   [3.2, ps('curl.exe http://10.20.1.50:9090/health')],
-                  [4.4, hit('Failed to connect to 10.20.1.50 port 9090: Connection refused')],
-                  [5.2, dim('IP 對，但 port 9090 後面沒有程式 → 連線被拒絕')],
+                  [4.4, hit("curl: (7) Failed to connect to 10.20.1.50 port 9090 after 2041 ms: Couldn't connect to server")],
+                  [5.2, dim('IP 對，但 port 9090 後面沒有程式 → 對方直接回絕（連線被拒絕）')],
                 ])}
               />
             ),
@@ -390,7 +390,7 @@ export const infraNetwork: SimLessonData = {
                     [1.8, ok('TcpTestSucceeded : True')],
                     [3.4, ps('Test-NetConnection 10.20.1.50 -Port 5432')],
                     [4.8, hit('TcpTestSucceeded : False')],
-                    [5.6, dim('5432（資料庫）不在名單上 → 防火牆直接擋掉')],
+                    [5.6, dim('5432（資料庫）不在名單上 → 被防火牆擋掉（False 本身分不出是被擋還是沒開，要對照規則）')],
                   ])}
                 />
               ),
@@ -519,7 +519,7 @@ export const infraNetwork: SimLessonData = {
       title: '客戶說「打不開」：從外往裡，一層一層查',
       text: (
         <>
-          <strong>連不到的時候，不要猜，從外往裡一層一層確認。</strong>DNS（通訊錄）查得到 IP（門牌）嗎？網路通不通？port（門）有沒有開？服務（程式）有沒有在跑？最後看 log——程式自己寫下的紀錄，會告訴你「為什麼」。每一層確認通了才往下，就不會在對的地方以外浪費時間。
+          <strong>連不到的時候，不要猜，從外往裡一層一層確認。</strong>DNS（通訊錄）查得到 IP（門牌）嗎？網路通不通（ping 不通不一定是斷線，很多環境會擋 ping）？port（門）有沒有開？服務（程式）有沒有在跑？最後看 log——程式自己寫下的紀錄，會告訴你「為什麼」。每一層確認通了才往下，就不會在對的地方以外浪費時間。
         </>
       ),
       duration: 13.6,
@@ -555,7 +555,7 @@ export const infraNetwork: SimLessonData = {
                 [9.9, hit('Active: failed (Result: exit-code)')],
                 [10.5, dim('# 5. log：程式停之前寫了什麼？')],
                 [10.8, cmd('journalctl -u erp-app -n 3')],
-                [11.6, hit('Error: 資料庫登入失敗（密碼已過期）')],
+                [11.6, hit('Dec 12 09:14:02 app01 erp-app[2381]: Error: 資料庫登入失敗（密碼已過期）')],
               ])}
             />,
           ),

@@ -109,7 +109,7 @@ export const infraDocker: SimLessonData = {
       title: 'Docker：解決「我的電腦可以跑，伺服器卻不行」',
       text: (
         <>
-          <strong>同一份程式，換一台電腦就壞，通常不是程式寫錯，是環境不一樣。</strong>你的電腦裝 Node 20，伺服器只有 Node 18；你裝過的套件，伺服器上沒有。<strong>Docker</strong> 的做法是把程式連同它需要的環境，一起裝成一個<strong>映像檔（image，裝好的箱子）</strong>：箱子裡什麼都有，搬到哪台機器打開都一樣跑。伺服器只要裝好 Docker 這一樣東西。
+          <strong>同一份程式，換一台電腦就壞，通常不是程式寫錯，是環境不一樣。</strong>你的電腦裝 Node 20，伺服器只有 Node 18；你裝過的套件，伺服器上沒有。<strong>Docker</strong> 的做法是把程式連同它需要的環境，一起裝成一個<strong>映像檔（image，裝好的箱子）</strong>：箱子裡什麼都有，搬到哪台機器打開都一樣跑。伺服器只要裝好 Docker 這一樣東西（前提是 CPU 架構相同：在 Mac M 系列晶片上 build 的映像檔，要另外指定成 x86 版本，才能放到一般的 x86 伺服器跑）。
         </>
       ),
       duration: 8.6,
@@ -446,7 +446,7 @@ export const infraDocker: SimLessonData = {
                 rows={[
                   { k: '外面的人', v: '連 主機:8080', tone: t.at(2.8) ? 'safe' : undefined },
                   { k: 'Docker 轉接', v: '主機 8080 → 容器 3000', tone: t.at(3.0) ? 'safe' : undefined, note: t.at(3.0) ? '轉進去' : undefined },
-                  { k: '程式在聽', v: '容器裡的 3000（Dockerfile 的 EXPOSE）', tone: t.at(3.2) ? 'safe' : undefined, note: t.at(3.2) ? '主機的一扇門只能接一個容器' : undefined },
+                  { k: '程式在聽', v: '容器裡的 3000（Dockerfile 用 EXPOSE 註明）', tone: t.at(3.2) ? 'safe' : undefined, note: t.at(3.2) ? '主機的一扇門只能接一個容器' : undefined },
                 ]}
               />
             ),
@@ -590,7 +590,7 @@ export const infraDocker: SimLessonData = {
       title: 'docker-compose（一張清單開好幾個箱子）：服務之間用名字互相找到',
       text: (
         <>
-          <strong>一套產品通常不只一個箱子；把它們寫在同一張清單，一行指令全部開好、接好。</strong><code>docker-compose.yml</code> 列出每個服務（這裡是程式 app 和資料庫 db）：用哪個映像檔、開哪扇門、接哪個 Volume。<code>docker compose up -d</code> 時，Docker 會建一個<strong>容器網路（箱子之間的內部網路）</strong>，容器用<strong>服務名稱</strong>互相找到——所以程式連資料庫寫 <code>db:5432</code>，不用寫 IP。<code>depends_on</code> 讓 db 先開；<code>docker compose down</code> 把容器收掉，Volume 預設留著。
+          <strong>一套產品通常不只一個箱子；把它們寫在同一張清單，一行指令全部開好、接好。</strong><code>docker-compose.yml</code> 列出每個服務（這裡是程式 app 和資料庫 db）：用哪個映像檔、開哪扇門、接哪個 Volume。<code>docker compose up -d</code> 時，Docker 會建一個<strong>容器網路（箱子之間的內部網路）</strong>，容器用<strong>服務名稱</strong>互相找到——所以程式連資料庫寫 <code>db:5432</code>，不用寫 IP。<code>depends_on</code> 讓 db 先開（只管啟動順序，不會等資料庫真的能連；要等就搭配 healthcheck）；<code>docker compose down</code> 把容器收掉，Volume 預設留著。
         </>
       ),
       duration: 10.6,

@@ -346,7 +346,7 @@ export const deploySecrets: SimLessonData = {
       title: '程式碼只寫 key 的名字，值放在程式碼以外',
       text: (
         <>
-          <strong>程式碼裡只留 key 的名字，真正的值放在 git 管不到的地方。</strong>第一件事是到後台<strong>作廢外洩的那把</strong>、換一把新的——刪掉那一行沒用，git 歷史裡還有。接著程式改讀環境變數；開發時值寫在 <code>.env</code>，並把 <code>.env</code> 加進 <code>.gitignore</code>，git 從此不會收它。
+          <strong>程式碼裡只留 key 的名字，真正的值放在 git 管不到的地方。</strong>第一件事是到後台<strong>作廢外洩的那把</strong>、換一把新的——刪掉那一行沒用，git 歷史裡還有。接著程式改讀環境變數；開發時值寫在 <code>.env</code>（Node.js 不會自動讀它，要用 dotenv 套件或 <code>node --env-file=.env</code> 載入），並把 <code>.env</code> 加進 <code>.gitignore</code>，git 從此不會收它。
         </>
       ),
       duration: 9,
@@ -465,7 +465,7 @@ export const deploySecrets: SimLessonData = {
       title: '正式環境：key 由平台保管，部署時才交給伺服器',
       text: (
         <>
-          <strong>正式環境的 key 交給部署平台保管，部署那一刻才交給伺服器。</strong>把 key 存進 repo 的 <strong>Secrets</strong>（或雲端平台的環境變數設定），存進去後連你都看不到值。CI 部署時把它<strong>注入成環境變數</strong>，log 裡自動遮成 <code>***</code>——程式碼和 git 從頭到尾都沒有它。
+          <strong>正式環境的 key 交給部署平台保管，部署那一刻才交給伺服器。</strong>把 key 存進 repo 的 <strong>Secrets</strong>（或雲端平台的環境變數設定），存進去後連你都看不到值。CI 部署時把它<strong>注入成環境變數</strong>，log 裡出現這個值會自動遮成 <code>***</code>（值被改寫或編碼過就不一定遮得到，所以別把它印出來）——程式碼和 git 從頭到尾都沒有它。
         </>
       ),
       duration: 8.6,
@@ -514,7 +514,9 @@ export const deploySecrets: SimLessonData = {
                     { text: '  push: { branches: [main] }' },
                     { text: 'jobs:' },
                     { text: '  deploy:' },
+                    { text: '    runs-on: ubuntu-latest' },
                     { text: '    steps:' },
+                    { text: '      - uses: actions/checkout@v4' },
                     { text: '      - run: npm ci && npm run build' },
                     { text: '      - run: ./deploy.sh', tone: deploy && !done ? 'active' : undefined },
                     { text: '        env:' },

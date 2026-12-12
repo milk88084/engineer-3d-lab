@@ -146,7 +146,7 @@ const CASES: SpotCase[] = [
     id: 'cors',
     tab: 'CORS *',
     title: 'server.js：API 的共用設定',
-    brief: <>這是內部報表 API 的進入點。前端只有一個：<code>https://app.example.com</code>。其中一行，讓「任何網站」都能用使用者的瀏覽器呼叫這支 API、讀到回應。</>,
+    brief: <>這是內部報表 API 的進入點。前端只有一個：<code>https://app.example.com</code>。其中一行，讓「任何網站」的網頁都能透過使用者的瀏覽器讀到這支 API 的回應。</>,
     doc: {
       title: 'src/server.js',
       chip: 'API',
@@ -165,7 +165,7 @@ const CASES: SpotCase[] = [
     answer: 'cors',
     found: (
       <>
-        <code>origin: '*'</code> 等於告訴瀏覽器：<strong>任何網站</strong>都可以呼叫這支 API、讀到回應。前端明明只有一個，卻對所有網站開放。
+        <code>origin: '*'</code> 等於告訴瀏覽器：<strong>任何網站</strong>的網頁都可以讀到這支 API 的回應（不需要登入就拿得到的那些；內部 API 常常就是這樣）。前端明明只有一個，卻對所有網站開放。
       </>
     ),
     miss: {

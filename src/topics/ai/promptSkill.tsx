@@ -45,7 +45,7 @@ const SKILL_SRC = [
   '1. npm test，全部通過才繼續',
   '2. 依 git log 更新 CHANGELOG.md',
   '3. 改 package.json 的版本號',
-  '4. git tag v<版本>，push 到 main',
+  '4. commit 之後 git tag v<版本>，連同 tag push 到 main',
   '5. 回報：版本號與變更摘要',
 ]
 
@@ -325,7 +325,7 @@ export const aiPromptSkill: SimLessonData = {
               [1.2, { who: 'skill', name: 'dev-release', text: '載入發版步驟' }],
               [2.0, { who: 'tool', name: 'Bash', text: 'npm test', result: t.at(2.6) ? '42 passed' : undefined }],
               [3.0, { who: 'tool', name: 'Write', text: 'CHANGELOG.md、package.json' }],
-              [3.6, { who: 'tool', name: 'Bash', text: 'git tag v1.5.0 && git push --tags' }],
+              [3.6, { who: 'tool', name: 'Bash', text: 'git commit -am "release v1.5.0" && git tag v1.5.0 && git push origin main --tags' }],
               [4.6, { who: 'ai', text: '完成 v1.5.0：測試通過、CHANGELOG 已更新、tag 已推上去。', tone: 'safe' }],
             ]),
             right: [

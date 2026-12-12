@@ -66,7 +66,7 @@ function syncRows(t: Timeline): CodeRow[] {
 
 const HOOK_JS = [
   "app.post('/webhooks/erp', async (req, res) => {",
-  '  const sig = hmacSha256(SECRET, req.rawBody)',
+  "  const sig = 'sha256=' + hmacSha256(SECRET, req.rawBody)",
   "  if (!safeEqual(sig, req.get('X-Signature')))",
   '    return res.status(401).end() // 簽章不對：不收',
   "  if (await seen(req.get('X-Event-Id')))",

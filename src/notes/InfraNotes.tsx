@@ -61,7 +61,7 @@ const STEPS: { name: string; ask: string; cmd: string; ok: string; bad: string }
     ask: '網站那扇門敲得開嗎？',
     cmd: 'Test-NetConnection portal.example.com -Port 443',
     ok: 'TcpTestSucceeded : True',
-    bad: '等很久才逾時 → 防火牆擋住；馬上被拒絕 → 門後沒人，查服務',
+    bad: '等很久才逾時 → 通常是防火牆把請求丟掉；馬上被拒絕 → 通常是門後沒人，查服務（有些防火牆設成直接拒絕，也會馬上被拒）',
   },
   {
     name: '服務',
@@ -166,7 +166,7 @@ export function InfraNotes() {
             </table>
           </div>
           <p className="inn-foot">
-            三大雲叫法不同、東西一樣：租的機器是 AWS EC2／Azure 虛擬機器／GCP Compute Engine；權限管理都叫 IAM（誰可以動哪些東西）。
+            三大雲叫法不同、東西一樣：租的機器是 AWS EC2／Azure 虛擬機器／GCP Compute Engine；權限管理（誰可以動哪些東西）AWS、GCP 叫 IAM，Azure 是 Entra ID 加 RBAC。
           </p>
         </Card>
 

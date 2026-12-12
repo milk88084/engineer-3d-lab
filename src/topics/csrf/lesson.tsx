@@ -41,7 +41,7 @@ const SHIELD_AT: [number, number] = [0.25, 0.72]
 const CAST: SceneNode[] = [
   { id: 'bank', kind: 'server', name: 'bank.example', at: [0.4, 0.27], info: '喵喵銀行的伺服器：靠請求裡的 session cookie 認出「這是哪一位客戶」。' },
   { id: 'evil', kind: 'evil', name: 'evil.example', at: [0.69, 0.76], info: '攻擊者架的網站：一個看起來只是貓咪影片的網頁。' },
-  { id: 's1', kind: 'shield', name: 'SameSite', at: SHIELD_AT, info: 'SameSite：cookie 的屬性。設成 Lax 或 Strict，別的網站發起的請求就不會附上這個 cookie。' },
+  { id: 's1', kind: 'shield', name: 'SameSite', at: SHIELD_AT, info: 'SameSite：cookie 的屬性。設成 Strict，別的網站發起的請求都不附上這個 cookie；設成 Lax，別的網站發起的 POST 不附上（點連結跳過來這類 GET 仍會附上）。' },
   { id: 's2', kind: 'shield', name: 'CSRF token', at: SHIELD_AT, info: 'CSRF token：伺服器放進表單的一段隨機字串，送出時要一起帶回來。別的網站讀不到，所以偽造不了。' },
 ]
 

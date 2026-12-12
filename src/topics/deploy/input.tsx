@@ -248,7 +248,7 @@ export const deployInput: SimLessonData = {
       title: '改名成 .pdf 的執行檔：要看檔案真正的內容',
       text: (
         <>
-          <strong>副檔名誰都能改，要看檔案真正的內容。</strong>把執行檔改名成 .pdf，看副檔名、看 Content-Type 都會被騙——那是送的人自己填的。每種格式的開頭都有固定的幾個位元組：PDF 一定是 <code>%PDF-</code>，這個卻是 <code>MZ</code>（Windows 執行檔）。對不上就回 <strong>415</strong>。
+          <strong>副檔名誰都能改，要看檔案真正的內容。</strong>把執行檔改名成 .pdf，看副檔名、看 Content-Type 都會被騙——那是送的人自己填的。每種格式的開頭都有固定的幾個位元組（magic number）：PDF 是 <code>%PDF-</code>，這個卻是 <code>MZ</code>（Windows 執行檔）。對不上就回 <strong>415</strong>。
         </>
       ),
       duration: 8,
@@ -304,7 +304,7 @@ export const deployInput: SimLessonData = {
           <Link className="dp-link" to="/learn/csrf">
             CSRF
           </Link>
-          。瀏覽器會在請求上標 <code>Sec-Fetch-Site</code>，說明它從哪裡發出；不是 same-origin 就回 <strong>403</strong>。（
+          。瀏覽器會在請求上標 <code>Sec-Fetch-Site</code>，說明它從哪裡發出；不是 same-origin 就回 <strong>403</strong>（很舊的瀏覽器不會送這個標頭，所以通常還會搭配 SameSite cookie 或 CSRF token）。（
           <Link className="dp-link" to="/learn/cors">
             CORS
           </Link>{' '}
