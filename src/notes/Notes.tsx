@@ -351,7 +351,7 @@ export function RenderNotes() {
         </Card>
 
         <Card no="1" tone="green" title="動畫用 transform / opacity">
-          <p>它們只需要重做「合成」，能穩定維持 60fps。</p>
+          <p>它們通常只需要重做「合成」，比較容易穩定維持 60fps。</p>
           <Snip
             title="移動一個元素"
             lang="css"

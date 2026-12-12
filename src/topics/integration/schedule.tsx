@@ -388,7 +388,7 @@ export const intSchedule: SimLessonData = {
       title: '服務晚啟動：一開機就檢查「今天跑過沒」，沒有就補跑',
       text: (
         <>
-          <strong>06:00 那一刻服務沒在跑，排程就錯過了——所以啟動時要自己檢查。</strong>主機半夜更新重開機，服務 08:10 才起來。排程只會在 06:00 叫一次，錯過就沒了；所以服務一啟動，先查<strong>今天有沒有執行紀錄</strong>，沒有就立刻補跑。
+          <strong>06:00 那一刻服務沒在跑，排程就錯過了——所以啟動時要自己檢查。</strong>主機半夜更新重開機，服務 08:10 才起來。排程只會在 06:00 叫一次，錯過就沒了（一般的 cron 是這樣；systemd timer 設 <code>Persistent=true</code> 才會在開機後補跑）；所以服務一啟動，先查<strong>今天有沒有執行紀錄</strong>，沒有就立刻補跑。
         </>
       ),
       duration: 8.8,

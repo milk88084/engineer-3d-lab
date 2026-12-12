@@ -464,7 +464,7 @@ export const xssDefense: SimLessonData = {
       title: '第四層：前端用 textContent，不要用 innerHTML',
       text: (
         <>
-          DOM 型 XSS 的惡意內容不經過伺服器，前面三層有兩層幫不上忙。要改的是前端：<code>textContent</code> 寫進去的<strong>永遠是文字</strong>，那個 <code>&lt;img&gt;</code> 只會被原樣印出來。
+          DOM 型 XSS 的惡意內容不經過伺服器，第一層的輸出編碼幫不上忙，CSP 和 HttpOnly 也只能減輕傷害。要改的是前端：<code>textContent</code> 寫進去的<strong>永遠是文字</strong>，那個 <code>&lt;img&gt;</code> 只會被原樣印出來。
         </>
       ),
       duration: 7.4,

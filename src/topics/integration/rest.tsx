@@ -55,7 +55,7 @@ const DOC_URL: UrlPart[] = [
 const AUTH_SRC = [
   '// ① 先換 token（有效 1 小時，過期要重換）',
   "const { access_token } = await http.post('/oauth/token', {",
-  '  client_id: env.SHIP_CLIENT_ID,',
+  "  grant_type: 'client_credentials', client_id: env.SHIP_CLIENT_ID,",
   '  client_secret: env.SHIP_CLIENT_SECRET,',
   '})',
   '// ② 之後每一個請求都帶上',
@@ -259,7 +259,7 @@ export const intRest: SimLessonData = {
         const req = p2
           ? `GET /v1/orders?since=2026-12-01 HTTP/1.1\nHost: ${HOST}\nAuthorization: Bearer eyJhbGciOi…`
           : tok
-            ? `POST /oauth/token HTTP/1.1\nHost: ${HOST}\n\nclient_id=shop-sync&client_secret=••••••`
+            ? `POST /oauth/token HTTP/1.1\nHost: ${HOST}\n\ngrant_type=client_credentials&client_id=shop-sync&client_secret=••••••`
             : p1
               ? `GET /v1/orders?since=2026-12-01 HTTP/1.1\nHost: ${HOST}`
               : null
@@ -387,7 +387,7 @@ export const intRest: SimLessonData = {
       title: '對方說「太頻繁」或「我出錯了」：等一下再試，而且越等越久',
       text: (
         <>
-          <strong>對方暫時不行時，等一下再試；但要試幾次就停。</strong><code>429</code> 是「打太快了」，照 <code>Retry-After</code> 等；<code>5xx</code> 是對方出錯，等 2 秒、4 秒……一次比一次久（<strong>退避</strong>），不要一直猛打。<code>400</code>、<code>401</code>、<code>404</code> 是<strong>我們的請求有錯</strong>，重試幾次都一樣，要先修。
+          <strong>對方暫時不行時，等一下再試；但要試幾次就停。</strong><code>429</code> 是「打太快了」，照 <code>Retry-After</code> 等；<code>5xx</code> 是對方出錯，等 2 秒、4 秒……一次比一次久（<strong>退避</strong>），不要一直猛打。<code>400</code>、<code>401</code>、<code>404</code> 是<strong>我們的請求有錯</strong>，重試幾次都一樣，要先修（例外：<code>401</code> 如果是 token 過期，換一張新的再試一次就好）。還有一點：重試新增、扣款這類寫入前，要先確認對方支援重送（例如 idempotency key），不然可能重複建立。
         </>
       ),
       duration: 9.6,

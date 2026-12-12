@@ -389,7 +389,7 @@ export const cors: SimLessonData = {
       title: '會改資料的請求：先問一聲再送',
       text: (
         <>
-          會改資料、或帶特殊標頭的請求（例如送 JSON 的 POST），瀏覽器會先發一個 <code>OPTIONS</code> <strong>預檢請求</strong>問伺服器：「我可以用 POST、帶 Content-Type 嗎？」得到許可，真正的請求才會送出——所以 Network 裡同一個網址會出現兩次。
+          比較特別的請求（例如送 JSON 的 POST，或用 PUT、DELETE、帶自訂標頭），瀏覽器會先發一個 <code>OPTIONS</code> <strong>預檢請求</strong>問伺服器：「我可以用 POST、帶 Content-Type 嗎？」得到許可，真正的請求才會送出——所以 Network 裡同一個網址會出現兩次。
         </>
       ),
       duration: 9.4,
@@ -679,7 +679,7 @@ export const cors: SimLessonData = {
                 <b>同源政策：</b>跨來源的回應，預設不交給網頁的程式。
               </>,
               <>
-                <b>CORS：</b>伺服器用 <code>Access-Control-Allow-Origin</code> 指名可以讀的來源；會改資料的請求先預檢。
+                <b>CORS：</b>伺服器用 <code>Access-Control-Allow-Origin</code> 指名可以讀的來源；比較特別的請求（例如送 JSON）先預檢。
               </>,
               <>
                 <b>帶 cookie：</b>前端 <code>credentials: 'include'</code>，伺服器 <code>Allow-Credentials: true</code>，來源不能是 <code>*</code>。

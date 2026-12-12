@@ -276,7 +276,7 @@ export const infraInstall: SimLessonData = {
                   [1.9, cmd('docker pull acme/report-app:2.3.0')],
                   [2.2, cmd('docker pull postgres:16')],
                   [2.6, cmd('docker save -o app-2.3.0.tar acme/report-app:2.3.0 postgres:16')],
-                  [3.1, dim('# 兩個箱子存成一個檔案：app-2.3.0.tar（約 1.1 GB）')],
+                  [3.1, dim('# 兩個箱子存成一個檔案：app-2.3.0.tar（約 600 MB，示意）')],
                   [3.5, cmd('sha256sum app-2.3.0.tar > app-2.3.0.tar.sha256')],
                   [3.9, dim('# 檔案指紋：到客戶那邊再比對一次')],
                   [4.2, dim('# 連同 docker-compose.yml、.env 一起帶過去')],
@@ -381,7 +381,7 @@ export const infraInstall: SimLessonData = {
                   rows={[
                     '  app:',
                     '    healthcheck:',
-                    '      test: ["CMD", "curl", "-fsS", "localhost:3000/health"]',
+                    '      test: ["CMD", "wget", "-qO-", "http://localhost:3000/health"]',
                     '      interval: 30s',
                     '      retries: 3',
                   ]}

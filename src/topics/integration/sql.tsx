@@ -454,7 +454,7 @@ export const intSql: SimLessonData = {
               ],
               t.at(4.6) ? 5 : t.at(0.8) && !t.at(4.0) ? 2 : undefined,
             )}
-            foot={t.at(6.9) ? <>✓ 同一句查詢：2.4 秒 → 0.01 秒</> : <>同一句查詢，先不加索引跑一次</>}
+            foot={t.at(6.9) ? <>✓ 同一句查詢：2.4 秒 → 0.01 秒（示意）</> : <>同一句查詢，先不加索引跑一次</>}
             plain={
               t.at(5.4)
                 ? [
@@ -626,7 +626,7 @@ export const intSql: SimLessonData = {
               title="查詢視窗：以 report_reader 登入"
               chip="唯讀帳號"
               rows={sqlRows(t, RO_SQL, denied ? undefined : t.at(4.2) ? 4 : t.at(1.7) ? 1 : 0)}
-              foot={denied ? <>✕ ERROR: permission denied（權限不足）——資料一筆都沒少</> : <>客戶給的帳號：只能看</>}
+              foot={denied ? <>✕ ERROR: permission denied for table orders（權限不足）——資料一筆都沒少</> : <>客戶給的帳號：只能看</>}
               plain={[
                 ['COUNT(*)', '數一數總共幾筆，先知道資料有多大'],
                 ['LIMIT 20', '只拿前 20 筆，不要一次全撈'],

@@ -81,7 +81,7 @@ const TOKEN_BODY = `{
   "aud": "leave-app",
   "sub": "u-1029",
   "name": "王小明",
-  "exp": 1765443600
+  "exp": 1796979600
 }`
 
 export const intSso: SimLessonData = {
@@ -319,7 +319,7 @@ export const intSso: SimLessonData = {
                         marks={[
                           { text: '"https://login.corp.example"', tone: 'warn' },
                           { text: '"leave-app"', tone: 'warn' },
-                          { text: '1765443600', tone: 'warn' },
+                          { text: '1796979600', tone: 'warn' },
                         ]}
                       />
                     </Sec>
@@ -527,7 +527,7 @@ export const intSso: SimLessonData = {
                     <Recap
                       title="只記差異"
                       footLabel="不管哪一種"
-                      foot={<>帳號都集中在一個地方：員工離職，在 AD 停用一次，所有系統都進不去——第一幕的問題就解決了。</>}
+                      foot={<>帳號都集中在一個地方：員工離職，在 AD 停用一次，所有接上 SSO 的系統都登不進去（已經登入中的，要等登入狀態過期或另外撤銷）——第一幕的問題就解決了。</>}
                     >
                       <table>
                         <thead>

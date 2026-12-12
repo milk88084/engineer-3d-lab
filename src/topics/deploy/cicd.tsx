@@ -20,7 +20,7 @@ import './cicd.css'
    手動部署靠人記步驟 → CI：push 就自動 lint／test／build，沒過擋合併
    → pipeline 寫在 .github/workflows/ 的 YAML → CD：打包成映像檔、推到 registry、
    部署到 staging → 正式環境人工核准、Secrets 注入 → 健康檢查失敗自動回滾。
-   比喻：CI/CD＝自動化的生產線；CI＝每次交作業都自動改考卷；CD＝考卷通過就自動出貨。
+   比喻：CI/CD＝自動化的生產線；CI＝每次交作業都自動改考卷；CD＝考卷通過就自動包裝好、隨時可以出貨。
    ═══════════════════════════════════════════════════════════════ */
 
 const COLS: [number, number, number] = [0.42, 0.18, 0.4]
@@ -237,7 +237,7 @@ function ciScene(t: Timeline): BeatScene {
               portAt={0.3}
               lines={reveal(t, [
                 [0.2, cmd('git push origin feature/discount')],
-                [1.0, dim('remote: Create a pull request for feature/discount')],
+                [1.0, dim("remote: Create a pull request for 'feature/discount' on GitHub by visiting:")],
                 [1.2, dim('# 開了 PR #142，CI 自動開工')],
                 [5.4, dim('# 看 log：滿千折百算錯了。修好再 push 一次')],
                 [5.8, cmd('git commit -am "修正折扣計算" && git push')],
@@ -266,7 +266,7 @@ function ciScene(t: Timeline): BeatScene {
                   : reveal(t, [
                       [2.4, cmd('npm test')],
                       [3.4, hit('FAIL  src/cart.test.ts')],
-                      [3.6, line('  ✕ 滿千折百（5 ms）')],
+                      [3.6, line('  ✕ 滿千折百 (5 ms)')],
                       [3.8, line('    Expected: 900')],
                       [3.9, line('    Received: 1000')],
                       [4.2, hit('Tests: 1 failed, 23 passed, 24 total')],
@@ -748,7 +748,7 @@ export const deployCicd: SimLessonData = {
       text: (
         <>
           <strong>每次 push 程式，機器就自動檢查一遍；沒過，就不能合併。</strong>
-          <strong>CI（Continuous Integration，持續整合）</strong>就像每次交作業都自動改考卷：你一開 <strong>PR</strong>（Pull Request，請別人審核、合併的請求），<strong>runner</strong>（幫你跑生產線的機器）就自動跑 <strong>lint</strong>（檢查寫法）、<strong>test</strong>（自動測試）、<strong>build</strong>（打包）。有一項沒過，PR 就出現紅色 ✕、合併被擋住——壞掉的程式進不了主線 main。
+          <strong>CI（Continuous Integration，持續整合）</strong>就像每次交作業都自動改考卷：你一開 <strong>PR</strong>（Pull Request，請別人審核、合併的請求），<strong>runner</strong>（幫你跑生產線的機器）就自動跑 <strong>lint</strong>（檢查寫法）、<strong>test</strong>（自動測試）、<strong>build</strong>（打包）。有一項沒過，PR 就出現紅色 ✕；只要在 repo 把這些檢查設成必要（branch protection），合併就會被擋住——壞掉的程式進不了主線 main。
         </>
       ),
       duration: 9.2,
@@ -773,7 +773,7 @@ export const deployCicd: SimLessonData = {
       text: (
         <>
           <strong>檢查都過了，機器接著打包成品，先送到彩排舞台試演。</strong>
-          <strong>CD</strong>（考卷通過就自動出貨）的第一步：用 Docker 把程式打包成 <strong>映像檔</strong>（打包好的成品），用這次 commit 的編號當標籤，推到 <strong>registry</strong>（放成品的倉庫）。再自動部署到 <strong>測試環境 staging</strong>（彩排舞台），跑 <strong>smoke test</strong>（冒煙測試：先把最重要的功能點一遍）。
+          <strong>CD</strong>（考卷通過就自動包裝好、隨時可以出貨）的第一步：用 Docker 把程式打包成 <strong>映像檔</strong>（打包好的成品），用這次 commit 的編號當標籤，推到 <strong>registry</strong>（放成品的倉庫）。再自動部署到 <strong>測試環境 staging</strong>（彩排舞台），跑 <strong>smoke test</strong>（冒煙測試：先把最重要的功能點一遍）。
         </>
       ),
       duration: 8.2,

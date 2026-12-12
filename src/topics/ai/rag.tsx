@@ -459,7 +459,7 @@ function vecTable(rows: string[][]) {
   return (
     <Win title="向量資料庫裡存的東西" icon={<IconDatabase size={14} />} chip="一段一列" chipTone="lav" port="vtable" portAt={0.4}>
       <DataTable cols={['段落', '向量（只列前 4 個數字）', '出處']} widths={['30%', '52%', '18%']} rows={rows.map((r, i) => ({ cells: r, fresh: i === rows.length - 1 }))} compact />
-      <div className="agp-foot">實際上每段有上千個數字；這裡只列前 4 個</div>
+      <div className="agp-foot">實際上每段有幾百到幾千個數字（看用哪個模型）；這裡只列前 4 個</div>
     </Win>
   )
 }
