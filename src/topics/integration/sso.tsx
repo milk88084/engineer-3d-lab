@@ -197,7 +197,7 @@ export const intSso: SimLessonData = {
         const f = { account: 2.4, password: 3.8, mfa: 5.1, press: 6.4 }
         const sent = t.at(f.press + 0.1)
         const raw = moved
-          ? 'HTTP/1.1 302 Found\nLocation: https://login.corp.example/authorize\n  ?client_id=leave-app\n  &redirect_uri=https://leave.corp.example/callback\n  &response_type=code\n  &scope=openid profile'
+          ? 'HTTP/1.1 302 Found\nLocation: https://login.corp.example/authorize\n  ?client_id=leave-app\n  &redirect_uri=https://leave.corp.example/callback\n  &response_type=code\n  &scope=openid profile\n  &state=af0ifjsldkj'
           : null
         const who: KvRow[] = [
           { k: '請假系統', v: '看不到密碼，只等身分提供者的回覆', tone: moved ? 'safe' : undefined, note: '不收密碼' },

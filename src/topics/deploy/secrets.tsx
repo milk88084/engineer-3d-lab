@@ -207,7 +207,7 @@ export const deploySecrets: SimLessonData = {
                   lines={reveal(t, [
                     [0.3, cmd('git add .')],
                     [0.9, cmd('git commit -m "加上摘要功能"')],
-                    [1.3, dim('1 file changed: src/ai.js')],
+                    [1.3, dim('1 file changed, 10 insertions(+)')],
                     [1.9, cmd('git push origin main')],
                     [2.6, dim('Writing objects: 100% (4/4), done.')],
                     [3.2, ok('main -> main')],
@@ -434,6 +434,7 @@ export const deploySecrets: SimLessonData = {
                   lines={reveal(t, [
                     [status ? 0 : 99, cmd('git status')],
                     [5.9, ok('modified:  src/ai.js')],
+                    [6.0, ok('modified:  .gitignore')],
                     [6.3, dim('（.env 被 .gitignore 忽略，不會進 git）')],
                     [7.0, cmd('git commit -am "改讀環境變數"; git push')],
                   ])}
@@ -465,7 +466,7 @@ export const deploySecrets: SimLessonData = {
       title: '正式環境：key 由平台保管，部署時才交給伺服器',
       text: (
         <>
-          <strong>正式環境的 key 交給部署平台保管，部署那一刻才交給伺服器。</strong>把 key 存進 repo 的 <strong>Secrets</strong>（或雲端平台的環境變數設定），存進去後連你都看不到值。CI 部署時把它<strong>注入成環境變數</strong>，log 裡出現這個值會自動遮成 <code>***</code>（值被改寫或編碼過就不一定遮得到，所以別把它印出來）——程式碼和 git 從頭到尾都沒有它。
+          <strong>正式環境的 key 交給部署平台保管，部署那一刻才交給伺服器。</strong>把 key 存進 repo 的 <strong>Secrets</strong>（或雲端平台的 Secret 管理服務），GitHub 的 Secrets 存進去後畫面上就看不到值。CI 部署時把它<strong>注入成環境變數</strong>，部署腳本再設定到伺服器上；GitHub 會把 log 裡原樣出現的值遮成 <code>***</code>（值被改寫或編碼過就不一定遮得到，所以別把它印出來）——程式碼和 git 從頭到尾都沒有它。
         </>
       ),
       duration: 8.6,

@@ -73,7 +73,7 @@ function loginCode(opts: { mode: 'concat' | 'param'; active?: number; account?: 
 /** 真正送到資料庫的那一句 SQL */
 function assembled(account: string, password: string, inject?: string): { text: string; marks: { text: string; tone: 'danger' | 'safe' | 'warn' }[] } {
   return {
-    text: `SELECT * FROM users\nWHERE name = '${account}'\nAND password = '${password}'`,
+    text: `SELECT * FROM users\nWHERE name = '${account}' AND password = '${password}'`,
     marks: inject ? [{ text: inject, tone: 'danger' }] : [],
   }
 }
@@ -231,15 +231,15 @@ export const sqli: SimLessonData = {
             focus: press ? null : t.at(0.4) ? 'account' : null,
             pressed: press && !t.at(2.0),
             loading: press && !err,
-            toast: err ? { text: "500：資料庫語法錯誤（near \"'\"）", tone: 'danger' } : null,
-            logs: err ? [{ kind: 'error', text: `SqliteError: unrecognized token near "'"`, src: 'server.js:4' }] : [],
+            toast: err ? { text: '500：資料庫語法錯誤（unrecognized token）', tone: 'danger' } : null,
+            logs: err ? [{ kind: 'error', text: 'SqliteError: unrecognized token: "\'\'\'…"', src: 'server.js:4' }] : [],
             note: run && t.at(5.0) && (
               <Note tone="danger" arrow="right" style={{ right: 70, top: 108 }}>
                 多出來的引號：字串提早結束了
               </Note>
             ),
             code: loginCode({ mode: 'concat', active: run ? 2 : arrived ? 2 : 0, account: arrived ? "'" : '', password: '' }),
-            sql: run ? { text: "SELECT * FROM users\nWHERE name = '''\nAND password = ''", marks: [{ text: "'''", tone: 'danger' }] } : null,
+            sql: run ? { text: "SELECT * FROM users\nWHERE name = ''' AND password = ''", marks: [{ text: "'''", tone: 'danger' }] } : null,
             sqlLabel: '組出來的 SQL（壞掉了）',
           }),
           nodes: { server: { busy: arrived && !err, tone: err ? 'warn' : 'idle' }, db: { busy: run && !err, tone: err ? 'warn' : 'idle', badge: err ? { text: '這句我看不懂', tone: 'yellow' } : null } },
@@ -280,10 +280,10 @@ export const sqli: SimLessonData = {
             code: loginCode({ mode: 'concat', active: arrived ? 2 : 0, account: arrived ? "admin'--" : '', password: arrived ? '' : '' }),
             sql: run
               ? {
-                  text: "SELECT * FROM users\nWHERE name = 'admin'--'\nAND password = ''",
+                  text: "SELECT * FROM users\nWHERE name = 'admin'--' AND password = ''",
                   marks: [
                     { text: "'admin'", tone: 'danger' },
-                    { text: "--'\nAND password = ''", tone: 'warn' },
+                    { text: "--' AND password = ''", tone: 'warn' },
                   ],
                 }
               : null,
@@ -330,7 +330,7 @@ export const sqli: SimLessonData = {
               </Note>
             ),
             code: loginCode({ mode: 'concat', active: run ? 3 : 4, account: "admin'--", password: '' }),
-            sql: { text: "SELECT * FROM users\nWHERE name = 'admin'--'\nAND password = ''", marks: [{ text: "--'\nAND password = ''", tone: 'warn' }] },
+            sql: { text: "SELECT * FROM users\nWHERE name = 'admin'--' AND password = ''", marks: [{ text: "--' AND password = ''", tone: 'warn' }] },
             sqlLabel: '送到資料庫的 SQL',
             hit: found ? 1 : null,
           }),
@@ -478,7 +478,7 @@ export const sqli: SimLessonData = {
                     footLabel="最該記住的一條"
                     foot={
                       <>
-                        永遠用<strong>參數化查詢</strong>（prepared statement），不要用字串把輸入黏進 SQL。ORM 多半預設就是這樣做；要自己拼字串時，那就是最危險的地方。
+                        永遠用<strong>參數化查詢</strong>（prepared statement），不要用字串把輸入黏進 SQL。ORM 多半預設就是這樣做；要自己拼字串時，那就是最危險的地方。表名、欄位名這類不能用 <code>?</code> 帶入的，要用白名單。
                       </>
                     }
                     points={[

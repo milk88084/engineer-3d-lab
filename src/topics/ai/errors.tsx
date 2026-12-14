@@ -23,7 +23,7 @@ import { AgentWin, BotIcon, Pad, ScanPaper } from './kit'
 const COLS: [number, number, number] = [0.4, 0.2, 0.4]
 
 const CAST: SceneNode[] = [
-  { id: 'agent', kind: 'bot', name: 'AI', at: [0.5, 0.26], info: 'AI 每次都會給出「看起來像答案」的東西。它不會主動說自己沒把握——錯了也一樣肯定。' },
+  { id: 'agent', kind: 'bot', name: 'AI', at: [0.5, 0.26], info: 'AI 每次都會給出「看起來像答案」的東西。它常常不會主動說自己沒把握——錯了也一樣肯定。' },
   { id: 'src', kind: 'doc', name: '原始資料', at: [0.5, 0.8], info: '你交給 AI 的資料：規格書、照片、來信、合約。要判斷 AI 有沒有錯，就是拿它的產出回來對照這裡。' },
 ]
 
@@ -239,7 +239,7 @@ export const aiErrors: SimLessonData = {
               ),
               signWin(
                 checks(t, [
-                  [3.8, { id: 'a', state: 'bad', label: '17 × 450 = 7,650', desc: '和小計 5,400 對不上——一定有一格讀錯了', note: '算不起來' }],
+                  [3.8, { id: 'a', state: 'bad', label: '17 × 450 = 7,650', desc: '和小計 5,400 對不上——至少有一格不對', note: '算不起來' }],
                   [5.0, { id: 'b', state: 'warn', label: '回頭看原圖', desc: '手寫的「12」被讀成「17」；5,400 ÷ 450 = 12 才對', note: '讀錯' }],
                 ]),
                 <>欄位之間能不能互相驗算？</>,
@@ -332,7 +332,7 @@ export const aiErrors: SimLessonData = {
       title: '截斷：輸出用完上限，停在半句',
       text: (
         <>
-          <strong>AI 的回答有長度上限，用完就直接停在半句。</strong>設定的輸出上限（<code>max_tokens</code>）太小、或要整理的內容太長，第 7 點就斷在「甲方得」。徵兆是<strong>結尾不完整</strong>，回應裡的停止原因寫著 <code>max_tokens</code>（這是 Claude API 的寫法；OpenAI 的是 <code>finish_reason: "length"</code>），不是正常結束；如果要的是 JSON，整段會解析失敗。
+          <strong>AI 的回答有長度上限，用完就直接停在半句。</strong>設定的輸出上限（<code>max_tokens</code>）太小、或要它寫的內容太長，第 7 點就斷在「甲方得」。徵兆是<strong>結尾不完整</strong>，回應裡的停止原因寫著 <code>max_tokens</code>（Claude API 的寫法；OpenAI 是 <code>finish_reason: "length"</code>），不是正常結束；如果要的是 JSON，整段會解析失敗。
         </>
       ),
       duration: 8.6,
@@ -472,7 +472,7 @@ export const aiErrors: SimLessonData = {
                   <Win title="為什麼會這樣" icon={<BotIcon />} chip="原因" chipTone="lav">
                     <Pad gap>
                       <p>
-                        模型是一個字一個字<b>「挑最可能的下一個字」</b>，挑的時候帶有隨機性，所以每次產生的答案可能不同。
+                        模型是一小塊一小塊（token）<b>「依機率挑下一個字」</b>，挑的時候帶有隨機性，所以每次產生的答案可能不同。
                       </p>
                       {t.at(4.4) && (
                         <p>
@@ -481,7 +481,7 @@ export const aiErrors: SimLessonData = {
                       )}
                       {t.at(6.4) && (
                         <p className="ai-q">
-                          把 <b>temperature</b> 調低，答案會比較一致——但<b>一致不代表正確</b>，只是把「沒把握」藏起來。
+                          把 <b>temperature</b> 調低，答案會比較一致（但調到 0 也不保證每次完全一樣）——而且<b>一致不代表正確</b>，只是把「沒把握」藏起來。
                         </p>
                       )}
                     </Pad>

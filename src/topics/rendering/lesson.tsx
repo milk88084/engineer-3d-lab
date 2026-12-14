@@ -383,7 +383,7 @@ export const renderPipeline: SimLessonData = {
         const out: ConsoleRow[] = ran
           ? [
               { kind: 'in', text: 'document.styleSheets[0].cssRules' },
-              { kind: 'out', text: <b>CSSRuleList(5)</b> },
+              { kind: 'out', text: <b>CSSRuleList {'{'}0: CSSStyleRule, 1: CSSStyleRule, …, length: 5{'}'}</b> },
               ...SELECTORS.map<ConsoleRow>((sel, i) => ({
                 kind: 'log',
                 text: (

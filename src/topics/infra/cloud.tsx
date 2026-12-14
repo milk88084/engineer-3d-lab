@@ -57,7 +57,7 @@ const ONPREM: SettingRow[] = [
   { k: '機器是誰的', v: '客戶自己買的' },
   { k: '資料在哪', v: '公司裡面，不出去', tone: 'safe', note: '最大的好處' },
   { k: '壞了誰修', v: '客戶的 IT 人員', tone: 'warn', note: '要有人顧' },
-  { k: '要加機器', v: '採購、等貨、上架', tone: 'warn', note: '要好幾週' },
+  { k: '要加機器', v: '採購、等貨、上架', tone: 'warn', note: '常要好幾週' },
 ]
 
 /* ───────── 2. 雲端 ───────── */
@@ -69,7 +69,7 @@ const RENT: SettingRow[] = [
   { k: '虛擬機（VM）', v: 'app-server（4 核）', note: '租來的一台電腦' },
   { k: '託管資料庫', v: 'report-db', note: '備份、更新業者顧' },
   { k: '物件儲存', v: 'report-files', note: '放檔案的倉庫' },
-  { k: '本月費用', v: '約 US$ 180', tone: 'warn', note: '用多少付多少' },
+  { k: '本月費用', v: '約 US$ 180（示意）', tone: 'warn', note: '用多少付多少' },
 ]
 const KEYS: DbRow[] = [
   { cells: ['工程師小王', '只能重開 app-server'] },
@@ -95,7 +95,7 @@ const VPN_LOG: [number, LogLine][] = [
 /* ───────── 4. 三大雲對照 ───────── */
 const CLOUD_TABLE: DbRow[] = [
   { cells: ['租一台電腦（VM）', 'EC2', 'Virtual Machines', 'Compute Engine'] },
-  { cells: ['代管的資料庫', 'RDS', 'Azure SQL Database', 'Cloud SQL'] },
+  { cells: ['代管的資料庫', 'RDS', 'Azure SQL Database 等', 'Cloud SQL'] },
   { cells: ['放檔案的倉庫', 'S3', 'Blob Storage', 'Cloud Storage'] },
   { cells: ['誰拿哪把鑰匙（權限）', 'IAM', 'Entra ID＋RBAC', 'Cloud IAM'] },
   { cells: ['連回客戶機房的通道', 'Site-to-Site VPN', 'VPN Gateway', 'Cloud VPN'] },
@@ -250,7 +250,7 @@ export const infraCloud: SimLessonData = {
       title: '混合：資料留在家，工作在外面做',
       text: (
         <>
-          <strong>混合就是：重要的東西留在家裡，工作交給外面做，中間用專用通道連起來。</strong>客戶資料留在機房；我們的服務跑在雲端，需要資料時經過 <strong>VPN</strong>——在網路上挖一條只有自己人能走的加密通道——回機房查。要更穩可以拉<strong>專線</strong>：電信公司拉一條只給你用的線，更穩，也更貴。
+          <strong>混合就是：重要的東西留在家裡，工作交給外面做，中間用專用通道連起來。</strong>客戶資料留在機房；我們的服務跑在雲端，需要資料時經過 <strong>VPN</strong>——在網路上挖一條只有自己人能走的加密通道——回機房查。要更穩可以拉<strong>專線</strong>：電信公司拉一條只給你用的線，通常更穩，也更貴（AWS 叫 Direct Connect、Azure 叫 ExpressRoute、GCP 叫 Cloud Interconnect）。
         </>
       ),
       duration: 8.2,
@@ -288,7 +288,7 @@ export const infraCloud: SimLessonData = {
     {
       id: 'names',
       label: '三大雲對照',
-      title: '三大雲（AWS／Azure／GCP）：名字不同，賣的是同一套東西',
+      title: '三大雲（AWS／Azure／GCP）：名字不同，賣的大致是同一類東西',
       text: (
         <>
           <strong>三家雲端業者賣的東西幾乎一樣，只是名字不同。</strong>先記「要做的事」，再對名字：租一台電腦、代管的資料庫、放檔案的倉庫、誰拿哪把鑰匙、連回客戶機房的通道。客戶說「我們用 Azure」，你就知道該去找哪一項。
@@ -347,7 +347,7 @@ export const infraCloud: SimLessonData = {
       title: '選哪一種？先問客戶這五個問題',
       text: (
         <>
-          <strong>選哪一種，不是看技術，是看客戶的規定和人力。</strong>最關鍵的是第一題：資料能不能離開公司？不能，就只剩地端或混合。再問有沒有人顧機器、用量會不會忽大忽小、預算想一次買斷還是每月付，以及現有的系統（ERP、公司帳號系統 AD）放在哪裡。
+          <strong>選哪一種，不是看技術，是看客戶的規定和人力。</strong>最先要問的是第一題：資料能不能離開公司？不能，通常就只剩地端或混合。再問有沒有人顧機器、用量會不會忽大忽小、預算想一次買斷還是每月付，以及現有的系統（ERP、公司帳號系統 AD）放在哪裡。
         </>
       ),
       duration: 8.6,

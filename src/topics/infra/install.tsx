@@ -59,9 +59,9 @@ const COMPOSE = [
 
 /** 三家客戶的 .env：只有設定不同 */
 const ENV: Record<'A' | 'B' | 'C', { name: string; rows: string[]; diff: number[] }> = {
-  A: { name: '甲公司', rows: ['APP_VERSION=2.3.0', 'COMPANY_NAME=甲公司', 'LOGIN_MODE=password', 'APP_LANG=zh-TW'], diff: [1, 2, 3] },
-  B: { name: '乙公司', rows: ['APP_VERSION=2.3.0', 'COMPANY_NAME=乙公司', 'LOGIN_MODE=sso', 'SSO_URL=https://login.b-corp.example'], diff: [1, 2, 3] },
-  C: { name: '丙公司', rows: ['APP_VERSION=2.3.0', 'COMPANY_NAME=Bing Corp', 'LOGIN_MODE=password', 'APP_LANG=en'], diff: [1, 3] },
+  A: { name: '甲公司', rows: ['APP_VERSION=2.3.0', 'COMPANY_NAME=甲公司', 'LOGIN_MODE=password', 'APP_LANG=zh-TW', 'POSTGRES_PASSWORD=…'], diff: [1, 2, 3] },
+  B: { name: '乙公司', rows: ['APP_VERSION=2.3.0', 'COMPANY_NAME=乙公司', 'LOGIN_MODE=sso', 'SSO_URL=https://login.b-corp.example', 'POSTGRES_PASSWORD=…'], diff: [1, 2, 3] },
+  C: { name: '丙公司', rows: ['APP_VERSION=2.3.0', 'COMPANY_NAME=Bing Corp', 'LOGIN_MODE=password', 'APP_LANG=en', 'POSTGRES_PASSWORD=…'], diff: [1, 3] },
 }
 
 function envWin(k: 'A' | 'B' | 'C', t: Timeline, at: number) {
@@ -94,7 +94,7 @@ export const infraInstall: SimLessonData = {
       title: '為什麼用 Docker 交付：整箱搬，不要現場組裝',
       text: (
         <>
-          <strong>把產品和它需要的東西一起裝箱，搬到哪裡打開都一樣能跑。</strong>直接在客戶伺服器上手動安裝，常常卡在「客戶的環境跟你的電腦不一樣」：版本太舊、少了套件。<strong>Docker</strong> 就是裝箱：產品連同執行環境，包成一個<strong>映像檔</strong>（裝好的箱子）。<code>docker-compose.yml</code> 是一張清單：這套產品有哪幾個箱子、怎麼接在一起，一行指令全部啟動。
+          <strong>把產品和它需要的東西一起裝箱，搬到哪裡打開都一樣能跑（CPU 架構要一樣）。</strong>直接在客戶伺服器上手動安裝，常常卡在「客戶的環境跟你的電腦不一樣」：版本太舊、少了套件。<strong>Docker</strong> 就是裝箱：產品連同執行環境，包成一個<strong>映像檔</strong>（裝好的箱子）。<code>docker-compose.yml</code> 是一張清單：這套產品有哪幾個箱子、怎麼接在一起，一行指令全部啟動。
         </>
       ),
       duration: 8.2,
@@ -119,7 +119,7 @@ export const infraInstall: SimLessonData = {
                     [0.3, cmd('node -v')],
                     [0.7, line('v12.22.9')],
                     [1.1, cmd('npm install && npm start')],
-                    [1.8, hit('錯誤：這個產品需要 Node 20 以上')],
+                    [1.8, hit('錯誤：這個產品需要 Node 22 以上')],
                     [2.4, dim('# 客戶的環境跟你的電腦不一樣——改成整箱搬過來')],
                     [3.4, cmd('docker compose up -d')],
                     [4.3, ok('✔ Container report-db-1   Started')],
@@ -137,7 +137,7 @@ export const infraInstall: SimLessonData = {
                   chip="acme/report-app"
                   rows={[
                     { k: '產品程式', v: 'report-app 2.3.0' },
-                    { k: '執行環境', v: 'Node 20', tone: t.at(5.2) ? 'safe' : undefined, note: t.at(5.2) ? '不用客戶裝' : undefined },
+                    { k: '執行環境', v: 'Node 22', tone: t.at(5.2) ? 'safe' : undefined, note: t.at(5.2) ? '不用客戶裝' : undefined },
                     { k: '需要的套件', v: '全部裝好了', tone: t.at(5.6) ? 'safe' : undefined },
                     { k: '搬到哪台', v: '打開都一樣', tone: t.at(6.0) ? 'safe' : undefined },
                   ]}
@@ -255,7 +255,7 @@ export const infraInstall: SimLessonData = {
       title: '離線安裝：把映像檔（裝好的箱子）存成檔案帶進去',
       text: (
         <>
-          <strong>客戶的伺服器不能上網，就把箱子存成一個檔案，親手帶進去。</strong>很多工廠、醫院的內網不能連外，<code>docker pull</code>（從網路下載映像檔）會失敗。做法是在有網路的電腦上用 <code>docker save</code> 把映像檔存成一個檔案，用隨身碟或客戶允許的方式帶進去，先比對<strong>檔案指紋</strong>（確認檔案沒壞、沒被換掉），再用 <code>docker load</code> 載入。
+          <strong>客戶的伺服器不能上網，就把箱子存成一個檔案，親手帶進去。</strong>很多工廠、醫院的內網不能連外，<code>docker pull</code>（從網路下載映像檔）會失敗。做法是在有網路的電腦上用 <code>docker save</code> 把映像檔存成一個檔案，用隨身碟或客戶允許的方式帶進去，先比對<strong>檔案指紋</strong>（確認檔案傳過來沒壞；要防被換掉，指紋要另外用可信的管道給對方，不能跟檔案放在同一個隨身碟），再用 <code>docker load</code> 載入。
         </>
       ),
       duration: 9,
@@ -339,7 +339,7 @@ export const infraInstall: SimLessonData = {
       title: '健康檢查：裝好之後，確認每樣都會動',
       text: (
         <>
-          <strong>啟動成功不等於能用：要一項一項確認每樣都會動。</strong>這就是<strong>健康檢查</strong>：服務有沒有在跑、網頁打不打得開、連不連得到資料庫、版本對不對。產品可以準備一個 <code>/health</code> 網址，一次回報這些狀態；Docker 也能每 30 秒自動問一次。最後請客戶用自己的電腦真的登入一次，才算裝好。
+          <strong>啟動成功不等於能用：要一項一項確認每樣都會動。</strong>這就是<strong>健康檢查</strong>：服務有沒有在跑、網頁打不打得開、連不連得到資料庫、版本對不對。產品可以準備一個 <code>/health</code> 網址，一次回報這些狀態；Docker 也能每 30 秒自動問一次（它只會標成「不健康」，不會自己重啟或換版）。最後請客戶用自己的電腦真的登入一次，才算裝好。
         </>
       ),
       duration: 8.4,
@@ -363,7 +363,7 @@ export const infraInstall: SimLessonData = {
                     [0.3, cmd('docker compose ps')],
                     [0.8, dim('NAME           IMAGE                   STATUS')],
                     [1.0, line('report-app-1   acme/report-app:2.3.0   Up 2 minutes (healthy)')],
-                    [1.2, line('report-db-1    postgres:16             Up 2 minutes (healthy)')],
+                    [1.2, line('report-db-1    postgres:16             Up 2 minutes')],
                     [2.4, cmd('curl -fsS http://localhost/health')],
                     [3.0, ok('{"status":"ok","db":"ok","version":"2.3.0"}')],
                   ])}
@@ -398,7 +398,7 @@ export const infraInstall: SimLessonData = {
                     <Checks
                       numbered
                       items={[
-                        { id: 'run', label: '每個服務都在跑嗎？', desc: 'docker compose ps：都是 Up（healthy）', state: st(1.4) },
+                        { id: 'run', label: '每個服務都在跑嗎？', desc: 'docker compose ps：都是 Up（有設健康檢查的會標 healthy）', state: st(1.4) },
                         { id: 'web', label: '網頁打得開嗎？', desc: '/health 回應正常', state: st(3.2) },
                         { id: 'db', label: '連得到資料庫嗎？', desc: '"db": "ok"', state: st(3.8) },
                         { id: 'ver', label: '版本對嗎？', desc: '"version": "2.3.0"，跟交付單一樣', state: st(4.4) },

@@ -229,7 +229,7 @@ export function XssNotes() {
         </Card>
 
         <Card no="3" tone="yellow" title="HttpOnly Cookie">
-          <p>把損害降到最低。JavaScript 讀不到 session，就算腳本執行也偷不走登入身分。</p>
+          <p>把損害降到最低。JavaScript 讀不到 session，就算腳本執行也偷不走這個 cookie（但腳本仍能在瀏覽器裡借用登入身分發請求）。</p>
           <Snip title="設定 cookie" lang="http" code={`Set-Cookie: session=…;\n  HttpOnly; Secure; SameSite=Lax`} marks={[{ text: 'HttpOnly', tone: 'safe' }]} />
         </Card>
 

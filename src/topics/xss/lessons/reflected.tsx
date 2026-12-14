@@ -499,7 +499,7 @@ export const xssReflected: SimLessonData = {
       title: '瀏覽器把它當成論壇自己的程式來執行',
       text: (
         <>
-          這段 <code>&lt;script&gt;</code> 是 forum.example 回傳的，所以瀏覽器<strong>以論壇的身分</strong>執行它：讀出 cookie，送到 evil.example。小美的畫面上什麼都沒發生，只有 Network 裡多了一筆請求。
+          這段 <code>&lt;script&gt;</code> 是 forum.example 回傳的，所以瀏覽器<strong>以論壇的身分</strong>執行它：讀出 cookie（沒有設 HttpOnly 的話），送到 evil.example。小美的畫面上什麼都沒發生，只有 Network 裡多了一筆請求。
         </>
       ),
       duration: 6.8,
@@ -754,7 +754,7 @@ export const xssReflected: SimLessonData = {
                         <b>伺服器把輸入原樣放回頁面。</b>它沒有分辨哪些是「資料」、哪些是「程式」。
                       </>,
                       <>
-                        <b>瀏覽器以網站的身分執行。</b>所以這段程式讀得到這個網站的 cookie。
+                        <b>瀏覽器以網站的身分執行。</b>所以這段程式讀得到這個網站的 cookie（沒設 HttpOnly 的話）。
                       </>,
                     ]}
                     foot={

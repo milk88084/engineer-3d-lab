@@ -737,7 +737,7 @@ export const eventLoop: SimLessonData = {
                       <b>while</b> (分頁還開著) {'{'}
                       {'\n'}  做一個任務 <em>// click、setTimeout、收到回應…</em>
                       {'\n'}  清空所有微任務 <em>// then、await 之後</em>
-                      {'\n'}  需要的話，重畫 <em>// 大約每 16.7 毫秒一次</em>
+                      {'\n'}  需要的話，重畫 <em>// 60Hz 螢幕約每 16.7 毫秒一次</em>
                       {'\n'}
                       {'}'}
                     </pre>
