@@ -250,7 +250,7 @@ const CASES: Case[] = [
         out: [['*   Trying 10.20.1.15:443...', '!curl: (28) Failed to connect to portal.example.com port 443 after 10012 ms: Timeout was reached']],
         say: (
           <>
-            <b>敲了門，等了 10 秒都沒有任何回應。</b>不是「沒人在」，而是連回答都沒有——封包在半路被丟掉了。這是防火牆（門口的警衛）擋住時的典型樣子。
+            <b>敲了門，等了 10 秒都沒有任何回應。</b>不是「沒人在」，而是連回答都沒有——封包在半路被丟掉了。這是防火牆（門口的警衛）擋住時的常見樣子（不過其他原因也可能這樣，所以才要再往下查）。
           </>
         ),
       },
@@ -275,7 +275,7 @@ const CASES: Case[] = [
     ],
     takeaway: (
       <>
-        <strong>ping 得到、但網站連不到，等很久才逾時</strong> → 多半是防火牆。ping 和網站走的是不同的門，所以「ping 得到」不代表網站那扇門有開。
+        <strong>ping 得到、但網站連不到，等很久才逾時</strong> → 多半是防火牆（也可能是服務卡死、不回應）。ping 和網站走的是不同的門，所以「ping 得到」不代表網站那扇門有開。
       </>
     ),
   },
@@ -298,13 +298,13 @@ const CASES: Case[] = [
         out: [
           [
             '*   Trying 10.20.1.15:443...',
-            '!* connect to 10.20.1.15 port 443 failed: Connection refused',
-            "curl: (7) Failed to connect to portal.example.com port 443 after 3 ms: Couldn't connect to server",
+            '!* connect to 10.20.1.15 port 443 from 10.20.1.99 port 53211 failed: Connection refused',
+            'curl: (7) Failed to connect to portal.example.com port 443 after 2031 ms: Could not connect to server',
           ],
         ],
         say: (
           <>
-            <b>門口馬上有回應：「這裡沒人。」</b>只花 3 毫秒就被拒絕（Connection refused），表示路通、防火牆也放行了，只是門後沒有程式在接——往下查服務。
+            <b>門口很快就有回應：「這裡沒人。」</b>約 2 秒就被拒絕（Connection refused），不用等到 10 秒逾時；這通常表示路通、防火牆也放行了，只是門後沒有程式在接——往下查服務。
           </>
         ),
       },
@@ -351,7 +351,7 @@ const CASES: Case[] = [
     ],
     takeaway: (
       <>
-        <strong>逾時</strong>＝敲門沒聲音，多半是防火牆擋住；<strong>拒絕連線</strong>＝馬上有人說「沒人在」，多半是服務沒啟動。服務要記得 <code>enable</code>，重開機才會自己起來。
+        <strong>逾時</strong>＝敲門沒聲音，通常是防火牆擋住（也可能是中間路由不通、整台機器關機或卡死）；<strong>拒絕連線</strong>＝很快就有人說「沒人在」，通常是服務沒啟動或聽錯 port（防火牆設成「拒絕」也會長這樣）。這是經驗法則，不是定論，還是要往下一層確認。服務要記得 <code>enable</code>，重開機才會自己起來。
       </>
     ),
   },

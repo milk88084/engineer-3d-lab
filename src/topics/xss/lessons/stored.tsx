@@ -354,7 +354,7 @@ export const xssStored: SimLessonData = {
       title: '瀏覽器以論壇的身分執行它，cookie 被送走',
       text: (
         <>
-          對瀏覽器來說，這段程式是 forum.example 自己回傳的，所以讀得到論壇的 cookie。它用「載入圖片」的名義，把 cookie 接在網址後面送到 evil.example。<strong>小美完全不會察覺。</strong>
+          對瀏覽器來說，這段程式是 forum.example 自己回傳的，所以讀得到論壇的 cookie（只要 cookie 沒有設 HttpOnly）。它用「載入圖片」的名義，把 cookie 接在網址後面送到 evil.example。<strong>小美完全不會察覺。</strong>
         </>
       ),
       duration: 6.6,

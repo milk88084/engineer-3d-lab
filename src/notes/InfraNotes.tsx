@@ -139,7 +139,7 @@ export function InfraNotes() {
         </Card>
 
         <Card no="1" tone="green" title="地端、雲端、混合，怎麼選" wide>
-          <p className="inn-lead">最關鍵的一個問題：<b>客戶的資料能不能離開公司？</b>不能，就是地端或混合；可以，雲端通常最快。</p>
+          <p className="inn-lead">最先要問的一個問題：<b>客戶的資料能不能離開公司？</b>不能，通常就是地端或混合；可以，雲端通常最快。</p>
           <div className="tbl-wrap">
             <table className="tbl inn-compare">
               <thead>
@@ -166,7 +166,7 @@ export function InfraNotes() {
             </table>
           </div>
           <p className="inn-foot">
-            三大雲叫法不同、東西一樣：租的機器是 AWS EC2／Azure 虛擬機器／GCP Compute Engine；權限管理（誰可以動哪些東西）AWS、GCP 叫 IAM，Azure 是 Entra ID 加 RBAC。
+            三大雲叫法不同、東西大致一樣：租的機器是 AWS EC2／Azure 虛擬機器／GCP Compute Engine；權限管理（誰可以動哪些東西）AWS、GCP 叫 IAM，Azure 是 Entra ID 加 RBAC。
           </p>
         </Card>
 

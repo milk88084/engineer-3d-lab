@@ -58,7 +58,7 @@ const CASES: SpotCase[] = [
         { id: 'docker', text: ' Dockerfile           | 12 ++++++++++++' },
         { id: 'compose', text: ' docker-compose.yml   | 18 ++++++++++++++++++' },
         { id: 'env', text: ' .env                 |  4 ++++' },
-        { id: 'server', text: ' src/server.js        | 25 +++++++++++------' },
+        { id: 'server', text: ' src/server.js        | 25 +++++++++++++++++++------' },
         { id: 'readme', text: ' README.md            |  6 ++++++' },
         { text: '' },
         { text: ' 5 files changed, 59 insertions(+), 6 deletions(-)', dim: true },
@@ -274,7 +274,7 @@ const CASES: SpotCase[] = [
     missDefault: '這一行沒問題。是哪裡決定了「最多收多大」？',
     ask: '該怎麼修？',
     options: [
-      { id: 'a', ok: true, text: <>設上限 <code>limits: {'{'} fileSize: 10 * 1024 * 1024 {'}'}</code>，超過回 413；前面的反向代理也設同樣的上限</>, why: '對。伺服器一定要自己設上限；反向代理再擋一層，太大的請求根本到不了程式。' },
+      { id: 'a', ok: true, text: <>設上限 <code>limits: {'{'} fileSize: 10 * 1024 * 1024 {'}'}</code>，超過回 413；前面的反向代理也設同樣的上限</>, why: '對。伺服器一定要自己設上限（multer 超過時會丟出錯誤，要自己接住並回 413）；反向代理再擋一層，太大的請求根本到不了程式。' },
       { id: 'b', ok: false, text: '在前端檢查檔案大小，太大就不讓使用者按上傳', why: '前端檢查只是體驗，攻擊者可以直接呼叫 API 繞過。檢查一定要在伺服器。' },
       { id: 'c', ok: false, text: '把伺服器的硬碟加大到 2 TB', why: '只是把問題延後，而且記憶體、解析時間一樣會被拖垮。' },
     ],

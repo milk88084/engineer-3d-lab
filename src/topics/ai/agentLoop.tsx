@@ -128,8 +128,8 @@ function rules(s: { same?: 'set' | 'hit'; ro?: 'set' | 'block' } = {}): RuleGrou
     {
       name: '停止條件：什麼時候該停',
       items: [
-        { id: 'max', label: '最多 10 步', note: '超過就停' },
-        { id: 'same', label: '同樣的錯誤連續 3 次，停下來問人', state: s.same, note: s.same === 'hit' ? '觸發：連續 3 次逾時' : undefined },
+        { id: 'max', label: '最多 10 步', note: '數字是示意；超過就停' },
+        { id: 'same', label: '同樣的錯誤連續 3 次（示意），停下來問人', state: s.same, note: s.same === 'hit' ? '觸發：連續 3 次逾時' : undefined },
         { id: 'cost', label: '花費上限', note: '超過就停' },
       ],
     },

@@ -191,7 +191,7 @@ export const aiRag: SimLessonData = {
       title: '每一段換成一串數字，存進向量資料庫',
       text: (
         <>
-          <strong>每一段都換成一串數字，意思接近的段落，數字也接近。</strong>這串數字叫<strong>向量</strong>。畫成地圖來看：兩段都在講特休，點就靠在一起；報帳離得很遠。全部存進<strong>向量資料庫</strong>，之後就能「找意思最接近的段落」，不必字面一模一樣。
+          <strong>每一段都換成一串數字，意思接近的段落，數字也接近。</strong>這串數字叫<strong>向量</strong>。畫成地圖來看（實際有上千個數字，這裡壓成平面示意）：兩段都在講特休，點就靠在一起；報帳離得很遠。全部存進<strong>向量資料庫</strong>，之後就能「找意思最接近的段落」，不必字面一模一樣。
         </>
       ),
       duration: 7.4,
@@ -261,7 +261,7 @@ export const aiRag: SimLessonData = {
               node: (
                 <ChunkList
                   title="找到的段落"
-                  chip="取前 2 段"
+                  chip="取前 2 段（分數為示意）"
                   compact
                   items={scored ? ranked.map((c) => ({ ...c, score: score[c.id], tone: score[c.id] > 0.5 ? ('hit' as const) : ('dim' as const) })) : []}
                   empty="還沒開始找"
@@ -288,7 +288,7 @@ export const aiRag: SimLessonData = {
       title: '把段落連同問題交給 AI，請它照著回答',
       text: (
         <>
-          <strong>AI 沒讀過你們的手冊，它只是讀這兩段，再整理成回答。</strong>後端把「找到的段落＋你的問題」一起交給模型，並交代規則：<strong>只能根據這些段落回答</strong>，找不到就說手冊裡沒寫，每句都標出處。不用重新訓練模型，文件更新了，重新切塊、存一次就好。
+          <strong>AI 沒讀過你們的手冊，它只是讀這兩段，再整理成回答。</strong>後端把「找到的段落＋你的問題」一起交給模型，並交代規則：<strong>只能根據這些段落回答</strong>，找不到就說手冊裡沒寫，每句都標出處（這是請模型照做，不是保證，所以才要附出處讓人核對）。不用重新訓練模型，文件更新了，把更新的部分重新切塊、存一次就好。
         </>
       ),
       duration: 7.6,

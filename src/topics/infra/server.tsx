@@ -68,7 +68,7 @@ export const infraServer: SimLessonData = {
       title: '讓程式一直開著：systemd 和 Windows 服務',
       text: (
         <>
-          <strong>伺服器上的程式要像員工一樣：開機就自己上班，倒下了會自己爬起來。</strong>負責管這些「員工」的管家，Linux 叫 <code>systemd</code>，Windows 叫「服務」。名字不同、做的事一樣：看狀態、重新啟動、設定開機自動跑。
+          <strong>伺服器上的程式要像員工一樣：開機就自己上班，倒下了也可以讓它自己爬起來（要設定重啟規則）。</strong>負責管這些「員工」的管家，Linux 叫 <code>systemd</code>，Windows 叫「服務」。名字不同、做的事一樣：看狀態、重新啟動、設定開機自動跑。
         </>
       ),
       duration: 7.4,
@@ -295,12 +295,12 @@ export const infraServer: SimLessonData = {
           reveal(t, [
             [0.3, cmd('crontab -e')],
             [0.9, dim('# 分 時 日 月 星期   要做的事')],
-            [1.4, ok('0 6 * * *  /opt/erp-app/sync.sh >> /var/log/erp-sync.log 2>&1')],
+            [1.4, ok('0 6 * * *  /opt/erp-app/sync.sh >> /opt/erp-app/logs/sync.log 2>&1')],
             [2.4, dim('# 0 6 * * * ＝ 每天早上 6:00（* ＝ 每一個都算）')],
             [3.4, dim('# >> … 2>&1 ＝ 把結果和錯誤都寫進 log')],
             [4.8, cmd('crontab -l')],
-            [5.6, line('0 6 * * *  /opt/erp-app/sync.sh >> /var/log/erp-sync.log 2>&1')],
-            [6.4, dim('# 存好了：明天 6:00 cron 會執行')],
+            [5.6, line('0 6 * * *  /opt/erp-app/sync.sh >> /opt/erp-app/logs/sync.log 2>&1')],
+            [6.4, dim('# 存好了：之後每天 6:00（伺服器的時區）cron 會執行')],
           ]),
         ),
         right: winSide([
@@ -309,7 +309,7 @@ export const infraServer: SimLessonData = {
             grow: 1.25,
             node: (
               <Win title="工作排程器" icon={<IconClock size={14} />} chip="taskschd.msc" chipTone="lav" port="wn" portAt={0.3}>
-                <WinApp path={<><b>工作排程器程式庫</b></>} foot={<>上次執行結果 <b>0x0</b> ＝ 成功；不是 0x0，就去看 log</>}>
+                <WinApp path={<><b>工作排程器程式庫</b></>} foot={<>上次執行結果 <b>0x0</b> ＝ 成功；不是 0x0 通常代表失敗（0x41301 是還在執行中），就去看 log</>}>
                   <DataTable
                     cols={['名稱', '狀態', '觸發程序', '上次執行結果']}
                     widths={['26%', '14%', '24%', '36%']}
@@ -368,6 +368,7 @@ export const infraServer: SimLessonData = {
             [0.9, line('  listen 443 ssl;')],
             [0.9, line('  server_name erp.customer.com;')],
             [0.9, line('  ssl_certificate /etc/nginx/certs/erp.crt;')],
+            [0.9, line('  ssl_certificate_key /etc/nginx/certs/erp.key;')],
             [0.9, line('  location / { proxy_pass http://127.0.0.1:8080; }')],
             [0.9, line('}')],
             [2.6, cmd('sudo nginx -t')],
@@ -398,7 +399,7 @@ export const infraServer: SimLessonData = {
                       { k: '應用程式集區', v: 'ErpPool', note: t.at(5.2) ? '已重新啟動' : '執行中', tone: t.at(5.2) ? 'safe' : undefined, fresh: t.at(5.2) && !t.at(6.4) },
                     ]}
                   />
-                  {t.at(2.4) && <Plain>應用程式集區：IIS 替網站開的「工作間」，網站的程式在裡面跑；卡住時重新啟動它就好，不用重開整台機器。</Plain>}
+                  {t.at(2.4) && <Plain>應用程式集區：IIS 替網站開的「工作間」，網站的程式在裡面跑；卡住時「回收」（重新啟動）它就好，不用重開整台機器。</Plain>}
                 </WinApp>
               </Win>
             ),

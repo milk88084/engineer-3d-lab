@@ -213,7 +213,7 @@ export const deployHttpsLog: SimLessonData = {
       title: '沒加密的連線：路上的人看得一清二楚',
       text: (
         <>
-          <strong>沒加密的連線像寄明信片：路上經手的人都看得到內容。</strong>王小明在咖啡店連公共 Wi-Fi，打開 <code>http://</code> 開頭的會員中心改資料。按下儲存，表單以<strong>明文</strong>送出——同一個 Wi-Fi 上的人看到的，和伺服器收到的一模一樣：手機、身分證字號都在裡面。連 cookie 都被看到，拿去就能冒用他的登入。
+          <strong>沒加密的連線像寄明信片：路上經手的人都看得到內容。</strong>王小明在咖啡店連公共 Wi-Fi，打開 <code>http://</code> 開頭的會員中心改資料。按下儲存，表單以<strong>明文</strong>送出——同一個 Wi-Fi 上有心攔封包的人，能看到和伺服器收到的一模一樣的內容：手機、身分證字號都在裡面。連 cookie 都被看到，通常拿去就能冒用他的登入。
         </>
       ),
       duration: 7.2,
@@ -260,7 +260,7 @@ export const deployHttpsLog: SimLessonData = {
       title: 'HTTPS：路上的人只拿到亂碼',
       text: (
         <>
-          <strong>HTTPS 把內容封進信封：路上的人只知道寄到哪個網站，看不到裡面寫什麼。</strong>連線一開始，瀏覽器和伺服器先用 TLS 談好一把只有雙方知道的鑰匙，之後的內容全部加密。實務上憑證交給<strong>反向代理或雲端平台</strong>自動申請、續期；HTTP 一律轉到 HTTPS，再開 <strong>HSTS</strong>，讓瀏覽器以後連試都不試 HTTP。
+          <strong>HTTPS 把內容封進信封：路上的人只知道寄到哪個網站，看不到裡面寫什麼。</strong>連線一開始，瀏覽器先用憑證（網站的身分證）確認對方真的是這個網站，再用 TLS 和它談好一把只有雙方知道的鑰匙，之後的內容全部加密。實務上憑證交給<strong>反向代理或雲端平台</strong>自動申請、續期；HTTP 一律轉到 HTTPS，再開 <strong>HSTS</strong>，讓瀏覽器在期限內自動直接走 HTTPS。
         </>
       ),
       duration: 8.2,
@@ -271,7 +271,7 @@ export const deployHttpsLog: SimLessonData = {
         const kv: KvRow[] = [
           { k: 'HTTP → HTTPS', v: '301 自動轉址', tone: t.at(1.1) ? 'safe' : undefined, fresh: t.at(1.1) && !t.at(2.2), note: t.at(1.1) ? '✓' : undefined },
           { k: '憑證', v: '平台自動申請、自動續期', tone: redirected ? 'safe' : undefined, note: redirected ? '✓' : undefined },
-          { k: 'HSTS', v: 'max-age=31536000', tone: t.at(5.6) ? 'safe' : undefined, fresh: t.at(5.6) && !t.at(6.8), note: t.at(5.6) ? '以後只走 HTTPS' : undefined },
+          { k: 'HSTS', v: 'max-age=31536000', tone: t.at(5.6) ? 'safe' : undefined, fresh: t.at(5.6) && !t.at(6.8), note: t.at(5.6) ? '期限內只走 HTTPS' : undefined },
         ]
         return {
           ...layout(

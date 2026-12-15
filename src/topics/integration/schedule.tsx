@@ -457,7 +457,7 @@ export const intSchedule: SimLessonData = {
       title: '冪等：同一天跑兩次，資料也不會多一份',
       text: (
         <>
-          <strong>同樣的工作跑兩次，結果要和跑一次一樣。</strong>補跑、重試、有人手動多按一次，都會讓同一批資料再寫一次。每一筆都直接新增，資料就重複了；改成用<strong>唯一鍵</strong>（來源＋編號）判斷：已經有的<strong>更新</strong>、沒有的才新增（upsert）。這叫<strong>冪等</strong>。
+          <strong>同樣的工作跑兩次，結果要和跑一次一樣。</strong>補跑、重試、有人手動多按一次，都會讓同一批資料再寫一次。每一筆都直接新增，資料就重複了；改成用<strong>唯一鍵</strong>（來源＋編號）判斷：已經有的<strong>更新</strong>、沒有的才新增（upsert）。這叫<strong>冪等</strong>。（畫面上是 PostgreSQL／SQLite 的寫法 <code>ON CONFLICT</code>；MySQL 是 <code>ON DUPLICATE KEY UPDATE</code>。）
         </>
       ),
       duration: 9.6,

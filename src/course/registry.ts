@@ -89,7 +89,7 @@ export const COURSE: Record<Mode, Chapter[]> = {
         { id: 'int-rest', title: '串一支別人的 API', path: '/learn/int-rest', blurb: '文件、認證、錯誤碼，三件事先看懂' },
         { id: 'int-etl', title: '資料轉換與匯入', path: '/learn/int-etl', blurb: '客戶給的 Excel，為什麼不能直接倒進資料庫' },
         { id: 'int-schedule', title: '排程、重試與補跑', path: '/learn/int-schedule', blurb: '每天 6 點的工作，失敗了怎麼辦' },
-        { id: 'int-sso', title: 'SSO 單一登入', path: '/learn/int-sso', blurb: '為什麼登入一次，就能進公司所有系統' },
+        { id: 'int-sso', title: 'SSO 單一登入', path: '/learn/int-sso', blurb: '為什麼登入一次，就能進公司的好幾個系統' },
         { id: 'int-enterprise', title: 'ERP／MES 怎麼串', path: '/learn/int-enterprise', blurb: '老系統沒有 API，還有哪些路' },
         { id: 'int-sql', title: 'SQL 與資料庫基本功', path: '/learn/int-sql', blurb: '客戶給你資料庫帳號，你第一件事查什麼' },
       ],
@@ -117,7 +117,7 @@ export const COURSE: Record<Mode, Chapter[]> = {
       items: [
         { id: 'infra-network', title: '客戶環境的網路', path: '/learn/infra-network', blurb: '服務明明有開，為什麼客戶連不到' },
         { id: 'infra-server', title: 'Linux 與 Windows Server', path: '/learn/infra-server', blurb: '兩種伺服器，做的是同一件事' },
-        { id: 'infra-cloud', title: '地端、雲端、混合', path: '/learn/infra-cloud', blurb: '客戶的資料能不能出公司，決定了架構' },
+        { id: 'infra-cloud', title: '地端、雲端、混合', path: '/learn/infra-cloud', blurb: '客戶的資料能不能出公司，是最先要問的事' },
         { id: 'infra-docker', title: 'Docker 基本功', path: '/learn/infra-docker', blurb: '映像檔、容器、Volume：把產品裝箱帶著走' },
         { id: 'infra-install', title: '把產品裝進客戶環境', path: '/learn/infra-install', blurb: '同一套產品，裝到十個客戶都不一樣' },
       ],

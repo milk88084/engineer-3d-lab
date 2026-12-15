@@ -70,7 +70,7 @@ const PAGE_SRC = [
   "  const res = await http.get('/v1/orders', { since, cursor })",
   '  for (const o of res.data) {',
   '    save({ id: o.id, status: o.status,',
-  '           shippedAt: new Date(o.shipped_at) })',
+  '           shippedAt: o.shipped_at ? new Date(o.shipped_at) : null })',
   '  }',
   '  cursor = res.next_cursor   // null 代表拿完了',
   '} while (cursor)',
@@ -82,7 +82,7 @@ const RETRY_SRC = [
   '    const res = await http.get(path)',
   '    if (res.ok) return res.data',
   '    if (res.status !== 429 && res.status < 500)',
-  '      throw new Error(`${res.status}：請求本身有錯，重試沒用`)',
+  '      throw new Error(`${res.status}：請求有錯，重試沒用（401 先換新 token）`)',
   "    const wait = res.headers['retry-after'] ?? 2 ** i",
   '    await sleep(wait * 1000)   // 2 秒、4 秒…',
   '  }',
@@ -331,7 +331,7 @@ export const intRest: SimLessonData = {
       title: '正常回應：一包 JSON，照它的分頁拿完',
       text: (
         <>
-          <strong>成功時對方回一包 JSON，我們只取需要的欄位。</strong>一次最多給 100 筆，還有下一頁時會附 <code>next_cursor</code>，帶著它再要一次，直到它是 <code>null</code>。欄位的意思要對照文件：時間有沒有<strong>時區</strong>、金額的<strong>單位</strong>、空值長什麼樣。
+          <strong>成功時對方回一包 JSON，我們只取需要的欄位。</strong>一次最多給 100 筆，還有下一頁時會附 <code>next_cursor</code>，帶著它再要一次，直到它是 <code>null</code>。欄位的意思要對照文件：時間有沒有<strong>時區</strong>、金額的<strong>單位</strong>、空值（<code>null</code>）長什麼樣——例如把 <code>null</code> 直接轉成日期，會變成 1970 年。
         </>
       ),
       duration: 8.6,
@@ -387,7 +387,7 @@ export const intRest: SimLessonData = {
       title: '對方說「太頻繁」或「我出錯了」：等一下再試，而且越等越久',
       text: (
         <>
-          <strong>對方暫時不行時，等一下再試；但要試幾次就停。</strong><code>429</code> 是「打太快了」，照 <code>Retry-After</code> 等；<code>5xx</code> 是對方出錯，等 2 秒、4 秒……一次比一次久（<strong>退避</strong>），不要一直猛打。<code>400</code>、<code>401</code>、<code>404</code> 是<strong>我們的請求有錯</strong>，重試幾次都一樣，要先修（例外：<code>401</code> 如果是 token 過期，換一張新的再試一次就好）。還有一點：重試新增、扣款這類寫入前，要先確認對方支援重送（例如 idempotency key），不然可能重複建立。
+          <strong>對方暫時不行時，等一下再試；但要試幾次就停。</strong><code>429</code> 是「打太快了」，照 <code>Retry-After</code> 等；<code>5xx</code> 是對方出錯，等 2 秒、4 秒……一次比一次久（<strong>退避</strong>），不要一直猛打。<code>400</code>、<code>404</code> 是<strong>我們的請求有錯</strong>，重試幾次都一樣，要先修；<code>401</code> 多半是 token 過期，換新 token 再試一次，還是 401 才是帳號有問題。實務上等待時間還會加一點隨機差，避免大家同時重試；重試新增、扣款這類寫入前，要先確認對方支援重送（例如 idempotency key），不然可能重複建立。
         </>
       ),
       duration: 9.6,
@@ -411,7 +411,8 @@ export const intRest: SimLessonData = {
           ...(e2 ? [{ id: 'w2', from: X(4.3), to: X(7.6), label: '退避：等 4 秒', tone: 'wait' as const }] : []),
         ]
         const rules: KvRow[] = [
-          { k: '400／401／404', v: '我們的請求有錯：不重試，先修', note: '重試沒用', tone: ok ? 'warn' : undefined },
+          { k: '400／404', v: '我們的請求有錯：不重試，先修', note: '重試沒用', tone: ok ? 'warn' : undefined },
+          { k: '401', v: '多半是 token 過期：換新 token 再試一次' },
           { k: '429 太頻繁', v: '照 Retry-After 指定的秒數再試', tone: e1 && !s2 ? 'warn' : undefined, fresh: e1 && !s2 },
           { k: '500／502／503', v: '退避重試：2 秒、4 秒、8 秒…', tone: e2 && !s3 ? 'warn' : undefined, fresh: e2 && !s3 },
           { k: '逾時、連不上', v: '一樣退避重試（下一幕）' },

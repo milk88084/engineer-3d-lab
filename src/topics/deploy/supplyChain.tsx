@@ -182,7 +182,7 @@ export const deploySupplyChain: SimLessonData = {
       title: '你的程式沒寫錯，漏洞在套件裡',
       text: (
         <>
-          <strong>專案裡大部分的程式碼不是你寫的，是套件。</strong>package.json 只列了幾個，裝進來的卻有好幾百個（套件也有自己的套件）。有一天，你用的 Next.js 被公布一個嚴重漏洞 <strong>CVE-2025-29927</strong>：middleware 的權限檢查可以被繞過。你的版本 {OLD} 正好在受影響範圍——自己的程式一行都沒寫錯，網站一樣有洞。
+          <strong>專案裡大部分的程式碼不是你寫的，是套件。</strong>package.json 只列了幾個，裝進來的卻有好幾百個（套件也有自己的套件）。有一天，你用的 Next.js 被公布一個嚴重漏洞 <strong>CVE-2025-29927</strong>：middleware 的權限檢查可以被繞過。你的版本 {OLD} 正好在受影響範圍（自己用 next start 架設的網站會中；部署在 Vercel、Netlify 的不受影響）——自己的程式一行都沒寫錯，網站一樣有洞。
         </>
       ),
       duration: 7.4,
@@ -239,7 +239,7 @@ export const deploySupplyChain: SimLessonData = {
         const lines: TermLine[] = upto(t, [
           [0.3, { text: 'curl -i https://shop.example/admin', kind: 'cmd' as const }],
           [1.6, { text: 'HTTP/1.1 307 Temporary Redirect' }],
-          [1.8, { text: 'location: /login', kind: 'dim' as const }],
+          [1.8, { text: 'location: https://shop.example/login', kind: 'dim' as const }],
           [2.2, { text: '# 沒登入 → 被導去登入頁。照公告加一個 header 再試：', kind: 'dim' as const }],
           [3.0, { text: 'curl -i https://shop.example/admin \\', kind: 'cmd' as const }],
           [3.0, { text: `  -H "${HEADER}: middleware:middleware:middleware:middleware:middleware"` }],
@@ -322,7 +322,7 @@ export const deploySupplyChain: SimLessonData = {
                       [1.3, { text: `next  14.0.0 - 14.2.24` }],
                       [1.5, { text: 'Severity: critical', kind: 'hit' as const }],
                       [1.7, { text: 'Authorization Bypass in Next.js Middleware' }],
-                      [1.9, { text: 'fix available via `npm audit fix`', kind: 'ok' as const }],
+                      [1.9, { text: 'fix available via `npm audit fix --force`', kind: 'ok' as const }],
                       [2.2, { text: '1 critical severity vulnerability', kind: 'hit' as const }],
                     ])}
                   />

@@ -20,7 +20,7 @@ import './cicd.css'
    手動部署靠人記步驟 → CI：push 就自動 lint／test／build，沒過擋合併
    → pipeline 寫在 .github/workflows/ 的 YAML → CD：打包成映像檔、推到 registry、
    部署到 staging → 正式環境人工核准、Secrets 注入 → 健康檢查失敗自動回滾。
-   比喻：CI/CD＝自動化的生產線；CI＝每次交作業都自動改考卷；CD＝考卷通過就自動包裝好、隨時可以出貨。
+   比喻：CI/CD＝自動化的生產線；CI＝每次交作業都自動改考卷；CD＝考卷通過就把成品備好（持續交付），或直接自動出貨（持續部署）。
    ═══════════════════════════════════════════════════════════════ */
 
 const COLS: [number, number, number] = [0.42, 0.18, 0.4]
@@ -320,7 +320,7 @@ const CI_YAML: YRow[] = [
   { code: '      - uses: actions/checkout@v4', note: '把程式碼拿下來', step: 0 },
   { code: '      - uses: actions/setup-node@v4', note: '裝好 Node.js', step: 1 },
   { code: '        with:', step: 1 },
-  { code: '          node-version: 20', note: '固定版本：每次都一樣', step: 1 },
+  { code: '          node-version: 22', note: '固定版本：每次都一樣', step: 1 },
   { code: '          cache: npm', note: '套件快取，跑得比較快', step: 1 },
   { code: '      - run: npm ci', note: '照 lock 檔裝套件', step: 2 },
   { code: '      - run: npm run lint', note: '檢查寫法', step: 3 },
@@ -398,6 +398,7 @@ function pipelineScene(t: Timeline): BeatScene {
 const CD_YAML: YRow[] = [
   { code: '  deploy-staging:', note: '第二站：部署到測試環境' },
   { code: '    needs: test', note: '第一站過了才開工' },
+  { code: "    if: github.ref == 'refs/heads/main'", note: '只有 main 才部署' },
   { code: '    runs-on: ubuntu-latest' },
   { code: '    environment: staging', note: '目標：彩排舞台' },
   { code: '    permissions:' },

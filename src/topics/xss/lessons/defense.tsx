@@ -350,7 +350,7 @@ export const xssDefense: SimLessonData = {
       title: '第三層：HttpOnly——程式跑了，也偷不到 cookie',
       text: (
         <>
-          再退一步：假設那段程式真的跑起來了。登入時把 cookie 標成 <code>HttpOnly</code>，它就<strong>只會跟著請求送給伺服器，JavaScript 完全讀不到</strong>。攻擊者的主機只收到一個空字串。
+          再退一步：假設那段程式真的跑起來了。登入時把 cookie 標成 <code>HttpOnly</code>，它就<strong>只會跟著請求送給伺服器，JavaScript 完全讀不到</strong>。攻擊者的主機只收到一個空字串。（但那段程式仍能在小美的瀏覽器裡「借用」她的身分發請求，所以這一層擋的是偷走 cookie，不是整個 XSS。）
         </>
       ),
       duration: 8.8,
@@ -417,7 +417,7 @@ export const xssDefense: SimLessonData = {
                         { text: `res.cookie('session', id, {` },
                         { text: `  httpOnly: true,   // JavaScript 讀不到`, tone: 'add', marks: [{ text: 'httpOnly: true', tone: 'safe' }] },
                         { text: `  secure: true,     // 只在 HTTPS 傳送` },
-                        { text: `  sameSite: 'lax',  // 別的網站發的請求不帶` },
+                        { text: `  sameSite: 'lax',  // 別的網站發的 POST、圖片請求不帶` },
                         { text: `})` },
                       ]}
                       responseLabel="回應裡的標頭"
@@ -587,7 +587,7 @@ export const xssDefense: SimLessonData = {
                     title="XSS 的四層防禦"
                     points={[
                       <>
-                        <b>輸出編碼</b>——把 &lt; &gt; 變成文字。最根本的一層。
+                        <b>輸出編碼</b>——把 &lt; &gt; 變成文字。最根本的一層（放在 HTML 內文、屬性、JavaScript、網址，要用各自的編碼方式）。
                       </>,
                       <>
                         <b>CSP</b>——有漏網之魚時，瀏覽器拒絕執行來路不明的程式。

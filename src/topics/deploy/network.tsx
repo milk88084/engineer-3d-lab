@@ -272,7 +272,7 @@ export const deployNetwork: SimLessonData = {
           <Link className="dp-link" to="/learn/sqli">
             SQL Injection
           </Link>{' '}
-          打穿，攻擊者也只拿到 app_user 的權限——刪表會被拒絕。
+          打穿，攻擊者也只拿到 app_user 的權限——刪表會被拒絕（但 app_user 本來能讀寫的資料，一樣讀得到、改得到）。
         </>
       ),
       duration: 8.8,
@@ -304,7 +304,7 @@ export const deployNetwork: SimLessonData = {
                 { text: '-- 管理帳號 postgres：只有人在維護時用，', tone: row === 2 ? 'active' : 'dimmed' },
                 { text: '-- 不放進任何程式的設定裡', tone: row === 2 ? 'active' : 'dimmed' },
               ]}
-              foot={<>沒寫在 GRANT 裡的事，這個帳號一律不能做</>}
+              foot={<>沒有 GRANT 的資料表權限，這個帳號就用不到</>}
             />,
           ),
           right: right([

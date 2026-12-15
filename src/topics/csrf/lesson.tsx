@@ -342,7 +342,7 @@ export const csrf: SimLessonData = {
       title: '頁面一打開，表單就替小美送出了轉帳',
       text: (
         <>
-          貓咪頁面一載入，那張隱藏表單就自動送出。請求的目的地是 <code>bank.example</code>，所以瀏覽器<strong>照慣例附上銀行的 cookie</strong>。伺服器看到有效的 session，以為是小美自己按的，就照辦了。
+          貓咪頁面一載入，那張隱藏表單就自動送出。請求的目的地是 <code>bank.example</code>，所以瀏覽器<strong>照慣例附上銀行的 cookie</strong>。伺服器看到有效的 session，以為是小美自己按的，就照辦了。（這裡假設 cookie 沒有設 SameSite 限制；下面兩幕就是怎麼擋。）
         </>
       ),
       duration: 8.8,
@@ -659,7 +659,7 @@ export const csrf: SimLessonData = {
             title="CSRF 的三個環節"
             foot={
               <>
-                cookie 設 <code>SameSite=Lax</code>（或 Strict），表單加 CSRF token；會改資料的操作一律用 POST，不要用 GET。
+                cookie 設 <code>SameSite=Lax</code>（或 Strict），表單加 CSRF token，伺服器也可以檢查 <code>Origin</code>／<code>Sec-Fetch-Site</code>；會改資料的操作一律用 POST，不要用 GET。
               </>
             }
             points={[

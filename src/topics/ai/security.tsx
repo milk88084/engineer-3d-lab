@@ -457,7 +457,7 @@ export const aiSecurity: SimLessonData = {
       title: '讓它被騙了，也做不了壞事',
       text: (
         <>
-          <strong>擋不住 AI 被騙，就讓它被騙了也做不了壞事。</strong>
+          <strong>很難保證 AI 不被騙，就讓它被騙了也做不了壞事。</strong>
           <strong>權限最小</strong>：摘要只需要讀這一張工單，不給查全部客戶、不給寄信；<strong>工具用白名單</strong>；AI 要做的動作<strong>先檢查再執行</strong>——要寄到外部、要刪資料的，交給人按確認。
         </>
       ),

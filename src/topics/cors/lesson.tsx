@@ -507,7 +507,7 @@ export const cors: SimLessonData = {
                   ? [
                       {
                         kind: 'error',
-                        text: `Access to fetch at '${API}/cart' from origin '${ORIGIN}' has been blocked by CORS policy: The value of the 'Access-Control-Allow-Origin' header must not be the wildcard '*' when the request's credentials mode is 'include'.`,
+                        text: `Access to fetch at '${API}/cart' from origin '${ORIGIN}' has been blocked by CORS policy: The value of the 'Access-Control-Allow-Origin' header in the response must not be the wildcard '*' when the request's credentials mode is 'include'.`,
                         src: 'shop.js:12',
                       },
                     ]

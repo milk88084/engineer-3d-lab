@@ -79,11 +79,11 @@ const LAYERS: Layer[] = [
     snip: {
       title: '上傳與跨站請求',
       lang: 'js',
-      code: `if (size > 10 * 1024 * 1024) return res.status(413).end()\nconst type = await fileTypeFromBuffer(buf) // 看內容\nif (!ALLOWED.includes(type?.mime)) return res.status(415).end()\nif (req.headers['sec-fetch-site'] === 'cross-site')\n  return res.status(403).end()`,
+      code: `if (size > 10 * 1024 * 1024) return res.status(413).end()\nconst type = await fileTypeFromBuffer(buf) // 看內容\nif (!ALLOWED.includes(type?.mime)) return res.status(415).end()\nconst site = req.headers['sec-fetch-site']\nif (site && site !== 'same-origin')\n  return res.status(403).end()`,
       marks: [
         { text: '413', tone: 'safe' },
         { text: 'fileTypeFromBuffer', tone: 'safe' },
-        { text: `'cross-site'`, tone: 'warn' },
+        { text: `'same-origin'`, tone: 'warn' },
       ],
     },
     lessons: [
@@ -120,7 +120,7 @@ const MISTAKES: { see: ReactNode; why: string; fix: string; layer: number }[] = 
   { see: <code className="c-bad">資料庫開在公網 0.0.0.0</code>, why: '被掃描、被暴力登入', fix: '只走內網，只讓 API 伺服器連', layer: 2 },
   { see: <code className="c-bad">Access-Control-Allow-Origin: *</code>, why: '任何網站的前端都能讀你的 API 回應（不帶 cookie 的請求；帶 cookie 時瀏覽器不接受 *）', fix: '只列出自己前端的網域', layer: 3 },
   { see: <code className="c-bad">log 印出 token</code>, why: '看得到 log 的人就能冒用身分', fix: '遮蔽或不寫；log 也要控管權限', layer: 4 },
-  { see: <code className="c-bad">上傳沒有大小限制</code>, why: '一個大檔就能塞爆記憶體與硬碟', fix: '限制大小，超過回 413', layer: 3 },
+  { see: <code className="c-bad">上傳沒有大小限制</code>, why: '一個大檔就可能塞爆記憶體與硬碟', fix: '限制大小，超過回 413', layer: 3 },
 ]
 
 function CheckLi({ children }: { children: ReactNode }) {

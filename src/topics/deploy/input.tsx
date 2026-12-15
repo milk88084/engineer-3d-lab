@@ -193,7 +193,7 @@ export const deployInput: SimLessonData = {
       title: '2 GB 的「PDF」：在門口就退回去',
       text: (
         <>
-          <strong>太大的檔案，在門口就退回去。</strong>沒有上限的話，伺服器會老實地把 2 GB 讀進記憶體——一個請求就能讓整台卡住，所有人都不能用。先看 <code>Content-Length</code>，超過上限直接回 <strong>413</strong>；就算標頭說謊，讀到超過上限也立刻中斷。
+          <strong>太大的檔案，在門口就退回去。</strong>沒有上限的話，伺服器可能老實地把 2 GB 全收下來，塞滿記憶體或磁碟——一個請求就能讓整台卡住，所有人都不能用。先看 <code>Content-Length</code>，超過上限直接回 <strong>413</strong>；就算標頭說謊，讀到超過上限也立刻中斷。
         </>
       ),
       duration: 7.4,
@@ -214,16 +214,16 @@ export const deployInput: SimLessonData = {
               portAt={0.3}
               lines={[
                 ...(t.at(0.2) ? [cmd('fallocate -l 2G big.pdf')] : []),
-                ...(t.at(0.8) ? [cmd(`curl -F "file=@big.pdf" ${SITE}/api/reports/upload`)] : []),
+                ...(t.at(0.8) ? [cmd(`curl -i -F "file=@big.pdf" ${SITE}/api/reports/upload`)] : []),
                 ...(t.at(send) ? [dim('上傳中…  0 / 2048 MB')] : []),
                 ...(blocked ? [hit('HTTP/1.1 413 Payload Too Large')] : []),
-                ...(t.at(g.doneAt + 0.6) ? [dim('（只送出標頭，連檔案都還沒開始傳）')] : []),
+                ...(t.at(g.doneAt + 0.6) ? [dim('（伺服器看到標頭就拒絕，檔案幾乎沒傳出去）')] : []),
               ]}
             />,
           ),
           right: right(
             guardWin({
-              req: t.at(send + 0.8) ? `POST /api/reports/upload\nContent-Type: application/pdf\nContent-Length: 2147483648` : '（等待請求）',
+              req: t.at(send + 0.8) ? `POST /api/reports/upload\nContent-Type: multipart/form-data; boundary=…\nContent-Length: 2147483648` : '（等待請求）',
               marks: [mark('Content-Length: 2147483648', 'danger')],
               items: g.items,
               verdict: blocked ? { code: '413', text: 'Payload Too Large：超過 10 MB 上限', tone: 'bad' } : null,
@@ -248,7 +248,7 @@ export const deployInput: SimLessonData = {
       title: '改名成 .pdf 的執行檔：要看檔案真正的內容',
       text: (
         <>
-          <strong>副檔名誰都能改，要看檔案真正的內容。</strong>把執行檔改名成 .pdf，看副檔名、看 Content-Type 都會被騙——那是送的人自己填的。每種格式的開頭都有固定的幾個位元組（magic number）：PDF 是 <code>%PDF-</code>，這個卻是 <code>MZ</code>（Windows 執行檔）。對不上就回 <strong>415</strong>。
+          <strong>副檔名誰都能改，要看檔案真正的內容。</strong>把執行檔改名成 .pdf，看副檔名、看 Content-Type 都會被騙——那是送的人自己填的。多數檔案格式的開頭有固定的幾個位元組（magic number）：PDF 應該是 <code>%PDF-</code>，這個卻是 <code>MZ</code>（Windows 執行檔）。對不上就回 <strong>415</strong>。（檔頭只是第一關，通過的檔案仍要當成不可信的內容處理。）
         </>
       ),
       duration: 8,
@@ -300,7 +300,7 @@ export const deployInput: SimLessonData = {
       title: '別的網站代送的請求：看 Sec-Fetch-Site',
       text: (
         <>
-          <strong>只接受從自己網站發出的請求。</strong>別的網站可以叫你的瀏覽器偷偷送請求過來，還會自動帶上登入的 cookie——這就是{' '}
+          <strong>只接受從自己網站發出的請求。</strong>別的網站可以叫你的瀏覽器偷偷送請求過來，cookie 沒有 SameSite 限制時還會自動帶上——這就是{' '}
           <Link className="dp-link" to="/learn/csrf">
             CSRF
           </Link>
@@ -308,7 +308,7 @@ export const deployInput: SimLessonData = {
           <Link className="dp-link" to="/learn/cors">
             CORS
           </Link>{' '}
-          管的是別的網站「讀不讀得到回應」，一般的表單送出它擋不住。）
+          管的是別的網站「讀不讀得到回應」，一般的表單送出它擋不住。另外，這個標頭只能防「別的網站借用瀏覽器」：自己寫的程式可以亂填，很舊的瀏覽器也沒有，要搭配 CSRF token 或檢查 Origin。）
         </>
       ),
       duration: 8.4,
@@ -381,7 +381,7 @@ export const deployInput: SimLessonData = {
       title: '一分鐘一千次：太頻繁就先等一下',
       text: (
         <>
-          <strong>同一個人太頻繁，就先請他等一下。</strong>每個帳號或 IP 每分鐘只能呼叫固定次數，超過就回 <strong>429</strong>，並用 <code>Retry-After</code> 告訴對方多久後再來。這擋得住暴力嘗試，也避免一個人把伺服器——和背後的 AI 帳單——用光。
+          <strong>同一個人太頻繁，就先請他等一下。</strong>每個帳號或 IP 每分鐘只能呼叫固定次數，超過就回 <strong>429</strong>，並用 <code>Retry-After</code> 告訴對方多久後再來。這能大幅拖慢暴力嘗試，也避免一個人把伺服器——和背後的 AI 帳單——用光。
         </>
       ),
       duration: 8.4,

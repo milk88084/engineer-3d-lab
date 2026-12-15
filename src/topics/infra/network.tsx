@@ -168,7 +168,7 @@ function routeWin(t: Timeline) {
       <div className="inf-pad">
         <Checks items={items} numbered compact />
         <Plain>
-          <b>HTTPS</b>：資料先加密再送，路上的人偷看也只看到亂碼。<b>憑證</b>是證明「這真的是 erp.customer.com」的身分證，只要放在總機一個地方。
+          <b>HTTPS</b>：資料先加密再送，路上的人偷看也只看到亂碼。<b>憑證</b>是證明「這真的是 erp.customer.com」的身分證，只要放在總機一個地方。總機轉進裡面那一段通常是沒加密的 HTTP，所以內網要信得過；要求更高的系統，裡面也會再加密。
         </Plain>
       </div>
     </Win>
@@ -209,7 +209,7 @@ function layersWin(t: Timeline) {
   const found = t.at(l5[1])
   const items: CheckItem[] = [
     { id: 'dns', label: '① DNS（通訊錄）', desc: '名字查得到門牌嗎？', state: stateAt(t, ...l1), note: t.at(l1[1]) ? '查得到' : undefined },
-    { id: 'net', label: '② 網路', desc: '那台機器通不通？', state: stateAt(t, ...l2), note: t.at(l2[1]) ? '通' : undefined },
+    { id: 'net', label: '② 網路', desc: '那台機器通不通？（ping 常被防火牆擋，不通不代表機器掛了）', state: stateAt(t, ...l2), note: t.at(l2[1]) ? '通' : undefined },
     { id: 'port', label: '③ port（門）', desc: '那扇門有沒有開、防火牆有沒有放行？', state: stateAt(t, ...l3), note: t.at(l3[1]) ? '有開' : undefined },
     { id: 'svc', label: '④ 服務', desc: '裡面的程式有沒有在跑？', state: stateAt(t, l4[0], l4[1], true), note: t.at(l4[1]) ? '停了！' : undefined },
     { id: 'log', label: '⑤ log（紀錄）', desc: '程式自己寫下「為什麼」', state: found ? 'warn' : t.at(l5[0]) ? 'now' : 'todo', note: found ? '找到原因' : undefined },
@@ -275,7 +275,7 @@ export const infraNetwork: SimLessonData = {
                   [2.0, dim('IP 對、port 也對 → 有人應門')],
                   [3.1, dim('# 換敲 9090 號門')],
                   [3.2, ps('curl.exe http://10.20.1.50:9090/health')],
-                  [4.4, hit("curl: (7) Failed to connect to 10.20.1.50 port 9090 after 2041 ms: Couldn't connect to server")],
+                  [4.4, hit('curl: (7) Failed to connect to 10.20.1.50 port 9090 after 2046 ms: Could not connect to server')],
                   [5.2, dim('IP 對，但 port 9090 後面沒有程式 → 對方直接回絕（連線被拒絕）')],
                 ])}
               />
@@ -544,7 +544,7 @@ export const infraNetwork: SimLessonData = {
                 [1.6, ok('Address:  203.0.113.20')],
                 [2.4, dim('# 2. 網路：那台機器通不通？')],
                 [2.7, ps('ping 203.0.113.20')],
-                [3.7, ok('回覆自 203.0.113.20: 位元組=32 時間=3ms')],
+                [3.7, ok('回覆自 203.0.113.20: 位元組=32 時間=3ms TTL=57')],
                 [4.5, dim('# 3. 門：443 有沒有開？')],
                 [4.8, ps('Test-NetConnection erp.customer.com -Port 443')],
                 [5.8, ok('TcpTestSucceeded : True')],

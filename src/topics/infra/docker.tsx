@@ -48,7 +48,7 @@ const tick = (t: Timeline, s: number, end: CheckItem['state'] = 'ok'): CheckItem
 
 /* ───────── Dockerfile：一行一個步驟 ───────── */
 const DOCKERFILE: { text: string; at: number; note: string }[] = [
-  { text: 'FROM node:20-alpine', at: 0.5, note: '底座：裝好 Node 20 的小型 Linux' },
+  { text: 'FROM node:22-alpine', at: 0.5, note: '底座：裝好 Node 22 的小型 Linux' },
   { text: 'WORKDIR /app', at: 1.1, note: '箱子裡的工作資料夾' },
   { text: 'COPY package*.json ./', at: 1.7, note: '先放套件清單' },
   { text: 'RUN npm ci --omit=dev', at: 2.3, note: '照清單裝好套件' },
@@ -68,7 +68,7 @@ const COMPOSE: { text: string; at?: number; note?: string; hl?: string }[] = [
   { text: '      DB_HOST: db', at: 1.8, note: '用服務名稱找資料庫', hl: 'db' },
   { text: '      DB_PASSWORD: ${DB_PASSWORD}', at: 2.4, note: '密碼從 .env 帶進來' },
   { text: '    depends_on:' },
-  { text: '      - db', at: 3.0, note: '先開 db，再開 app' },
+  { text: '      - db', at: 3.0, note: '先開 db，再開 app（不等它就緒）' },
   { text: '  db:', at: 3.6, note: '服務名稱＝網路上的名字', hl: 'db' },
   { text: '    image: postgres:16' },
   { text: '    environment:' },
@@ -109,7 +109,7 @@ export const infraDocker: SimLessonData = {
       title: 'Docker：解決「我的電腦可以跑，伺服器卻不行」',
       text: (
         <>
-          <strong>同一份程式，換一台電腦就壞，通常不是程式寫錯，是環境不一樣。</strong>你的電腦裝 Node 20，伺服器只有 Node 18；你裝過的套件，伺服器上沒有。<strong>Docker</strong> 的做法是把程式連同它需要的環境，一起裝成一個<strong>映像檔（image，裝好的箱子）</strong>：箱子裡什麼都有，搬到哪台機器打開都一樣跑。伺服器只要裝好 Docker 這一樣東西（前提是 CPU 架構相同：在 Mac M 系列晶片上 build 的映像檔，要另外指定成 x86 版本，才能放到一般的 x86 伺服器跑）。
+          <strong>同一份程式，換一台電腦就壞，通常不是程式寫錯，是環境不一樣。</strong>你的電腦裝 Node 22，伺服器只有 Node 18；你裝過的套件，伺服器上沒有。<strong>Docker</strong> 的做法是把程式連同它需要的環境，一起裝成一個<strong>映像檔（image，裝好的箱子）</strong>：箱子裡什麼都有，搬到哪台機器打開都一樣跑。伺服器只要裝好 Docker 這一樣東西（前提是 CPU 架構相同：在 Mac M 系列晶片上 build 的映像檔，要另外指定成 x86 版本，才能放到一般的 x86 伺服器跑）。
         </>
       ),
       duration: 8.6,
@@ -118,9 +118,9 @@ export const infraDocker: SimLessonData = {
         const fixed = t.at(5.6)
         const envRows: SettingRow[] = [
           { k: '作業系統', v: 'macOS　／　Ubuntu 22.04', note: t.at(3.4) ? '不一樣' : undefined, tone: t.at(3.4) ? 'warn' : undefined },
-          { k: 'Node 版本', v: '20.11　／　18.19', note: t.at(3.6) ? '不一樣' : undefined, tone: t.at(3.6) ? 'danger' : undefined },
+          { k: 'Node 版本', v: '22.12　／　18.19', note: t.at(3.6) ? '不一樣' : undefined, tone: t.at(3.6) ? 'danger' : undefined },
           { k: '套件 sharp', v: '裝過　／　沒裝', note: t.at(3.8) ? '少一個' : undefined, tone: t.at(3.8) ? 'danger' : undefined },
-          ...(fixed ? [{ k: '用 Docker 之後', v: '箱子裡自帶 Node 20 和所有套件', note: '兩邊一樣', tone: 'safe' as const, fresh: !t.at(6.4) }] : []),
+          ...(fixed ? [{ k: '用 Docker 之後', v: '箱子裡自帶 Node 22 和所有套件', note: '兩邊一樣', tone: 'safe' as const, fresh: !t.at(6.4) }] : []),
         ]
         return {
           cols: COLS,
@@ -137,7 +137,7 @@ export const infraDocker: SimLessonData = {
                   portAt={0.25}
                   lines={reveal(t, [
                     [0.3, cmd('node -v')],
-                    [0.6, line('v20.11.1')],
+                    [0.6, line('v22.12.0')],
                     [0.9, cmd('npm start')],
                     [1.3, ok('Server listening on port 3000')],
                     [1.6, dim('# 在我的電腦上，一切正常')],
@@ -177,7 +177,7 @@ export const infraDocker: SimLessonData = {
           nodes: {
             me: { at: [0.3, 0.18], tone: t.at(1.3) ? 'safe' : 'idle', badge: t.at(1.3) ? { text: '可以跑', tone: 'green' } : null },
             srv: { at: [0.68, 0.56], busy: t.at(2.4) && !t.at(2.9), tone: fixed ? 'safe' : t.at(2.9) ? 'danger' : 'idle', badge: fixed ? { text: '一樣跑起來', tone: 'green' } : t.at(2.9) ? { text: '環境不一樣', tone: 'pink' } : null },
-            ...(boxed ? { img: { at: [0.3, 0.86] as [number, number], badge: { text: '程式＋Node 20＋套件', tone: 'lav' as const } } } : {}),
+            ...(boxed ? { img: { at: [0.3, 0.86] as [number, number], badge: { text: '程式＋Node 22＋套件', tone: 'lav' as const } } } : {}),
           },
           links: [{ from: 'me', to: 'srv' }, ...(boxed ? [{ from: 'img', to: 'srv' }] : []), { from: 'me', to: 'mine', kind: 'zoom' as const }, { from: 'srv', to: 'srvTerm', kind: 'zoom' as const }],
           flows: [
@@ -296,7 +296,7 @@ export const infraDocker: SimLessonData = {
       title: 'Dockerfile（裝箱步驟清單）：一行一個步驟，照順序把箱子裝好',
       text: (
         <>
-          <strong>箱子裡要放什麼、照什麼順序放，寫成一份清單，機器照著做。</strong>這份清單叫 <strong>Dockerfile（裝箱步驟清單）</strong>。<code>docker build</code> 照它一行一行做，每一步疊成一<strong>層（layer）</strong>，疊完就是映像檔。下次再 build，沒改到的層直接重用（畫面上的 <code>CACHED</code>）——所以先放套件清單、最後才放常改的程式碼，改一行程式重新打包只要幾秒。
+          <strong>箱子裡要放什麼、照什麼順序放，寫成一份清單，機器照著做。</strong>這份清單叫 <strong>Dockerfile（裝箱步驟清單）</strong>。<code>docker build</code> 照它一行一行做，每一步疊成一<strong>層（layer）</strong>，疊完就是映像檔。下次再 build，沒改到的層直接重用（畫面上的 <code>CACHED</code>）——所以先放套件清單、最後才放常改的程式碼，改一行程式重新打包通常只要幾秒。
         </>
       ),
       duration: 11,
@@ -307,7 +307,7 @@ export const infraDocker: SimLessonData = {
           return t.at(5.5 + i * 0.3) ? { note: '做好了' } : {}
         }
         const layers: SettingRow[] = [
-          { k: '第 1 層', v: 'node:20-alpine 底座', ...layer(0) },
+          { k: '第 1 層', v: 'node:22-alpine 底座', ...layer(0) },
           { k: '第 2 層', v: '/app 資料夾', ...layer(1) },
           { k: '第 3 層', v: '套件清單 package.json', ...layer(2) },
           { k: '第 4 層', v: '裝好的套件（最大，約 120 MB）', ...layer(3) },
@@ -350,22 +350,22 @@ export const infraDocker: SimLessonData = {
                   portAt={0.2}
                   lines={reveal(t, [
                     [5.0, cmd('docker build -t acme/report-app:2.3.0 .')],
-                    [5.5, line(' => [1/5] FROM docker.io/library/node:20-alpine')],
+                    [5.5, line(' => [1/5] FROM docker.io/library/node:22-alpine')],
                     [5.8, line(' => [2/5] WORKDIR /app')],
                     [6.1, line(' => [3/5] COPY package*.json ./')],
                     [6.4, line(' => [4/5] RUN npm ci --omit=dev')],
                     [6.7, line(' => [5/5] COPY . .')],
                     [7.0, ok(' => naming to docker.io/acme/report-app:2.3.0')],
-                    [7.2, dim('# 第一次：每一層都要做，花了 38 秒')],
+                    [7.2, dim('# 第一次：每一層都要做（約 38 秒，示意）')],
                     [7.9, dim('# 改了 server.js 一行，再 build 一次')],
                     [8.4, cmd('docker build -t acme/report-app:2.3.1 .')],
-                    [8.7, line(' => [1/5] FROM docker.io/library/node:20-alpine')],
+                    [8.7, line(' => [1/5] FROM docker.io/library/node:22-alpine')],
                     [8.8, ok(' => CACHED [2/5] WORKDIR /app')],
                     [8.9, ok(' => CACHED [3/5] COPY package*.json ./')],
                     [9.0, ok(' => CACHED [4/5] RUN npm ci --omit=dev')],
                     [9.4, line(' => [5/5] COPY . .')],
                     [9.7, ok(' => naming to docker.io/acme/report-app:2.3.1')],
-                    [9.9, dim('# 只重做最後一層：2 秒')],
+                    [9.9, dim('# 只重做最後一層（約 2 秒，示意）')],
                   ])}
                 />
               ),
@@ -438,6 +438,7 @@ export const infraDocker: SimLessonData = {
         right: col([
           {
             id: 'port',
+            grow: 1.25,
             node: (
               <SetWin
                 title="port 對應：-p 8080:3000"
@@ -446,7 +447,8 @@ export const infraDocker: SimLessonData = {
                 rows={[
                   { k: '外面的人', v: '連 主機:8080', tone: t.at(2.8) ? 'safe' : undefined },
                   { k: 'Docker 轉接', v: '主機 8080 → 容器 3000', tone: t.at(3.0) ? 'safe' : undefined, note: t.at(3.0) ? '轉進去' : undefined },
-                  { k: '程式在聽', v: '容器裡的 3000（Dockerfile 用 EXPOSE 註明）', tone: t.at(3.2) ? 'safe' : undefined, note: t.at(3.2) ? '主機的一扇門只能接一個容器' : undefined },
+                  { k: '程式在聽', v: '容器裡的 3000（由程式決定；EXPOSE 只是註明）', tone: t.at(3.2) ? 'safe' : undefined, note: t.at(3.2) ? '主機的一扇門只能接一個容器' : undefined },
+                  { k: '小心', v: '-p 預設對所有網卡開放', tone: t.at(3.4) ? 'warn' : undefined, note: t.at(3.4) ? '只給本機用：-p 127.0.0.1:8080:3000' : undefined },
                 ]}
               />
             ),
@@ -520,6 +522,7 @@ export const infraDocker: SimLessonData = {
                   portAt={0.2}
                   lines={reveal(t, [
                     [0.3, cmd('docker run -d --name db -e POSTGRES_PASSWORD=pw postgres:16')],
+                    [0.6, dim('# 先等資料庫啟動完成（幾秒鐘），再連進去')],
                     [0.9, cmd(PG_INSERT)],
                     [1.4, line('INSERT 0 1')],
                     [2.0, cmd('docker rm -f db')],
@@ -548,6 +551,7 @@ export const infraDocker: SimLessonData = {
                     [5.2, line('db-data')],
                     [5.6, cmd('docker run -d --name db -e POSTGRES_PASSWORD=pw \\')],
                     [5.6, line('    -v db-data:/var/lib/postgresql/data postgres:16')],
+                    [5.9, dim('# 先等資料庫啟動完成，再連進去')],
                     [6.2, cmd(PG_INSERT)],
                     [6.6, line('INSERT 0 1')],
                     [7.2, cmd('docker rm -f db')],
