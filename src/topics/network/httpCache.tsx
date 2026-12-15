@@ -174,7 +174,7 @@ export const httpCache: SimLessonData = {
   id: 'http-cache',
   title: 'HTTP 快取',
   cast: CAST,
-  next: { label: '下一章：Prompt、Skill、Tool 差在哪', to: '/learn/ai-prompt-skill' },
+  next: { label: '下一課：TanStack Query', to: '/learn/tanstack-query' },
   beats: [
     /* ───────── 1. 第一次造訪 ───────── */
     {
