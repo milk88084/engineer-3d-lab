@@ -17,6 +17,7 @@ import { sqli } from '../topics/sqli/lesson'
 import { eventLoop } from '../topics/eventloop/lesson'
 import { httpCache } from '../topics/network/httpCache'
 import { urlToPage } from '../topics/network/urlToPage'
+import { tanstackQuery } from '../topics/query/lesson'
 import { renderPipeline } from '../topics/rendering/lesson'
 import { xssDefense } from '../topics/xss/lessons/defense'
 import { xssDom } from '../topics/xss/lessons/dom'
@@ -52,6 +53,7 @@ const LESSONS: Record<string, SimLessonData> = {
   'event-loop': eventLoop,
   'url-to-page': urlToPage,
   'http-cache': httpCache,
+  'tanstack-query': tanstackQuery,
   'deploy-secrets': deploySecrets,
   'deploy-network': deployNetwork,
   'deploy-input': deployInput,

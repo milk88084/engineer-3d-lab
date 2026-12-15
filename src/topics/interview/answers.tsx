@@ -26,6 +26,29 @@ export interface Answer {
 }
 
 export const ANSWERS: Record<string, Answer> = {
+  /* ───────── 02 瀏覽器運作原理 ───────── */
+  'tanstack-query': {
+    q: '為什麼要用 TanStack Query（React Query）？它幫你做了什麼？',
+    say: [
+      <>它把「從伺服器抓來的資料」當成一份快取來管，元件不用各自用 useEffect 抓、各自管 loading 和 error。</>,
+      <>
+        每份資料用 <code>queryKey</code> 當名字：同一把 key 共用一份快取，好幾個元件同時要，也只發一個請求；參數要放進 key。
+      </>,
+      <>
+        <code>staleTime</code> 決定多久算過期：過期的資料先顯示，再在背景重抓（元件掛上、切回分頁、網路恢復時）；沒有元件在用的資料，過了 <code>gcTime</code>（預設 5 分鐘）才清掉。
+      </>,
+      <>
+        失敗會自動重試（預設 3 次）；改資料用 <code>useMutation</code>，成功後 <code>invalidateQueries</code>，讓相關的資料重抓。
+      </>,
+    ],
+    keys: ['server state', 'queryKey：快取與去重', 'staleTime vs gcTime', '背景重抓', '自動重試', 'useMutation + invalidateQueries'],
+    example: null,
+    follow: {
+      q: '那跟 Redux 這類狀態管理差在哪？',
+      a: 'Redux 管的是前端自己的狀態，抓資料、快取、過期、重試都要自己寫；TanStack Query 專門管伺服器的資料，這些都內建。所以 API 資料交給 TanStack Query，表單、開關這類只在前端的狀態再用 useState 或 Redux，兩個可以一起用。',
+    },
+  },
+
   /* ───────── 03 部署與資安 ───────── */
   'deploy-secrets': {
     q: 'API key、密碼這類密鑰，你會放在哪裡？',

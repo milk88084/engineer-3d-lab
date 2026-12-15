@@ -41,7 +41,7 @@ export const MODE_LABEL: Record<Mode, string> = {
 }
 
 const SECURITY = { id: 'security', no: '01', title: '資安攻防', color: '#ef9d8f', desc: '攻擊怎麼發生、怎麼擋：XSS、CSRF、SQL Injection、CORS。' }
-const BROWSER = { id: 'browser', no: '02', title: '瀏覽器運作原理', color: '#b9a3ea', desc: '從網址到畫面：渲染流程、Event Loop、HTTP 快取。' }
+const BROWSER = { id: 'browser', no: '02', title: '瀏覽器運作原理', color: '#b9a3ea', desc: '從網址到畫面：渲染流程、Event Loop、HTTP 快取，以及前端怎麼快取 API 資料（TanStack Query）。' }
 const DEPLOY = { id: 'deploy', no: '03', title: '部署與資安', color: '#8fc7b8', desc: '上線前要檢查什麼：密鑰、網路權限、輸入檢查、log、套件更新，以及 CI/CD 自動部署。', priority: 'P0' as const }
 const INTEGRATION = { id: 'integration', no: '04', title: '系統整合', color: '#f2c879', desc: '和別人的系統接起來：API、資料庫與 SQL、資料匯入、排程、SSO、ERP／MES。', priority: 'P1' as const }
 const AI = { id: 'ai', no: '05', title: 'AI 應用與出錯處理', color: '#9cc3f0', desc: 'AI 怎麼放進系統、會怎麼出錯、怎麼用流程把錯擋下來。', priority: 'P0' as const }
@@ -69,6 +69,7 @@ export const COURSE: Record<Mode, Chapter[]> = {
         { id: 'event-loop', title: 'Event Loop', path: '/learn/event-loop', blurb: '為什麼網頁會卡住？JavaScript 怎麼排隊做事' },
         { id: 'url-to-page', title: '從網址到畫面', path: '/learn/url-to-page', blurb: '按下 Enter 之後，網路上發生了哪些事' },
         { id: 'http-cache', title: 'HTTP 快取', path: '/learn/http-cache', blurb: '同一個檔案，第二次為什麼快那麼多' },
+        { id: 'tanstack-query', title: 'TanStack Query', path: '/learn/tanstack-query', blurb: 'API 資料誰來抓、存多久、什麼時候重抓' },
       ],
     },
     {
@@ -218,6 +219,7 @@ export const JOURNEY: string[] = [
   'event-loop',
   'url-to-page',
   'http-cache',
+  'tanstack-query',
   // P0：面試前一定要看完
   'ai-prompt-skill',
   'ai-errors',
